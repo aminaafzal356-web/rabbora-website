@@ -46,6 +46,7 @@ const paymentRoutes = require("./routes/payments");
 const { apiNotFound, errorHandler } = require("./middleware/errorHandler");
 const { createSiteMiddleware, resolveFrontendDir, frontendCandidates } = require("./middleware/staticSite");
 const { buildAllowedOrigins, createOriginGuard } = require("./middleware/originCheck");
+const { createSeoRouter } = require("./routes/seo");
 
 const PORT = Number(process.env.PORT) || 5000;
 
@@ -105,6 +106,12 @@ if (frontendDir) {
     "Deploy the whole repository (the folder that contains index.html and backend/), " +
     "or set FRONTEND_DIR in the host's environment variables."
   );
+}
+
+// Search engine files: GET /sitemap.xml and GET /robots.txt
+// (routes/seo.js). Only when the website folder is present.
+if (frontendDir) {
+  app.use(createSeoRouter(frontendDir));
 }
 
 // Login sessions (stored in PostgreSQL, cookie "rabbora.sid").
