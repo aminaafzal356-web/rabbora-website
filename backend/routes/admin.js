@@ -49,6 +49,7 @@ const c = require("../controllers/adminController");
 const enquiries = require("../controllers/enquiryController");
 const notifications = require("../controllers/notificationController");
 const newsletter = require("../controllers/newsletterController");
+const tracking = require("../controllers/orderTrackingController");
 const { requireAdmin } = require("../middleware/auth");
 
 const router = express.Router();
@@ -93,5 +94,14 @@ router.post("/notifications/read-all", notifications.markAllRead);
 router.post("/notifications/:id/read", notifications.markRead);
 router.get("/notification-preferences", notifications.getPreferences);
 router.put("/notification-preferences", notifications.updatePreferences);
+
+// Order tracking: parcels per order (database/order_tracking.sql). Admin only.
+router.get("/couriers", tracking.listCouriers);
+router.get("/orders/:orderId/tracking", tracking.getTracking);
+router.post("/orders/:orderId/parcels", tracking.createParcel);
+router.patch("/orders/:orderId/parcels/:parcelId", tracking.updateParcel);
+router.post("/orders/:orderId/parcels/:parcelId/status", tracking.changeStatus);
+router.post("/orders/:orderId/parcels/:parcelId/events", tracking.addEvent);
+router.get("/orders/:orderId/parcels/:parcelId/events", tracking.listEvents);
 
 module.exports = router;
