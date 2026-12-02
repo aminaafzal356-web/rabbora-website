@@ -50,7 +50,7 @@
       { label: "Fabric Samples", href: "fabric-samples.html" },
       { label: "My Account", href: "account.html" },
       { label: "Wishlist", href: "wishlist.html" },
-      { label: "Track Order", href: "account.html#orders" }
+      { label: "Track Your Order", href: "track-order.html" }
     ],
     // Shown as clean text badges (no third-party logos). The checkout
     // shows which options are actually available for an order.

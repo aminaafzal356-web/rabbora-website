@@ -1,0 +1,582 @@
+/* =========================================================
+   RABBORA LIVING — TRACK YOUR ORDER (track-order.html)
+   Uses the design tokens in style.css (loaded first): Plush Silver/Ivory
+   palette, Instrument Serif headings, Manrope body text. Light theme only.
+   No blur, no dark panels, no decorative animation.
+   ========================================================= */
+
+.track-page {
+  background: var(--color-ivory-soft);
+}
+
+/* ---------- hero ---------- */
+
+.track-hero {
+  padding: 3rem 0 1.5rem;
+  background: var(--color-ivory);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.track-hero__inner {
+  max-width: 44rem;
+}
+
+.track-hero__heading {
+  margin: 0.5rem 0 0.9rem;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2.1rem, 5vw, 3rem);
+  line-height: 1.1;
+  color: var(--color-forest-dark);
+}
+
+.track-hero__body {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: rgba(35, 35, 32, 0.72);
+}
+
+.track-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding-top: 1rem;
+  font-size: 0.8rem;
+  color: rgba(35, 35, 32, 0.6);
+}
+
+.track-breadcrumb a {
+  color: var(--color-forest);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- sections and card ---------- */
+
+.track-section {
+  padding: 1.25rem 0 4rem;
+}
+
+.track-section__inner {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 48rem;
+}
+
+.track-card {
+  padding: 1.5rem;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.track-card__title {
+  margin: 0 0 1.1rem;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.6rem;
+  color: var(--color-forest-dark);
+}
+
+/* ---------- form ---------- */
+
+.track-form__grid {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.track-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.track-field__label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(35, 35, 32, 0.6);
+}
+
+.track-field__input {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.75rem 1rem;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  color: var(--color-ink);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+
+.track-field__input:hover {
+  border-color: var(--color-brass-light);
+}
+
+.track-field__input:focus-visible {
+  outline: none;
+  border-color: var(--color-brass);
+  box-shadow: 0 0 0 3px rgba(164, 123, 76, 0.18);
+}
+
+.track-field__input[aria-invalid="true"] {
+  border-color: var(--color-clay);
+}
+
+.track-field__error {
+  display: block;
+  min-height: 1.1em;
+  font-size: 0.8rem;
+  color: var(--color-clay);
+}
+
+.track-form__submit {
+  margin-top: 1.25rem;
+  width: 100%;
+  min-height: 48px;
+}
+
+.track-form__submit:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.track-form__status {
+  min-height: 1.2em;
+  margin: 0.75rem 0 0;
+  font-size: 0.875rem;
+}
+
+.track-form__status.is-error {
+  color: var(--color-clay);
+}
+
+.track-form__status.is-success {
+  color: var(--color-forest);
+}
+
+.track-note {
+  margin: 1.25rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  color: rgba(35, 35, 32, 0.65);
+}
+
+@media (min-width: 640px) {
+  .track-card {
+    padding: 2rem;
+  }
+
+  .track-form__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  .track-form__submit {
+    width: auto;
+    min-width: 13rem;
+  }
+}
+
+/* ---------- loading and messages ---------- */
+
+.track-loading {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-size: 0.95rem;
+  color: rgba(35, 35, 32, 0.7);
+}
+
+.track-spinner {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  border: 2px solid var(--color-ivory);
+  border-top-color: var(--color-forest);
+  border-radius: 50%;
+  animation: trackSpin 0.8s linear infinite;
+}
+
+@keyframes trackSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track-spinner {
+    animation-duration: 2s;
+  }
+}
+
+.track-error {
+  padding: 1.1rem 1.25rem;
+  background: #f7ebe6;
+  border: 1px solid rgba(200, 148, 130, 0.5);
+  border-radius: var(--radius-md);
+  color: #7a3f2c;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.track-error p {
+  margin: 0;
+}
+
+.track-empty {
+  padding: 1.5rem;
+  background: var(--color-white);
+  border: 1px dashed var(--color-brass-light);
+  border-radius: var(--radius-md);
+  text-align: center;
+  color: rgba(35, 35, 32, 0.7);
+}
+
+.track-empty p {
+  margin: 0;
+}
+
+/* ---------- results ---------- */
+
+.track-results {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.track-results:focus {
+  outline: none;
+}
+
+.track-summary {
+  padding: 1.5rem;
+  background: var(--color-forest);
+  color: var(--color-ivory);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.track-summary__eyebrow {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--color-brass-light);
+}
+
+.track-summary__title {
+  margin: 0.4rem 0 1rem;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.9rem;
+  line-height: 1.1;
+  color: var(--color-ivory-soft);
+}
+
+.track-summary__title:focus {
+  outline: none;
+}
+
+.track-summary__facts {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0;
+}
+
+.track-summary__facts dt,
+.track-facts dt {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.7;
+}
+
+.track-summary__facts dd {
+  margin: 0.2rem 0 0;
+  font-size: 0.95rem;
+}
+
+.track-summary__progress {
+  margin: 1.1rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(241, 235, 222, 0.2);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+@media (min-width: 560px) {
+  .track-summary__facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- parcel cards ---------- */
+
+.track-parcel {
+  padding: 1.5rem;
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.track-parcel__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.track-parcel__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.5rem;
+  color: var(--color-forest-dark);
+}
+
+.track-badge {
+  display: inline-block;
+  padding: 0.3rem 0.7rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.track-badge--done {
+  background: var(--color-sage);
+  color: var(--color-forest-dark);
+}
+
+.track-badge--active {
+  background: var(--color-ivory);
+  color: var(--color-brass);
+  box-shadow: inset 0 0 0 1px var(--color-brass-light);
+}
+
+.track-badge--closed {
+  background: #f3e3dc;
+  color: #7a3f2c;
+}
+
+/* Parcel steps: order placed to delivered */
+
+.track-stages {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.track-stage {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.9rem;
+  color: rgba(35, 35, 32, 0.5);
+}
+
+.track-stage__dot {
+  width: 12px;
+  height: 12px;
+  flex: 0 0 auto;
+  border: 2px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-white);
+}
+
+.track-stage.is-done {
+  color: var(--color-forest);
+}
+
+.track-stage.is-done .track-stage__dot {
+  border-color: var(--color-forest);
+  background: var(--color-forest);
+}
+
+.track-stage.is-current {
+  color: var(--color-forest-dark);
+  font-weight: 700;
+}
+
+.track-stage.is-current .track-stage__dot {
+  border-color: var(--color-brass);
+  background: var(--color-brass);
+}
+
+@media (min-width: 640px) {
+  .track-stages {
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  .track-stage {
+    flex-direction: column;
+    align-items: flex-start;
+    font-size: 0.75rem;
+    line-height: 1.3;
+  }
+}
+
+.track-closed {
+  margin: 1.1rem 0 0;
+  padding: 0.9rem 1rem;
+  background: var(--color-ivory-soft);
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+/* Facts about the parcel */
+
+.track-facts {
+  display: grid;
+  gap: 0.9rem 1.25rem;
+  margin: 1.25rem 0 0;
+}
+
+.track-facts > div {
+  min-width: 0;
+}
+
+.track-facts dd {
+  margin: 0.2rem 0 0;
+  font-size: 0.95rem;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 560px) {
+  .track-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.track-parcel__link {
+  margin: 1rem 0 0;
+}
+
+.track-parcel__link a,
+.track-help a {
+  color: var(--color-forest);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.track-subhead {
+  margin: 1.5rem 0 0.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-border);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: rgba(35, 35, 32, 0.6);
+}
+
+.track-muted {
+  margin: 0;
+  font-size: 0.9rem;
+  color: rgba(35, 35, 32, 0.6);
+}
+
+/* Tracking history: newest first, with a simple vertical line */
+
+.track-timeline {
+  position: relative;
+  margin: 0;
+  padding: 0 0 0 1.5rem;
+  list-style: none;
+}
+
+.track-timeline::before {
+  content: "";
+  position: absolute;
+  top: 0.45rem;
+  bottom: 0.45rem;
+  left: 0.42rem;
+  width: 2px;
+  background: var(--color-border);
+}
+
+.track-timeline__item {
+  position: relative;
+  padding-bottom: 1.1rem;
+}
+
+.track-timeline__item:last-child {
+  padding-bottom: 0;
+}
+
+.track-timeline__dot {
+  position: absolute;
+  top: 0.3rem;
+  left: -1.5rem;
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--color-brass);
+  border-radius: 50%;
+  background: var(--color-white);
+}
+
+.track-timeline__item.is-latest .track-timeline__dot {
+  background: var(--color-brass);
+}
+
+.track-timeline__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2rem 0.75rem;
+  margin: 0;
+}
+
+.track-timeline__status {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--color-forest-dark);
+}
+
+.track-timeline__time {
+  font-size: 0.8rem;
+  color: rgba(35, 35, 32, 0.6);
+}
+
+.track-timeline__place,
+.track-timeline__text {
+  margin: 0.2rem 0 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.track-timeline__place {
+  font-weight: 600;
+  color: rgba(35, 35, 32, 0.75);
+}
+
+.track-help {
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+  color: rgba(35, 35, 32, 0.7);
+}

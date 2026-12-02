@@ -31,6 +31,7 @@ const { sessionMiddleware, IS_PRODUCTION } = require("./config/session");
 const authRoutes = require("./routes/auth");
 const passwordResetRoutes = require("./routes/passwordReset");
 const enquiryRoutes = require("./routes/enquiries");
+const customerTrackingRoutes = require("./routes/customerTracking");
 const newsletterRoutes = require("./routes/newsletter");
 const productRoutes = require("./routes/products");
 const cartRoutes = require("./routes/cart");
@@ -171,6 +172,10 @@ app.use("/api", passwordResetRoutes);
 // (routes/enquiries.js; needs database/enquiries.sql). Admins read them
 // at /api/admin/fabric-sample-requests and /api/admin/contact-messages.
 app.use("/api", enquiryRoutes);
+
+// Order tracking for customers: POST /api/track-order with the order number
+// and the order's email (routes/customerTracking.js). Public; no login.
+app.use("/api/track-order", customerTrackingRoutes);
 
 // Newsletter sign-up: POST /api/newsletter/subscribe, /confirm, /unsubscribe
 // (routes/newsletter.js; needs database/newsletter.sql).
