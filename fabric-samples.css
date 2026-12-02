@@ -2563,14 +2563,30 @@ h1, h2, h3, h4 {
 
 
 
-.fabric-form__message.is-error {
-  color: var(--color-clay);
+/* Shown after a send: a clear card, so the result is easy to see on a phone.
+   Focus is moved here by fabric-samples.js, so no focus outline is drawn. */
+.fabric-form__message:focus {
+  outline: none;
 }
 
-
+.fabric-form__message.is-error {
+  color: #7a3f2c;
+  padding: 0.9rem 1rem;
+  border: 1px solid rgba(200, 148, 130, 0.6);
+  border-radius: var(--radius-sm);
+  background: #f7ebe6;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
 
 .fabric-form__message.is-success {
-  color: var(--color-forest);
+  color: var(--color-forest-dark);
+  padding: 0.9rem 1rem;
+  border: 1px solid rgba(27, 58, 47, 0.25);
+  border-radius: var(--radius-sm);
+  background: var(--color-sage);
+  font-size: 0.95rem;
+  line-height: 1.5;
 }
 
 

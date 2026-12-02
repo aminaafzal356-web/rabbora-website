@@ -595,6 +595,21 @@
 
     var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
+    // The message sits under the submit button, at the bottom of a long
+    // form. After a send, move the customer to it (and focus it for screen
+    // readers), otherwise the result can be below the fold on a phone.
+    messageEl.setAttribute("tabindex", "-1");
+    function revealMessage() {
+      try {
+        messageEl.focus({ preventScroll: true });
+      } catch (err) {
+        messageEl.focus();
+      }
+      if (typeof messageEl.scrollIntoView === "function") {
+        messageEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    }
+
     form.addEventListener("submit", function (event) {
       event.preventDefault();
       messageEl.classList.remove("is-error", "is-success");
@@ -662,6 +677,7 @@
       messageEl.textContent = text;
       messageEl.classList.remove("is-success");
       messageEl.classList.add("is-error");
+      revealMessage();
     }
 
     function submitRequest() {
@@ -701,10 +717,12 @@
           qsa("[aria-invalid]", form).forEach(function (field) {
             field.setAttribute("aria-invalid", "false");
           });
-          messageEl.textContent = "Thanks \u2014 your free sample request has been received." +
+          messageEl.textContent = "Thank you! Your fabric sample request has been submitted successfully. " +
+            "Our team will process your request shortly." +
             (result.data.requestId ? " Your reference is #" + result.data.requestId + "." : "");
           messageEl.classList.remove("is-error");
           messageEl.classList.add("is-success");
+          revealMessage();
           return;
         }
 
