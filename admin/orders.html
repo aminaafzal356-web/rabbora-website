@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/admin.css?v=admin-3" />
+  <link rel="stylesheet" href="css/order-tracking.css?v=admin-3" />
 </head>
 <body class="admin admin--loading">
 
@@ -39,6 +40,9 @@
         <section class="admin-stats admin-stats--compact" id="listSummary" aria-label="Summary"></section>
 
         <section class="admin-panel admin-editor-panel admin-detail" id="detailPanel" hidden tabindex="-1"></section>
+
+        <!-- Shipments for the selected order (js/order-tracking.js, Part 2). -->
+        <section class="admin-panel ot-panel" id="shipmentPanel" aria-label="Shipments" hidden tabindex="-1"></section>
 
         <section class="admin-panel">
           <div class="admin-toolbar admin-toolbar--three-plain">
@@ -99,5 +103,6 @@
   <script src="../api-config.js"></script>
   <script src="js/admin-auth.js?v=admin-3"></script>
   <script src="js/orders.js?v=admin-3"></script>
+  <script src="js/order-tracking.js?v=admin-3"></script>
 </body>
 </html>

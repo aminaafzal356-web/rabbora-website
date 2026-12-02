@@ -5,6 +5,8 @@
  *   PATCH /api/orders/:id        { status }   (existing admin endpoint; cancelling puts
  *                                tracked stock back, a cancelled order cannot be reopened)
  * Payment status is shown as stored — no payment processing here (Stripe comes later).
+ * Shipments: "Manage shipments" buttons open js/order-tracking.js (Part 2), which
+ * uses the Part 1 endpoints under /api/admin/orders/:id/parcels and /tracking.
  */
 (function () {
   "use strict";
@@ -93,7 +95,8 @@
         '<td data-label="Total"><strong>' + A.money(o.total) + "</strong></td>" +
         '<td data-label="Payment">' + paymentBadge(o.paymentStatus) + "</td>" +
         '<td data-label="Status">' + statusBadge(o.status) + "</td>" +
-        '<td class="admin-row-actions"><button type="button" class="admin-btn admin-btn--ghost admin-btn--sm" data-open="' + o.id + '">View</button></td>' +
+        '<td class="admin-row-actions"><button type="button" class="admin-btn admin-btn--ghost admin-btn--sm" data-open="' + o.id + '">View</button> ' +
+          '<button type="button" class="admin-btn admin-btn--ghost admin-btn--sm" data-manage-shipments="' + o.id + '">Manage shipments</button></td>' +
       "</tr>"
     );
   }
@@ -183,7 +186,10 @@
     els.detail.innerHTML =
       '<div class="admin-panel__head">' +
         '<h2 class="admin-panel__title">Order ' + A.escapeHtml(o.orderNumber) + " " + statusBadge(o.status) + "</h2>" +
-        '<button type="button" class="admin-btn admin-btn--ghost admin-btn--sm" data-close>Close</button>' +
+        '<div class="ot-inline-actions">' +
+          '<button type="button" class="admin-btn admin-btn--primary admin-btn--sm" data-manage-shipments="' + o.id + '">Manage shipments</button>' +
+          '<button type="button" class="admin-btn admin-btn--ghost admin-btn--sm" data-close>Close</button>' +
+        "</div>" +
       "</div>" +
       '<div class="admin-detail-grid">' +
         '<section><h3 class="admin-panel__subtitle">Customer</h3><dl class="admin-facts">' +
@@ -278,6 +284,23 @@
     if (event.target.closest("[data-close]")) closeOrder();
     var save = event.target.closest("[data-status-save]");
     if (save) saveStatus(save);
+  });
+
+  // Re-open the details of one order without scrolling (the shipments panel
+  // stays where it is).
+  function refreshDetail(id) {
+    A.request("/orders/" + encodeURIComponent(id)).then(function (result) {
+      if (state.open !== id) return;
+      if (result.ok && result.data && result.data.order) renderDetail(result.data.order);
+    });
+  }
+
+  // The shipments panel (js/order-tracking.js) reports a change: keep the
+  // order list and the open order in step.
+  window.addEventListener("rabbora:order-tracking-changed", function (event) {
+    var changed = event.detail && event.detail.orderId;
+    load();
+    if (changed && state.open === changed) refreshDetail(changed);
   });
 
   A.requireAdmin("orders").then(function () {
