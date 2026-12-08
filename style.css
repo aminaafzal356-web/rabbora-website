@@ -1834,6 +1834,32 @@ h1, h2, h3, h4 {
     object-fit: cover;
     object-position: center 60%;
   }
+
+  /* Text section below the slider: smaller and more compact. */
+  .hs-copy {
+    padding: 28px clamp(20px, 5vw, 48px) 36px;
+  }
+
+  .hs-eyebrow {
+    margin-bottom: 8px;
+    font-size: 0.7rem;
+  }
+
+  .hs-heading {
+    font-size: clamp(1.9rem, 2.6vw, 2.5rem);
+    line-height: 1.1;
+  }
+
+  .hs-lead {
+    margin-top: 10px;
+    font-size: 0.95rem;
+    line-height: 1.55;
+  }
+
+  /* No buttons in the text section on laptop screens (mobile keeps them). */
+  .hs-ctas {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2421,167 +2447,6 @@ h1, h2, h3, h4 {
 
 .promo__content .btn {
   margin-top: 1.75rem;
-}
-
-
-
-/* =========================================================
-   ABOUT / EDITORIAL CONTENT
-   ========================================================= */
-.about-content {
-  background-color: var(--color-ivory-soft);
-}
-
-
-
-.about-content__container {
-  max-width: 760px;
-}
-
-
-
-.about-content__heading {
-  font-size: 2.1rem;
-  line-height: 1.2;
-  text-align: center;
-  color: var(--color-forest-dark);
-}
-
-
-
-@media (min-width: 768px) {
-  .about-content__heading {
-    font-size: 2.75rem;
-  }
-}
-
-
-
-.about-content__prose {
-  margin-top: 1.75rem;
-}
-
-
-
-.about-content__prose p {
-  font-size: 1rem;
-  line-height: 1.75;
-  color: rgba(35, 35, 32, 0.75);
-}
-
-
-
-.about-content__prose p + p {
-  margin-top: 1.25rem;
-}
-
-
-
-.about-content__divider {
-  width: 64px;
-  height: 1px;
-  margin: 3rem auto;
-  background-color: var(--color-brass);
-  opacity: 0.4;
-}
-
-
-
-.about-content__features {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2rem;
-}
-
-
-
-@media (min-width: 640px) {
-  .about-content__features {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 2.25rem;
-  }
-}
-
-
-
-.about-feature h3 {
-  position: relative;
-  padding-left: 1.15rem;
-  font-size: 1.15rem;
-  color: var(--color-forest-dark);
-}
-
-
-
-.about-feature h3::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.5em;
-  width: 7px;
-  height: 7px;
-  border-radius: 999px;
-  background-color: var(--color-brass);
-}
-
-
-
-.about-feature p {
-  margin-top: 0.5rem;
-  padding-left: 1.15rem;
-  font-size: 0.9375rem;
-  line-height: 1.6;
-  color: rgba(35, 35, 32, 0.65);
-}
-
-
-
-.about-content__block {
-  text-align: center;
-}
-
-
-
-.about-content__subheading {
-  font-size: 1.6rem;
-  color: var(--color-forest-dark);
-}
-
-
-
-@media (min-width: 768px) {
-  .about-content__subheading {
-    font-size: 1.9rem;
-  }
-}
-
-
-
-.about-content__block .about-content__prose {
-  text-align: left;
-  margin-top: 1.25rem;
-}
-
-
-
-.about-content__cta {
-  margin-top: 1.75rem;
-  font-size: 1rem;
-  color: var(--color-ink);
-}
-
-
-
-.about-content__cta a {
-  font-weight: 600;
-  color: var(--color-forest);
-  transition: color var(--dur-fast) var(--ease);
-}
-
-
-
-.about-content__cta a:hover {
-  color: var(--color-brass);
 }
 
 
