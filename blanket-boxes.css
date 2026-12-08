@@ -5600,7 +5600,7 @@ body.sf-drawer-open {
    its existing text-shadow and the light overlay. */
 @media (max-width: 768px) {
   .bb-hero {
-    min-height: 0;
+    min-height: 380px;
   }
 
   .bb-hero__image {

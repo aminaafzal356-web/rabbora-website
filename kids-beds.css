@@ -933,7 +933,7 @@
    ===================================================================== */
 @media (max-width: 768px) {
   .kb-hero {
-    min-height: 0;
+    min-height: 295px;
     height: auto;
   }
 

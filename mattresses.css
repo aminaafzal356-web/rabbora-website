@@ -5482,7 +5482,7 @@ body.sf-drawer-open {
    ===================================================================== */
 @media (max-width: 768px) {
   .mt-hero {
-    min-height: 0;
+    min-height: 427px;
     height: auto;
   }
 

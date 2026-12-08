@@ -910,7 +910,7 @@
    its existing text-shadow and the light overlay. */
 @media (max-width: 768px) {
   .tv-hero {
-    min-height: 0;
+    min-height: 319px;
   }
 
   .tv-hero__image {
