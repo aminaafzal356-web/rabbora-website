@@ -831,8 +831,6 @@ var FABRIC_COLLECTIONS = [
 
     var seatingSelect = document.getElementById("sfSeatingSelect");
     var styleSelect = document.getElementById("sfStyleSelect");
-    var fabricSelect = document.getElementById("sfFabricSelect");
-    var colourSelect = document.getElementById("sfColourSelect");
     var priceSelect = document.getElementById("sfPriceSelect");
 
     var filtersBtn = document.getElementById("sfFiltersBtn");
@@ -859,40 +857,20 @@ var FABRIC_COLLECTIONS = [
       return {
         seating: seatingSelect ? seatingSelect.value : "all",
         style: styleSelect ? styleSelect.value : "all",
-        fabric: fabricSelect ? fabricSelect.value : "all",
-        colour: colourSelect ? colourSelect.value : "all",
         price: priceSelect ? priceSelect.value : "all"
       };
-    }
-
-    // Colour options are the same 29 fabric names used on the Fabric
-    // Samples page. A sofa "matches" a selected colour when that exact
-    // fabric is one of its own available options — reusing the same
-    // product.fabrics data already powering the detail modal, rather
-    // than a separate colour list.
-    function cardMatchesColour(card, colour) {
-      if (colour === "all") return true;
-      var product = SF_PRODUCTS[card.dataset.slug];
-      if (!product || !product.fabrics) return false;
-      return product.fabrics.some(function (fabric) {
-        return fabric.name === colour;
-      });
     }
 
     function cardMatches(card, state) {
       return (
         (state.seating === "all" || card.dataset.seating === state.seating) &&
         (state.style === "all" || card.dataset.style === state.style) &&
-        (state.fabric === "all" || card.dataset.fabric === state.fabric) &&
-        cardMatchesColour(card, state.colour) &&
         priceInRange(parseFloat(card.dataset.price), state.price)
       );
     }
 
     function cardScore(card, state) {
       var score = 0;
-      if (state.colour !== "all" && cardMatchesColour(card, state.colour)) score += 100;
-      if (state.fabric !== "all" && card.dataset.fabric === state.fabric) score += 10;
       if (state.style !== "all" && card.dataset.style === state.style) score += 5;
       if (state.seating !== "all" && card.dataset.seating === state.seating) score += 3;
       if (priceInRange(parseFloat(card.dataset.price), state.price)) score += 1;
@@ -903,8 +881,6 @@ var FABRIC_COLLECTIONS = [
       var count = 0;
       if (state.seating !== "all") count += 1;
       if (state.style !== "all") count += 1;
-      if (state.fabric !== "all") count += 1;
-      if (state.colour !== "all") count += 1;
       if (state.price !== "all") count += 1;
       return count;
     }
@@ -922,7 +898,7 @@ var FABRIC_COLLECTIONS = [
 
     // Never shows a fully empty grid: if no card matches every active
     // filter exactly, fall back to the closest-scoring card(s) instead,
-    // prioritising Colour first, then Fabric, Style, Seating and Price.
+    // prioritising Style, Seating and Price.
     function applyFilters() {
       var state = getFilterState();
       var exactMatches = cards.filter(function (card) {
@@ -959,7 +935,7 @@ var FABRIC_COLLECTIONS = [
       updateFiltersCountBadge(state);
     }
 
-    [seatingSelect, styleSelect, fabricSelect, colourSelect, priceSelect].forEach(function (select) {
+    [seatingSelect, styleSelect, priceSelect].forEach(function (select) {
       if (select) select.addEventListener("change", applyFilters);
     });
 
@@ -1027,7 +1003,7 @@ var FABRIC_COLLECTIONS = [
 
     if (clearBtn) {
       clearBtn.addEventListener("click", function () {
-        [seatingSelect, styleSelect, fabricSelect, colourSelect, priceSelect].forEach(function (select) {
+        [seatingSelect, styleSelect, priceSelect].forEach(function (select) {
           if (select) select.value = "all";
         });
         applyFilters();

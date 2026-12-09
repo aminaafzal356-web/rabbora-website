@@ -6475,7 +6475,6 @@ OTTOMAN_FABRIC_COLLECTIONS.forEach(function (collection) {
 
     var priceSelect = document.getElementById("obPriceSelect");
     var sizeSelect = document.getElementById("obSizeSelect");
-    var colourSelect = document.getElementById("obColourSelect");
     var availabilitySelect = document.getElementById("obAvailabilitySelect");
     var sortSelect = document.getElementById("obSortSelect");
 
@@ -6508,28 +6507,19 @@ OTTOMAN_FABRIC_COLLECTIONS.forEach(function (collection) {
       return {
         price: priceSelect ? priceSelect.value : "all",
         size: sizeSelect ? sizeSelect.value : "all",
-        colour: colourSelect ? colourSelect.value : "all",
         availability: availabilitySelect ? availabilitySelect.value : "all"
       };
-    }
-
-    function cardHasColour(card, colour) {
-      if (colour === "all") return true;
-      var options = (card.dataset.colours || "").split("|");
-      return options.indexOf(colour) !== -1;
     }
 
     function cardMatches(card, state) {
       return (
         priceInRange(parseFloat(card.dataset.price), state.price) &&
-        cardHasColour(card, state.colour) &&
         (state.availability === "all" || parseInt(card.dataset.rating, 10) >= 4)
       );
     }
 
     function cardScore(card, state) {
       var score = 0;
-      if (state.colour !== "all" && cardHasColour(card, state.colour)) score += 60;
       if (state.availability !== "all" && parseInt(card.dataset.rating, 10) >= 4) score += 20;
       if (priceInRange(parseFloat(card.dataset.price), state.price)) score += 1;
       return score;
@@ -6539,7 +6529,6 @@ OTTOMAN_FABRIC_COLLECTIONS.forEach(function (collection) {
       var count = 0;
       if (state.price !== "all") count += 1;
       if (state.size !== "all") count += 1;
-      if (state.colour !== "all") count += 1;
       if (state.availability !== "all") count += 1;
       return count;
     }
@@ -6648,7 +6637,7 @@ OTTOMAN_FABRIC_COLLECTIONS.forEach(function (collection) {
       updateFiltersCountBadge(state);
     }
 
-    [priceSelect, sizeSelect, colourSelect, availabilitySelect].forEach(function (select) {
+    [priceSelect, sizeSelect, availabilitySelect].forEach(function (select) {
       if (select) select.addEventListener("change", function () { applyFilters(true); });
     });
 
@@ -6736,7 +6725,7 @@ OTTOMAN_FABRIC_COLLECTIONS.forEach(function (collection) {
 
     if (clearBtn) {
       clearBtn.addEventListener("click", function () {
-        [priceSelect, sizeSelect, colourSelect, availabilitySelect].forEach(function (select) {
+        [priceSelect, sizeSelect, availabilitySelect].forEach(function (select) {
           if (select) select.value = "all";
         });
         applyFilters(true);
