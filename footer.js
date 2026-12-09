@@ -161,6 +161,7 @@
 
         '<div class="rb-footer__bottom">' +
           '<p class="rb-footer__copy">&copy; <span id="footerYear">' + year + "</span> Rabbora Living. All rights reserved.</p>" +
+          '<p class="rb-footer__copy">Rabbora Living is a trading name of H A (YORKSHIRE) LTD. Company No. 17036299.</p>' +
           '<p class="rb-footer__credit"><span class="rb-footer__credit-text">Developed by Amina Afzal</span><span class="rb-footer__dot" aria-hidden="true">&middot;</span>' + credit + "</p>" +
         "</div>" +
       "</div>"
