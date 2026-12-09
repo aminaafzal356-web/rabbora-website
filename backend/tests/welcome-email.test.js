@@ -145,10 +145,10 @@ test("the email has the welcome banner heading, the account button and the accou
 
 test("the email gives the website link and the customer support details from the site footer", () => {
   const email = welcome.buildWelcomeEmail("Amina", SITE, NEW_EMAIL);
-  for (const part of ["https://rabbora.co.uk", "info@rabbora.co.uk", "+44 7853 444640", "tel:+447853444640"]) {
+  for (const part of ["https://rabbora.co.uk", "uf@info.rabbora.co.uk", "+44 7853 444640", "tel:+447853444640"]) {
     assert.ok(email.html.includes(part), "HTML has " + part);
   }
-  assert.ok(email.text.includes("info@rabbora.co.uk") && email.text.includes("+44 7853 444640"));
+  assert.ok(email.text.includes("uf@info.rabbora.co.uk") && email.text.includes("+44 7853 444640"));
 });
 
 test("the email escapes the registered address in HTML", () => {

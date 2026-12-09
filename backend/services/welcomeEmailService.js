@@ -27,7 +27,7 @@ const C = {
   line: "#e6dfcf",
 };
 
-const SUPPORT_EMAIL = "info@rabbora.co.uk";
+const SUPPORT_EMAIL = "uf@info.rabbora.co.uk";
 const SUPPORT_PHONE_DISPLAY = "+44 7853 444640";
 const SUPPORT_PHONE_LINK = "+447853444640";
 
