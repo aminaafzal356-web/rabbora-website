@@ -1672,7 +1672,7 @@ h1, h2, h3, h4 {
 .hs-copy {
   max-width: 1200px;
   margin: 0 auto;
-  padding: clamp(36px, 5vw, 64px) clamp(20px, 5vw, 48px) clamp(44px, 6vw, 72px);
+  padding: clamp(36px, 5vw, 64px) clamp(20px, 5vw, 48px) clamp(32px, 3.5vw, 48px);
   text-align: center;
   color: var(--hs-ink);
 }
@@ -1710,55 +1710,6 @@ h1, h2, h3, h4 {
   font-size: clamp(1rem, 1.4vw, 1.12rem);
   line-height: 1.65;
   color: var(--hs-muted);
-}
-
-.hs-ctas {
-  margin-top: 30px;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 14px;
-}
-
-.hs-cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  padding: 0 26px;
-  border-radius: 999px;
-  border: 1px solid var(--hs-forest);
-  font-family: var(--font-body, "Manrope", sans-serif);
-  font-size: 0.95rem;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  text-decoration: none;
-  transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.hs-cta--primary {
-  background: var(--hs-forest);
-  color: #fff;
-}
-
-.hs-cta--outline {
-  background: transparent;
-  color: var(--hs-forest);
-}
-
-.hs-cta:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 10px 22px -12px rgba(33, 53, 40, 0.55);
-}
-
-.hs-cta--primary:hover {
-  background: var(--hs-forest-dark);
-  border-color: var(--hs-forest-dark);
-}
-
-.hs-cta--outline:hover {
-  background: var(--hs-forest);
-  color: #fff;
 }
 
 /* ---------- Entrance animations (text) ---------- */
@@ -1804,16 +1755,19 @@ h1, h2, h3, h4 {
     padding: 32px 20px 44px;
   }
 
-  .hs-ctas {
-    flex-direction: column;
-    align-items: stretch;
-    max-width: 340px;
-    margin-left: auto;
-    margin-right: auto;
+  /* Mobile text: smaller heading, subtitle and paragraph. Desktop sizes are unchanged. */
+  .hs-eyebrow {
+    font-size: 0.7rem;
   }
 
-  .hs-cta {
-    width: 100%;
+  .hs-heading {
+    font-size: 1.75rem;
+    line-height: 1.12;
+  }
+
+  .hs-lead {
+    font-size: 0.95rem;
+    line-height: 1.6;
   }
 }
 
@@ -1856,10 +1810,6 @@ h1, h2, h3, h4 {
     line-height: 1.55;
   }
 
-  /* No buttons in the text section on laptop screens (mobile keeps them). */
-  .hs-ctas {
-    display: none;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
