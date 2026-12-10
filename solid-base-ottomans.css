@@ -177,6 +177,13 @@
   }
 }
 
+/* Mobile (under 640px): two product cards side by side, matching the other Rabbora product grids. */
+@media (max-width: 639px) {
+  .so-grid, .so-grid.so-grid--cols-2, .so-grid.so-grid--cols-4 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 .so-product-card[hidden] {
   display: none;
 }

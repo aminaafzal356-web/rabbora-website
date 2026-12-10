@@ -2689,6 +2689,13 @@ h1, h2, h3, h4 {
 
 
 
+/* Mobile (under 640px): two product cards side by side, matching the other Rabbora product grids. */
+@media (max-width: 639px) {
+  .bb-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 @media (min-width: 560px) {
   .bb-grid {
     grid-template-columns: repeat(2, 1fr);

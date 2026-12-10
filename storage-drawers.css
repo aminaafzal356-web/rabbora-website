@@ -142,6 +142,13 @@
   grid-template-columns: 1fr;
 }
 
+/* Mobile (under 640px): two product cards side by side, matching the other Rabbora product grids. */
+@media (max-width: 639px) {
+  .sd-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 @media (min-width: 640px) {
   .sd-grid {
     grid-template-columns: repeat(2, 1fr);
