@@ -1,0 +1,31 @@
+[1mdiff --git a/fabric-samples.html b/fabric-samples.html[m
+[1mindex fdb24a2..8b093ba 100644[m
+[1m--- a/fabric-samples.html[m
+[1m+++ b/fabric-samples.html[m
+[36m@@ -582,7 +582,7 @@[m
+             <div class="fabric-grid">[m
+               <button type="button" class="fabric-swatch" data-fabric="Naples Silver" aria-pressed="false" aria-label="Select Naples Silver fabric sample">[m
+                 <span class="fabric-swatch__ring">[m
+[31m-                  <img src="fabric/naples-silver.jfif" alt="Naples Silver fabric sample" class="fabric-swatch__image" loading="lazy" width="140" height="140" />[m
+[32m+[m[32m                  <img src="fabric/Naples-Silver.jfif" alt="Naples Silver fabric sample" class="fabric-swatch__image" loading="lazy" width="140" height="140" />[m
+                   <span class="fabric-swatch__check" aria-hidden="true">[m
+                     <svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>[m
+                   </span>[m
+[36m@@ -1084,7 +1084,7 @@[m
+               </button>[m
+               <button type="button" class="fabric-swatch" data-fabric="Black Naples" aria-pressed="false" aria-label="Select Black Naples fabric sample">[m
+                 <span class="fabric-swatch__ring">[m
+[31m-                  <img src="fabric/Naples-Black.jfif" alt="Black Naples fabric sample" class="fabric-swatch__image" loading="lazy" width="140" height="140" />[m
+[32m+[m[32m                  <img src="fabric/naples-black.jfif" alt="Black Naples fabric sample" class="fabric-swatch__image" loading="lazy" width="140" height="140" />[m
+                   <span class="fabric-swatch__check" aria-hidden="true">[m
+                     <svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>[m
+                   </span>[m
+[36m@@ -1220,7 +1220,7 @@[m
+               </button>[m
+               <button type="button" class="fabric-swatch" data-fabric="Marble Silver" aria-pressed="false" aria-label="Select Marble Silver fabric sample">[m
+                 <span class="fabric-swatch__ring">[m
+[31m-                  <img src="fabric/Marble-Silver.jfif" alt="Marble Silver fabric sample" class="fabric-swatch__image" loading="lazy" width="140" height="140" />[m
+[32m+[m[32m                  <img src="fabric/marble-silver.jfif" alt="Marble Silver fabric sample" class="fabric-swatch__image" loading="lazy" width="140" height="140" />[m
+                   <span class="fabric-swatch__check" aria-hidden="true">[m
+                     <svg width="14" height="14" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>[m
+                   </span>[m

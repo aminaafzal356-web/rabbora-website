@@ -1,0 +1,187 @@
+diff --git a/backend/routes/admin.js b/backend/routes/admin.js
+index c23c8a7..5f9948f 100644
+--- a/backend/routes/admin.js
++++ b/backend/routes/admin.js
+@@ -47,6 +47,7 @@
+ const express = require("express");
+ const c = require("../controllers/adminController");
+ const enquiries = require("../controllers/enquiryController");
++const notifications = require("../controllers/notificationController");
+ const newsletter = require("../controllers/newsletterController");
+ const { requireAdmin } = require("../middleware/auth");
+ 
+@@ -84,4 +85,13 @@ router.get("/newsletter-subscribers/:id", newsletter.adminGet);
+ router.patch("/newsletter-subscribers/:id", newsletter.adminUpdate);
+ router.delete("/newsletter-subscribers/:id", newsletter.adminDelete);
+ 
++// Admin notifications (bell in the header). read-all is registered before
++// ":id" routes so it is never read as an id.
++router.get("/notifications", notifications.list);
++router.get("/notifications/poll", notifications.poll);
++router.post("/notifications/read-all", notifications.markAllRead);
++router.post("/notifications/:id/read", notifications.markRead);
++router.get("/notification-preferences", notifications.getPreferences);
++router.put("/notification-preferences", notifications.updatePreferences);
++
+ module.exports = router;
+\ No newline at end of file
+diff --git a/backend/routes/auth.js b/backend/routes/auth.js
+index b68a337..d49e78a 100644
+--- a/backend/routes/auth.js
++++ b/backend/routes/auth.js
+@@ -26,6 +26,7 @@ const {
+   getSessionUserId,
+ } = require("../config/session");
+ const { sendWelcomeEmail } = require("../services/welcomeEmailService");
++const notificationService = require("../services/notificationService");
+ 
+ const router = express.Router();
+ 
+@@ -141,6 +142,13 @@ router.post("/register", async (req, res) => {
+     // or change this answer. sendWelcomeEmail() never throws.
+     setImmediate(() => {
+       sendWelcomeEmail({ id: user.id, firstName: user.first_name, email: user.email }).catch(() => {});
++      // Admin notification for the new account. Only after the INSERT succeeded.
++      notificationService.notifyEvent({
++        eventType: "new_customer_registration",
++        message: "A new customer account was created.",
++        recordId: user.id,
++        dedupeKey: `registration:${user.id}`,
++      });
+     });
+     return undefined;
+   } catch (err) {
+diff --git a/backend/services/enquiryService.js b/backend/services/enquiryService.js
+index b7dcb00..92b9e8a 100644
+--- a/backend/services/enquiryService.js
++++ b/backend/services/enquiryService.js
+@@ -4,6 +4,7 @@
+ // both tables are separate from the users table.
+ 
+ const db = require("../config/db");
++const notificationService = require("./notificationService");
+ const { notFound } = require("../utils/AppError");
+ 
+ const STATUSES = ["new", "read", "in_progress", "completed", "cancelled"];
+@@ -64,7 +65,14 @@ async function createFabricSampleRequest(v) {
+      RETURNING *`,
+     [v.name, v.email, v.phone, v.postcode, v.address, v.selectedFabrics, v.notes, v.marketingConsent]
+   );
+-  return { request: toSample(result.rows[0]), duplicate: false };
++  const request = toSample(result.rows[0]);
++  await notificationService.notifyEvent({
++    eventType: "new_fabric_sample_request",
++    message: "A customer asked for fabric samples.",
++    recordId: request.id,
++    dedupeKey: `fabric-sample:${request.id}`,
++  });
++  return { request, duplicate: false };
+ }
+ 
+ async function createContactMessage(v) {
+@@ -83,7 +91,14 @@ async function createContactMessage(v) {
+      RETURNING *`,
+     [v.name, v.email, v.phone, v.subject, v.message]
+   );
+-  return { contactMessage: toMessage(result.rows[0]), duplicate: false };
++  const contactMessage = toMessage(result.rows[0]);
++  await notificationService.notifyEvent({
++    eventType: "new_contact_message",
++    message: "A customer sent a message through the contact form.",
++    recordId: contactMessage.id,
++    dedupeKey: `contact:${contactMessage.id}`,
++  });
++  return { contactMessage, duplicate: false };
+ }
+ 
+ // ---------------------------------------------------------------
+diff --git a/backend/services/newsletterService.js b/backend/services/newsletterService.js
+index c144570..8e6e999 100644
+--- a/backend/services/newsletterService.js
++++ b/backend/services/newsletterService.js
+@@ -5,6 +5,7 @@
+ 
+ const crypto = require("crypto");
+ const db = require("../config/db");
++const notificationService = require("./notificationService");
+ const { withTransaction } = require("../utils/transaction");
+ 
+ const STATUSES = ["pending", "active", "unsubscribed"];
+@@ -101,6 +102,15 @@ async function confirm(token) {
+       RETURNING id`,
+     [hashToken(token)]
+   );
++  if (result.rowCount > 0) {
++    // Admin notification: the subscriber is now confirmed. No email address in the message.
++    await notificationService.notifyEvent({
++      eventType: "new_newsletter_subscriber",
++      message: "A new subscriber confirmed their email address.",
++      recordId: Number(result.rows[0].id),
++      dedupeKey: `newsletter:${result.rows[0].id}`,
++    });
++  }
+   return { ok: result.rowCount > 0 };
+ }
+ 
+diff --git a/backend/services/orderService.js b/backend/services/orderService.js
+index b6ab02a..8ac0f14 100644
+--- a/backend/services/orderService.js
++++ b/backend/services/orderService.js
+@@ -13,6 +13,7 @@
+ 
+ const db = require("../config/db");
+ const { withTransaction } = require("../utils/transaction");
++const notificationService = require("./notificationService");
+ const { toPence, fromPence, penceToNumeric, CURRENCY } = require("../utils/pricing");
+ const { AppError, notFound, badRequest, forbidden, conflict } = require("../utils/AppError");
+ const { checkUnitPrice } = require("../routes/cart");
+@@ -96,7 +97,7 @@ function optionText(options, ...keys) {
+ // ---------- place an order ----------
+ 
+ async function placeOrder(user, input) {
+-  return withTransaction(async (client) => {
++  const placed = await withTransaction(async (client) => {
+     // Addresses: a saved address (by id) or one typed at checkout.
+     const shipping = input.shippingAddressId
+       ? await userService.getAddress(user.id, input.shippingAddressId, client)
+@@ -291,6 +292,15 @@ async function placeOrder(user, input) {
+ 
+     return formatOrder(order, items);
+   });
++
++  // Admin notification: only after the order is committed.
++  await notificationService.notifyEvent({
++    eventType: "new_order",
++    message: `Order ${placed.orderNumber} was placed.`,
++    recordId: placed.id,
++    dedupeKey: `order:${placed.id}`,
++  });
++  return placed;
+ }
+ 
+ // ---------- reading ----------
+diff --git a/backend/services/reviewService.js b/backend/services/reviewService.js
+index 44fbcdd..5a47602 100644
+--- a/backend/services/reviewService.js
++++ b/backend/services/reviewService.js
+@@ -4,6 +4,7 @@
+ // shown publicly. An admin approves with setApproval(id, true).
+ 
+ const db = require("../config/db");
++const notificationService = require("./notificationService");
+ const { notFound, forbidden, conflict, badRequest } = require("../utils/AppError");
+ 
+ function format(r, { withUser = false } = {}) {
+@@ -133,6 +134,12 @@ async function createReview(userId, productId, d) {
+        VALUES ($1, $2, $3, $4, $5, FALSE) RETURNING *`,
+       [userId, productId, d.rating, d.title || null, d.body]
+     );
++    await notificationService.notifyEvent({
++      eventType: "new_product_review",
++      message: `New ${d.rating}-star review on product #${productId}.`,
++      recordId: Number(r.rows[0].id),
++      dedupeKey: `review:${r.rows[0].id}`,
++    });
+     return format(r.rows[0], { withUser: true });
+   } catch (err) {
+     if (err.code === "23505") throw conflict("DUPLICATE_REVIEW", "You have already reviewed this product. You can edit your review instead.");
