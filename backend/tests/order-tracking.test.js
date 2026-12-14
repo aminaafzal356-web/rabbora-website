@@ -34,15 +34,17 @@ const realTest = (name, fn) => {
 // Pure rules
 // ---------------------------------------------------------------
 
-test("exactly the nine parcel statuses are defined", () => {
+test("exactly the twelve parcel statuses are defined (nine original, plus packed, delivery attempted and delayed)", () => {
   assert.deepEqual(service.PARCEL_STATUSES, [
-    "order_placed", "order_confirmed", "processing", "dispatched", "in_transit",
-    "out_for_delivery", "delivered", "cancelled", "returned",
+    "order_placed", "order_confirmed", "processing", "packed", "dispatched", "in_transit",
+    "out_for_delivery", "delivery_attempted", "delivered", "delayed", "cancelled", "returned",
   ]);
 });
 
-test("the SQL file lists the same statuses as the code", () => {
-  const sql = read("backend/database/order_tracking.sql");
+test("the SQL files list the same statuses as the code", () => {
+  // The base migration plus the status migration together define every status.
+  const sql = read("backend/database/order_tracking.sql") +
+    read("backend/database/order_tracking_statuses_and_notifications.sql");
   for (const status of service.PARCEL_STATUSES) {
     assert.ok(sql.includes(`'${status}'`), `SQL is missing status ${status}`);
   }
@@ -61,13 +63,12 @@ test("the migration is idempotent and does not change the orders table", () => {
   assert.match(sql, /ON CONFLICT \(code\) DO NOTHING/);
 });
 
-test("the rollback removes only the three new tracking tables", () => {
+test("the rollback keeps the three tracking tables by renaming them, and never drops data", () => {
   const sql = read("backend/database/order_tracking_rollback.sql");
-  const drops = sql.match(/DROP TABLE IF EXISTS \w+/g) || [];
-  assert.deepEqual(drops.map((d) => d.split(" ").pop()), [
-    "order_tracking_events", "order_shipments", "couriers",
-  ]);
   const statements = sql.split("\n").filter((l) => !l.trim().startsWith("--")).join("\n");
+  assert.doesNotMatch(statements, /\bDROP\s+TABLE\b/i, "rollback must not drop tables");
+  assert.doesNotMatch(statements, /\bDELETE\s+FROM\b/i, "rollback must not delete rows");
+  assert.match(statements, /'order_tracking_events', 'order_shipments', 'couriers'/, "the three tracking tables, dependents first");
   assert.doesNotMatch(statements, /\borders\b/, "rollback must not touch orders");
 });
 

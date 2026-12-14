@@ -289,7 +289,7 @@ realTest("a new contact message adds one notification, and a duplicate submit ad
   assert.equal(note.event_type, "new_contact_message");
   assert.equal(note.destination_url, `contact-messages.html?open=${first.contactMessage.id}`);
   assert.doesNotMatch(note.message, /@/, "message has no email address");
-  assert.ok(!note.message.includes(input.name), "message has no customer name");
+  assert.ok(note.message.includes(input.name), "message shows the customer name for staff");
 
   const again = await enquiryService.createContactMessage(input);
   assert.equal(again.duplicate, true);
