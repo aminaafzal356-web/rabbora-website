@@ -2,6 +2,7 @@
 //   POST  /api/orders              place an order from my basket (cart is emptied)
 //   GET   /api/orders              my orders (admins: ?all=true&status=…)
 //   GET   /api/orders/:id          one order with its lines (own, or admin)
+//   GET   /api/orders/:id/tracking shipments and tracking history (own, or admin)
 //   POST  /api/orders/:id/cancel   cancel my order while it is pending and unpaid
 //   PATCH /api/orders/:id          admin: change status / payment status
 
@@ -14,7 +15,26 @@ const router = express.Router();
 router.post("/", requireAuth, c.create);
 router.get("/", requireAuth, c.list);
 router.get("/:id", requireAuth, c.get);
+router.get("/:id/tracking", requireAuth, require("../controllers/customerTrackingController").ownOrderTracking);
+router.get("/:id/parcels/:parcelNumber/location", requireAuth, require("../controllers/customerTrackingController").ownParcelLocation);
 router.post("/:id/cancel", requireAuth, c.cancel);
+
+// Phase 2 proof of delivery (owner only; the controller checks the order owner).
+const proofOfDelivery = require("../controllers/proofOfDeliveryController");
+router.get("/:id/proofs", requireAuth, proofOfDelivery.customerList);
+router.get("/:id/parcels/:parcelNumber/proof/:kind", requireAuth, proofOfDelivery.customerImage);
+
+// Phase 2 customer requests. Each handler checks the order belongs to the caller.
+const customerRequests = require("../controllers/customerRequestsController");
+router.get("/:id/delivery-preferences", requireAuth, customerRequests.getPreferences);
+router.put("/:id/delivery-preferences", requireAuth, customerRequests.savePreferences);
+router.get("/:id/reschedule-requests", requireAuth, customerRequests.listReschedules);
+router.post("/:id/parcels/:parcelNumber/reschedule-requests", requireAuth, customerRequests.requestReschedule);
+router.post("/:id/reschedule-requests/:requestId/cancel", requireAuth, customerRequests.cancelReschedule);
+router.get("/:id/issues", requireAuth, customerRequests.listIssues);
+router.post("/:id/issues", requireAuth, customerRequests.reportIssue);
+router.get("/:id/returns", requireAuth, customerRequests.listReturns);
+router.post("/:id/returns", requireAuth, customerRequests.requestReturn);
 router.patch("/:id", requireAdmin, c.adminUpdate);
 
 module.exports = router;

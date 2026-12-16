@@ -580,3 +580,63 @@
   font-size: 0.9rem;
   color: rgba(35, 35, 32, 0.7);
 }
+
+/* Manual tracking note (customer tracking page and My Account) */
+.track-manual {
+  margin: 1rem 0 0;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid var(--color-brass);
+  background: var(--color-ivory-soft);
+  color: var(--color-ink);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* Delivery tracking block inside My Account > Orders */
+.track-account {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.track-account .track-parcel__title {
+  font-size: 1.05rem;
+}
+
+/* ---------- live delivery map (Phase 2, feature 1) ---------- */
+.track-map-block {
+  margin: 1rem 0 0;
+}
+
+.track-map__open {
+  min-height: 44px;
+}
+
+.track-map__body {
+  margin-top: 0.75rem;
+}
+
+.track-map__body[hidden] {
+  display: none;
+}
+
+.track-map__canvas {
+  width: 100%;
+  height: 260px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid rgba(35, 35, 32, 0.12);
+  background: var(--color-ivory-soft);
+}
+
+.track-map__note {
+  margin: 0.5rem 0 0;
+  font-size: 0.85rem;
+  color: rgba(35, 35, 32, 0.7);
+}
+
+@media (max-width: 600px) {
+  .track-map__canvas {
+    height: 220px;
+  }
+}

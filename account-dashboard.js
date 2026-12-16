@@ -355,8 +355,48 @@
     });
   }
 
+  // The order whose details are open. Used by the live delivery map button.
+  var currentOrderId = null;
+
+  // Opens or hides the live delivery map for one parcel. The position and the
+  // map library are requested only when the customer opens it.
+  function showParcelMap(button) {
+    var block = button.parentNode;
+    var body = block.querySelector(".track-map__body");
+    if (!body || currentOrderId === null) return;
+
+    if (!body.hidden) {
+      body.hidden = true;
+      button.setAttribute("aria-expanded", "false");
+      return;
+    }
+    body.hidden = false;
+    button.setAttribute("aria-expanded", "true");
+    if (!window.RabboraParcelMap) {
+      body.innerHTML = '<p class="track-muted">The map is not available on this page.</p>';
+      return;
+    }
+    body.innerHTML = '<p class="track-muted">Loading map…</p>';
+    var number = encodeURIComponent(button.getAttribute("data-map-parcel"));
+    C.request("/orders/" + encodeURIComponent(currentOrderId) + "/parcels/" + number + "/location").then(function (result) {
+      if (!body.isConnected) return;
+      if (!(result.ok && result.data && result.data.success)) {
+        body.innerHTML = '<p class="track-muted">' + C.escapeHtml(C.errorMessage(result, "We couldn't load the map right now.")) + "</p>";
+        return;
+      }
+      if (!result.data.available) {
+        body.innerHTML = '<p class="track-muted">' + C.escapeHtml(result.data.message || "") + "</p>";
+        return;
+      }
+      return window.RabboraParcelMap.show(body, result.data.position);
+    }).catch(function () {
+      if (body.isConnected) body.innerHTML = '<p class="track-muted">We couldn\'t load the map right now. Please try again later.</p>';
+    });
+  }
+
   function renderOrderDetail(order) {
     if (!els.orderDetail) return;
+    currentOrderId = order.id;
     // The backend allows a customer to cancel only a pending, unpaid
     // order (orderService.cancelOwnOrder). The button follows the
     // order's own status; the backend still makes the final decision.
@@ -366,7 +406,9 @@
       '<button type="button" class="rb-link-btn rb-order__back" data-order-back>&larr; Back to my orders</button>' +
       '<h3 class="account-dash__subheading">Order ' + C.escapeHtml(order.orderNumber) + "</h3>" +
       C.orderDetailHtml(order) +
+      '<section class="track-account" id="accountOrderTracking" aria-label="Delivery tracking"><p class="track-muted">Loading delivery tracking…</p></section>' +
       '<p class="account-dash__message" id="accountOrderMessage" role="status" hidden></p>' +
+      '<p class="rb-order__links"><a class="btn btn--outline-forest" href="order-requests.html?order=' + C.escapeHtml(String(order.id)) + '">Delivery, issues and returns</a></p>' +
       (canPay || canCancel
         ? '<div class="rb-order__actions">' +
             (canPay ? '<button type="button" class="btn btn--forest rb-order__pay" data-order-pay="' + order.id + '">Pay now</button>' : "") +
@@ -375,6 +417,102 @@
         : "");
     els.orderDetail.hidden = false;
     if (els.orderList) els.orderList.hidden = true;
+    loadOrderTracking(order.id);
+  }
+
+  // ---------- delivery tracking for one order (GET /api/orders/:id/tracking) ----------
+  // The server sends only customer-safe fields. Everything is escaped before it
+  // is shown, and tracking links are only used when they are https.
+
+  var TRACK_TONE = { delivered: "done", cancelled: "closed", returned: "closed", refunded: "closed" };
+
+  function trackToneOf(status) {
+    return TRACK_TONE[status] || "active";
+  }
+
+  function trackFact(label, valueHtml) {
+    return "<div><dt>" + C.escapeHtml(label) + "</dt><dd>" + valueHtml + "</dd></div>";
+  }
+
+  function trackDate(value) {
+    return value ? C.escapeHtml(C.formatDate(value)) : "";
+  }
+
+  // A calendar day (YYYY-MM-DD), shown without a time.
+  // Same wording as the guest tracking page ("5 Jan 2027").
+  var TRACK_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  function trackDay(value) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(value || ""));
+    if (!m) return "";
+    return C.escapeHtml(parseInt(m[3], 10) + " " + TRACK_MONTHS[parseInt(m[2], 10) - 1] + " " + m[1]);
+  }
+
+  function trackParcelHtml(p, total) {
+    var courier = p.courier && p.courier.otherName ? p.courier.otherName : (p.courier && p.courier.name) || "";
+    var number = C.escapeHtml(String(p.parcelNumber));
+    var link = p.trackingUrl && /^https:\/\//.test(p.trackingUrl) && p.trackingUrl.length <= 500
+      ? '<a href="' + C.escapeHtml(p.trackingUrl) + '" target="_blank" rel="noopener noreferrer">Track with ' + C.escapeHtml(courier) + "</a>"
+      : "";
+    var facts = trackFact("Courier", C.escapeHtml(courier)) +
+      trackFact("Tracking number", p.trackingNumber ? C.escapeHtml(p.trackingNumber) : "Not yet available") +
+      (p.estimatedDeliveryDate ? trackFact("Estimated delivery", trackDay(p.estimatedDeliveryDate)) : "") +
+      (p.dispatchedAt ? trackFact("Dispatched", trackDate(p.dispatchedAt)) : "") +
+      (p.deliveredAt ? trackFact("Delivered", trackDate(p.deliveredAt)) : "");
+    var events = (p.events || []).map(function (e, i) {
+      return '<li class="track-timeline__item' + (i === 0 ? " is-latest" : "") + '">' +
+        '<span class="track-timeline__dot" aria-hidden="true"></span>' +
+        '<p class="track-timeline__top"><span class="track-timeline__status">' + C.escapeHtml(e.statusLabel) + "</span>" +
+        '<time class="track-timeline__time" datetime="' + C.escapeHtml(e.occurredAt) + '">' + trackDate(e.occurredAt) + "</time></p>" +
+        (e.location ? '<p class="track-timeline__place">' + C.escapeHtml(e.location) + "</p>" : "") +
+        (e.description ? '<p class="track-timeline__text">' + C.escapeHtml(e.description) + "</p>" : "") +
+        "</li>";
+    }).join("");
+    return '<section class="track-parcel" aria-labelledby="acct-parcel-' + number + '">' +
+      '<header class="track-parcel__head">' +
+      '<h4 class="track-parcel__title" id="acct-parcel-' + number + '">Parcel ' + number + (total > 1 ? " of " + total : "") + "</h4>" +
+      '<span class="track-badge track-badge--' + trackToneOf(p.status) + '">' + C.escapeHtml(p.statusLabel) + "</span>" +
+      "</header>" +
+      '<dl class="track-facts">' + facts + "</dl>" +
+      (link ? '<p class="track-parcel__link">' + link + "</p>" : "") +
+      // The map is offered only when the courier's live location feed is verified (p.liveMap)
+      // and the parcel is out for delivery. It loads only when the customer opens it.
+      (p.status === "out_for_delivery" && p.liveMap === true
+        ? '<div class="track-map-block">' +
+            '<button type="button" class="btn btn--outline-forest track-map__open" data-map-parcel="' + number +
+            '" aria-expanded="false">Show map of last recorded position</button>' +
+            '<div class="track-map__body" hidden></div>' +
+          "</div>"
+        : "") +
+      '<h5 class="track-subhead">Tracking history</h5>' +
+      (events ? '<ol class="track-timeline">' + events + "</ol>" : '<p class="track-muted">No updates have been recorded for this parcel yet.</p>') +
+      "</section>";
+  }
+
+  function trackingHtml(data) {
+    var parcels = data.parcels || [];
+    var html = '<h4 class="account-dash__subheading">Delivery tracking</h4>';
+    if (!parcels.length) {
+      return html + '<p class="track-muted">Shipment details will appear here once your parcels have been recorded.</p>' +
+        '<p class="track-manual">Tracking updates are added manually by Rabbora. Please check back for the latest delivery information.</p>';
+    }
+    html += parcels.map(function (p) { return trackParcelHtml(p, parcels.length); }).join("");
+    html += '<p class="track-manual">Tracking updates are added manually by Rabbora. Please check back for the latest delivery information.</p>';
+    return html;
+  }
+
+  function loadOrderTracking(orderId) {
+    var box = document.getElementById("accountOrderTracking");
+    if (!box) return;
+    C.request("/orders/" + encodeURIComponent(orderId) + "/tracking").then(function (result) {
+      if (!box.isConnected) return; // the customer has moved on to another order
+      if (result.ok && result.data && Array.isArray(result.data.parcels)) {
+        box.innerHTML = trackingHtml(result.data);
+        return;
+      }
+      box.innerHTML = '<p class="track-muted">' + C.escapeHtml(C.errorMessage(result, "We couldn't load your delivery tracking.")) + "</p>";
+    }).catch(function () {
+      if (box.isConnected) box.innerHTML = '<p class="track-muted">We couldn\'t load your delivery tracking.</p>';
+    });
   }
 
   // Online payment on? (Stripe keys set in the backend.) Asked once.
@@ -429,6 +567,11 @@
       var backBtn = event.target.closest("[data-order-back]");
       var cancelBtn = event.target.closest("[data-order-cancel]");
       var payBtn = event.target.closest("[data-order-pay]");
+      var mapBtn = event.target.closest("[data-map-parcel]");
+      if (mapBtn) {
+        showParcelMap(mapBtn);
+        return;
+      }
       if (payBtn) {
         payOrder(payBtn.getAttribute("data-order-pay"), payBtn);
       } else if (openBtn) {

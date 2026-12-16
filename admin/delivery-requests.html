@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Delivery requests | Rabbora Admin</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="../images/img-2.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/admin.css?v=admin-3" />
+  <link rel="stylesheet" href="css/delivery-requests.css?v=admin-1" />
+</head>
+<body class="admin admin--loading">
+
+  <a href="#adminContent" class="admin-skip">Skip to content</a>
+
+  <!-- Shown until GET /api/auth/me confirms an admin (admin-auth.js). -->
+  <div class="admin-boot" aria-hidden="true"><span class="admin-spinner"></span></div>
+
+  <div class="admin-layout" id="adminLayout">
+    <aside class="admin-sidebar" id="adminSidebar" aria-label="Admin navigation"></aside>
+    <div class="admin-scrim" id="adminScrim"></div>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <button type="button" class="admin-menu-toggle" id="adminMenuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="adminSidebar">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="admin-topbar__title">
+          <p class="admin-eyebrow">Delivery</p>
+          <h1 class="admin-page-title" id="adminPageTitle">Delivery requests</h1>
+        </div>
+        <div class="admin-user" id="adminUser"></div>
+      </header>
+
+      <main class="admin-content" id="adminContent">
+        <p class="admin-flash" id="adminFlash" role="status" aria-live="polite" hidden></p>
+
+        <p class="dr-intro">Date changes, complaints, returns and proof of delivery from customers. Customer contact details are not shown on this page; open an order to see its parcels and instructions.</p>
+
+        <div class="dr-tabs" role="tablist" aria-label="Delivery requests">
+          <button type="button" role="tab" id="drTab-reschedules" aria-controls="drPanel-reschedules" aria-selected="true" data-tab="reschedules">Date changes</button>
+          <button type="button" role="tab" id="drTab-issues" aria-controls="drPanel-issues" aria-selected="false" tabindex="-1" data-tab="issues">Issues and complaints</button>
+          <button type="button" role="tab" id="drTab-returns" aria-controls="drPanel-returns" aria-selected="false" tabindex="-1" data-tab="returns">Returns</button>
+          <button type="button" role="tab" id="drTab-order" aria-controls="drPanel-order" aria-selected="false" tabindex="-1" data-tab="order">Order details</button>
+        </div>
+
+        <!-- Date changes: approve or decline (js/delivery-requests.js). -->
+        <section class="admin-panel dr-panel" id="drPanel-reschedules" role="tabpanel" aria-labelledby="drTab-reschedules">
+          <div class="dr-head">
+            <h2 class="admin-section-title">Date changes</h2>
+            <label class="dr-filter">Status
+              <select id="drRescheduleStatus">
+                <option value="requested">Waiting for a decision</option>
+                <option value="">All</option>
+                <option value="approved">Approved</option>
+                <option value="declined">Declined</option>
+                <option value="cancelled">Cancelled by customer</option>
+              </select>
+            </label>
+          </div>
+          <p class="dr-muted">Approving a date sets the parcel's estimated delivery date to that day. Declining changes nothing else.</p>
+          <div id="drRescheduleList" class="dr-list" aria-live="polite"></div>
+        </section>
+
+        <!-- Issues and complaints: status and resolution (js/delivery-requests.js). -->
+        <section class="admin-panel dr-panel" id="drPanel-issues" role="tabpanel" aria-labelledby="drTab-issues" hidden>
+          <div class="dr-head">
+            <h2 class="admin-section-title">Issues and complaints</h2>
+            <label class="dr-filter">Status
+              <select id="drIssueStatus">
+                <option value="">All</option>
+                <option value="open">Open</option>
+                <option value="in_review">Being reviewed</option>
+                <option value="resolved">Resolved</option>
+                <option value="closed">Closed</option>
+              </select>
+            </label>
+          </div>
+          <div id="drIssueList" class="dr-list" aria-live="polite"></div>
+        </section>
+
+        <!-- Returns and replacements (js/delivery-requests.js). -->
+        <section class="admin-panel dr-panel" id="drPanel-returns" role="tabpanel" aria-labelledby="drTab-returns" hidden>
+          <div class="dr-head">
+            <h2 class="admin-section-title">Returns and replacements</h2>
+            <label class="dr-filter">Status
+              <select id="drReturnStatus">
+                <option value="">All</option>
+                <option value="requested">Requested</option>
+                <option value="approved">Approved</option>
+                <option value="item_received">Item received</option>
+                <option value="refund_recorded">Refund recorded</option>
+                <option value="replacement_sent">Replacement sent</option>
+                <option value="rejected">Rejected</option>
+                <option value="closed">Closed</option>
+              </select>
+            </label>
+          </div>
+          <p class="dr-muted">"Refund recorded" only records the decision. Refunds are still made by staff in the payment system.</p>
+          <div id="drReturnList" class="dr-list" aria-live="polite"></div>
+        </section>
+
+        <!-- One order: parcels, instructions, proof of delivery. -->
+        <section class="admin-panel dr-panel" id="drPanel-order" role="tabpanel" aria-labelledby="drTab-order" hidden>
+          <div class="dr-head">
+            <h2 class="admin-section-title">Order details</h2>
+          </div>
+          <form class="dr-order-form" id="drOrderForm" novalidate>
+            <label class="dr-filter" for="drOrderId">Order ID
+              <input id="drOrderId" name="orderId" type="text" inputmode="numeric" autocomplete="off" placeholder="For example 42" />
+            </label>
+            <button type="submit" class="admin-btn admin-btn--primary admin-btn--sm">Open order</button>
+            <p class="dr-muted">You can also choose "Open order" on any request in the other tabs. Parcels are added and changed in <a href="orders.html">Orders</a>, under Manage shipments.</p>
+          </form>
+
+          <div id="drOrderBody" aria-live="polite"></div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Logged in, but not an admin. -->
+  <div class="admin-denied" id="adminDenied" hidden>
+    <div class="admin-login__card">
+      <img class="admin-login__logo" src="../images/img-2.png" alt="Rabbora Living" width="64" height="64" />
+      <h1 class="admin-login__heading">Access denied</h1>
+      <p class="admin-login__sub">This account does not have admin access.</p>
+      <div class="admin-actions admin-actions--center">
+        <a class="admin-btn admin-btn--primary" href="../index.html">Back to the shop</a>
+        <button type="button" class="admin-btn admin-btn--ghost" data-admin-logout>Log out</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Backend not reachable. -->
+  <div class="admin-denied" id="adminOffline" hidden>
+    <div class="admin-login__card">
+      <h1 class="admin-login__heading">Admin panel unavailable</h1>
+      <p class="admin-login__sub"></p>
+      <div class="admin-actions admin-actions--center">
+        <button type="button" class="admin-btn admin-btn--primary" onclick="window.location.reload()">Try again</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../api-config.js"></script>
+  <script src="js/admin-auth.js?v=admin-3"></script>
+  <script src="js/delivery-requests.js?v=admin-1"></script>
+</body>
+</html>

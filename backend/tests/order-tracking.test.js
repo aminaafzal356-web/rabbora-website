@@ -373,6 +373,22 @@ realTest("one delivered parcel does not deliver the order while another parcel i
   assert.equal(await orderStatus(orderId), "delivered");
 });
 
+realTest("the delivered date is set once and a repeat 'delivered' update cannot change it", async () => {
+  const orderId = await makeOrder("shipped");
+  const p = await addParcel(orderId, "royal_mail");
+  await service.changeParcelStatus(orderId, p.id, { status: "delivered" }, adminId);
+  const first = await db.query("SELECT delivered_at FROM order_shipments WHERE id = $1", [p.id]);
+  assert.ok(first.rows[0].delivered_at, "delivered date recorded");
+
+  // A second 'delivered' is refused by the transition rules (same status).
+  await assert.rejects(
+    service.changeParcelStatus(orderId, p.id, { status: "delivered" }, adminId),
+    (e) => e.status === 409
+  );
+  const second = await db.query("SELECT delivered_at FROM order_shipments WHERE id = $1", [p.id]);
+  assert.equal(second.rows[0].delivered_at.getTime(), first.rows[0].delivered_at.getTime());
+});
+
 realTest("a cancelled parcel blocks 'delivered' and does not cancel the order", async () => {
   const orderId = await makeOrder("shipped");
   const a = await addParcel(orderId, "royal_mail");

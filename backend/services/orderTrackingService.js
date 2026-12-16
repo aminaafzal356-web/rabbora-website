@@ -19,6 +19,7 @@
 //   are not touched by this file.
 
 const db = require("../config/db");
+const { notifyParcelStatus } = require("./trackingNotificationService");
 const { withTransaction } = require("../utils/transaction");
 const { AppError, badRequest, notFound, conflict, validationError } = require("../utils/AppError");
 
@@ -26,19 +27,25 @@ const PARCEL_STATUSES = [
   "order_placed",
   "order_confirmed",
   "processing",
+  "packed",
   "dispatched",
   "in_transit",
   "out_for_delivery",
+  "delivery_attempted",
   "delivered",
+  "delayed",
   "cancelled",
   "returned",
 ];
 
 // Forward order of the normal journey. "cancelled" and "returned" are not on it.
+// "delivery_attempted" and "delayed" are not on it: an attempted delivery is
+// part of "out for delivery", and a delay is paused at the last stage reached.
 const STAGE_ORDER = [
   "order_placed",
   "order_confirmed",
   "processing",
+  "packed",
   "dispatched",
   "in_transit",
   "out_for_delivery",
@@ -61,23 +68,49 @@ function stageRank(status) {
 // Pure rules (no database), so they are easy to test.
 // ---------------------------------------------------------------
 
+// The stage a parcel is at, for the forward-only rule.
+//   delivery_attempted: still "out for delivery".
+//   delayed: paused at the last normal stage (lastStage), or null if unknown.
+function stageOf(status, lastStage) {
+  if (status === "delivery_attempted") return "out_for_delivery";
+  if (status === "delayed") return lastStage || null;
+  return status;
+}
+
 // Returns null when a parcel may move from `from` to `to`, otherwise the
-// reason it may not.
-function transitionProblem(from, to) {
+// reason it may not. lastStage is the last normal stage the parcel reached
+// (used only when the parcel is delayed).
+function transitionProblem(from, to, lastStage = null) {
   if (!PARCEL_STATUSES.includes(to)) return "Unknown parcel status.";
   if (from === to) return "The parcel is already in this status.";
   if (from === "cancelled" || from === "returned") {
     return "This parcel is closed, so its status cannot change.";
   }
+  if (to === "delayed") {
+    return from === "delivered" ? "A delivered parcel cannot be marked delayed." : null;
+  }
+  const current = stageOf(from, lastStage);
   if (to === "cancelled") {
-    return stageRank(from) <= stageRank("processing")
+    return stageRank(current) <= stageRank("processing")
       ? null
       : "A parcel can only be cancelled before it is dispatched.";
   }
   if (to === "returned") {
-    return from === "delivered" ? null : "A parcel can only be marked returned after it is delivered.";
+    return from === "delivered" || from === "delivery_attempted"
+      ? null
+      : "A parcel can only be marked returned after it is delivered or a delivery was attempted.";
   }
-  if (stageRank(to) <= stageRank(from)) return "A parcel cannot move backwards.";
+  if (to === "delivery_attempted") {
+    return from === "out_for_delivery" || (from === "delayed" && lastStage === "out_for_delivery")
+      ? null
+      : "A delivery can only be attempted while the parcel is out for delivery.";
+  }
+  // A delayed parcel may resume at its last stage (same stage is allowed).
+  if (from === "delayed") {
+    return stageRank(to) >= stageRank(current) ? null : "A parcel cannot move backwards.";
+  }
+  if (from === "delivery_attempted" && to === "out_for_delivery") return null; // another attempt
+  if (stageRank(to) <= stageRank(current)) return "A parcel cannot move backwards.";
   return null;
 }
 
@@ -90,6 +123,7 @@ function orderStatusAfterParcelChange(orderStatus, parcelStatus, allParcelsDeliv
     case "order_confirmed":
       return orderStatus === "pending" ? "confirmed" : null;
     case "processing":
+    case "packed":
       return orderStatus === "pending" || orderStatus === "confirmed" ? "processing" : null;
     case "dispatched":
     case "in_transit":
@@ -182,7 +216,7 @@ const PARCEL_COLUMNS = `
 const EVENT_COLUMNS = `
   e.id, e.shipment_id, e.status, e.description, e.location,
   to_char(e.occurred_at, 'YYYY-MM-DD"T"HH24:MI:SS') AS occurred_at,
-  e.created_by`;
+  e.created_by, e.source`;
 
 async function lockOrder(client, orderId) {
   const r = await client.query(
@@ -273,6 +307,8 @@ function formatEvent(row) {
     location: row.location || null,
     occurredAt: row.occurred_at,
     createdBy: row.created_by == null ? null : Number(row.created_by),
+    // 'manual' (entered by staff) or 'courier_api' (received from a courier).
+    source: row.source === "courier_api" ? "courier_api" : "manual",
   };
 }
 
@@ -467,7 +503,8 @@ async function changeParcelStatus(orderId, parcelId, input, adminId) {
       throw conflict("ORDER_CLOSED", "This order is cancelled or refunded, so its parcels cannot change status.");
     }
     const parcel = await lockParcel(client, orderId, parcelId);
-    const problem = transitionProblem(parcel.tracking_status, status);
+    const lastStage = await lastNormalStage(client, parcelId);
+    const problem = transitionProblem(parcel.tracking_status, status, lastStage);
     if (problem) throw conflict("INVALID_TRANSITION", problem);
 
     await client.query(
@@ -475,7 +512,8 @@ async function changeParcelStatus(orderId, parcelId, input, adminId) {
           SET tracking_status = $1::text,
               dispatched_at = CASE WHEN $1::text = 'dispatched' AND dispatched_at IS NULL
                                    THEN CURRENT_TIMESTAMP ELSE dispatched_at END,
-              delivered_at = CASE WHEN $1::text = 'delivered' THEN CURRENT_TIMESTAMP ELSE delivered_at END,
+              delivered_at = CASE WHEN $1::text = 'delivered' AND delivered_at IS NULL
+                                  THEN CURRENT_TIMESTAMP ELSE delivered_at END,
               updated_at = CURRENT_TIMESTAMP
         WHERE id = $2`,
       [status, parcelId]
@@ -512,7 +550,24 @@ async function changeParcelStatus(orderId, parcelId, input, adminId) {
         previousStatus: order.status,
       },
     };
+  }).then(async (result) => {
+    // Customer email, sent only after the change is committed. It never
+    // throws, and it never changes the result of the status update.
+    result.notification = await notifyParcelStatus(orderId, parcelId, status);
+    return result;
   });
+}
+
+// The most recent normal stage the parcel reached (ignores delayed and
+// delivery_attempted). Used to resume a delayed parcel correctly.
+async function lastNormalStage(client, parcelId) {
+  const r = await client.query(
+    `SELECT status FROM order_tracking_events
+      WHERE shipment_id = $1 AND status = ANY($2::text[])
+      ORDER BY occurred_at DESC, id DESC LIMIT 1`,
+    [parcelId, STAGE_ORDER]
+  );
+  return r.rows[0] ? r.rows[0].status : null;
 }
 
 // Adds a note or location update to a parcel without changing its status.
@@ -538,6 +593,8 @@ async function addParcelEvent(orderId, parcelId, input, adminId) {
 }
 
 module.exports = {
+  transitionProblem,
+  orderStatusAfterParcelChange,
   PARCEL_STATUSES,
   STAGE_ORDER,
   CLOSED_ORDER_STATUSES,

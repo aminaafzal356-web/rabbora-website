@@ -32,6 +32,8 @@
     { key: "storage", label: "Storage options", href: "storage-options.html", icon: "M3 9h14v7H3zM3 9l2-5h10l2 5M8 12h4" },
     { key: "inventory", label: "Inventory", href: "inventory.html", icon: "M3 5h14v3H3zM4 8h12v9H4zM8 11h4" },
     { key: "orders", label: "Orders", href: "orders.html", icon: "M5 3h10l1 4H4zM4 7h12v10H4zM8 11h4" },
+    { key: "delivery-requests", label: "Delivery requests", href: "delivery-requests.html", icon: "M4 3h12v14H4zM7 7h6M7 10h6M7 13h4" },
+    { key: "delivery-analytics", label: "Delivery analytics", href: "delivery-analytics.html", icon: "M3 17h14M5 14V9M9 14V5M13 14v-3M17 14V7" },
     { key: "customers", label: "Customers", href: "customers.html", icon: "M10 10a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM3 17c1-3.5 4-5 7-5s6 1.5 7 5" },
     { key: "reviews", label: "Reviews", href: "reviews.html", icon: "M10 3l2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L2.8 8.3l5-.7z" },
     { key: "fabric-samples", label: "Fabric Sample Requests", href: "fabric-sample-requests.html", icon: "M4 3h8l4 4v10H4zM12 3v4h4M7 10h6M7 13h6" },

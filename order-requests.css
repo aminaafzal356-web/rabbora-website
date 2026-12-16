@@ -1,0 +1,336 @@
+/* =========================================================
+   RABBORA LIVING — MY ORDER: DELIVERY, ISSUES AND RETURNS
+   (order-requests.html). Uses the design tokens in style.css
+   (loaded first). Light theme only. Responsive: phone first, a
+   16px side gutter, no horizontal page scroll.
+   ========================================================= */
+
+.req-page {
+  background: var(--color-ivory-soft);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  min-height: 60vh;
+}
+
+.req-hero {
+  padding: 2.5rem 0 1.5rem;
+  background: var(--color-ivory);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.req-hero__inner,
+.req-wrap {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding-left: 16px;
+  padding-right: 16px;
+  box-sizing: border-box;
+}
+
+.req-eyebrow {
+  margin: 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-brass);
+  font-weight: 600;
+}
+
+.req-hero__title {
+  margin: 0.5rem 0 0.75rem;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  line-height: 1.1;
+  color: var(--color-forest-dark);
+}
+
+.req-hero__sub {
+  margin: 0 0 0.9rem;
+  color: var(--color-ink);
+}
+
+.req-back-link {
+  margin: 0;
+}
+
+.req-back-link a {
+  color: var(--color-forest);
+  font-weight: 600;
+}
+
+.req-wrap {
+  display: grid;
+  gap: 1.25rem;
+  padding-top: 1.5rem;
+  padding-bottom: 3rem;
+}
+
+.req-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  padding: 1.25rem;
+  min-width: 0;
+}
+
+.req-card__title {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.6rem;
+  color: var(--color-forest-dark);
+}
+
+.req-subtitle {
+  margin: 1.5rem 0 0.6rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-forest-dark);
+}
+
+.req-muted {
+  color: #5d5d57;
+  font-size: 0.95rem;
+  margin: 0 0 0.9rem;
+}
+
+.req-flash {
+  margin: 0;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-sage);
+  color: var(--color-forest-dark);
+  font-weight: 600;
+}
+
+.req-flash.is-error {
+  background: #f6e3dc;
+  color: #7a2e1a;
+}
+
+/* ---- lists ---- */
+
+.req-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.req-item {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 0.85rem 1rem;
+  background: var(--color-ivory-soft);
+  min-width: 0;
+}
+
+.req-item__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+}
+
+.req-item__title {
+  margin: 0;
+  font-weight: 700;
+  color: var(--color-forest-dark);
+}
+
+.req-item__meta {
+  margin: 0.3rem 0 0;
+  font-size: 0.9rem;
+  color: #5d5d57;
+  overflow-wrap: anywhere;
+}
+
+.req-item__body {
+  margin: 0.5rem 0 0;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.req-item__actions {
+  margin-top: 0.6rem;
+}
+
+.req-badge {
+  display: inline-block;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: var(--color-sage);
+  color: var(--color-forest-dark);
+}
+
+.req-badge--warn {
+  background: #f3e6c9;
+  color: #6b4a12;
+}
+
+.req-badge--done {
+  background: var(--color-forest);
+  color: var(--color-white);
+}
+
+.req-badge--closed {
+  background: #e7e6e2;
+  color: #55534d;
+}
+
+.req-badge--alert {
+  background: #f6e3dc;
+  color: #7a2e1a;
+}
+
+/* ---- proof of delivery ---- */
+
+.req-proofs {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr));
+}
+
+.req-proof {
+  margin: 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-ivory-soft);
+  padding: 0.6rem;
+}
+
+.req-proof img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 240px;
+  object-fit: contain;
+  background: var(--color-white);
+  border-radius: var(--radius-sm);
+}
+
+.req-proof figcaption {
+  margin-top: 0.4rem;
+  font-size: 0.88rem;
+  color: #5d5d57;
+}
+
+/* ---- forms ---- */
+
+.req-form {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 0.75rem;
+}
+
+.req-field {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.req-field label {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.req-field input,
+.req-field select,
+.req-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.7rem 0.8rem;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--color-ink);
+  background: var(--color-white);
+  border: 1px solid #b9b6aa;
+  border-radius: var(--radius-sm);
+}
+
+.req-field textarea {
+  resize: vertical;
+}
+
+.req-field input:focus-visible,
+.req-field select:focus-visible,
+.req-field textarea:focus-visible {
+  outline: 2px solid var(--color-brass);
+  outline-offset: 2px;
+}
+
+.req-field.is-invalid input,
+.req-field.is-invalid select,
+.req-field.is-invalid textarea {
+  border-color: #a4452c;
+}
+
+.req-field__error {
+  margin: 0;
+  font-size: 0.88rem;
+  color: #a4452c;
+}
+
+.req-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.req-actions .btn,
+.req-item__actions .btn {
+  min-height: 44px;
+}
+
+.req-btn-small {
+  min-height: 40px;
+  padding: 0.4rem 0.9rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--color-forest);
+  background: var(--color-white);
+  border: 1px solid var(--color-forest);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+.req-btn-small:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.req-map {
+  width: 100%;
+  min-height: 260px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+/* ---- wide screens ---- */
+
+@media (min-width: 760px) {
+  .req-hero__inner,
+  .req-wrap {
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  .req-wrap {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  .req-flash {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .req-page * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

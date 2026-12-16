@@ -50,6 +50,7 @@ const enquiries = require("../controllers/enquiryController");
 const notifications = require("../controllers/notificationController");
 const newsletter = require("../controllers/newsletterController");
 const tracking = require("../controllers/orderTrackingController");
+const customerEmails = require("../controllers/customerEmailController");
 const { requireAdmin } = require("../middleware/auth");
 
 const router = express.Router();
@@ -103,5 +104,30 @@ router.patch("/orders/:orderId/parcels/:parcelId", tracking.updateParcel);
 router.post("/orders/:orderId/parcels/:parcelId/status", tracking.changeStatus);
 router.post("/orders/:orderId/parcels/:parcelId/events", tracking.addEvent);
 router.get("/orders/:orderId/parcels/:parcelId/events", tracking.listEvents);
+router.post("/orders/:orderId/parcels/:parcelId/courier-sync", tracking.courierSync);
+
+// Customer emails: tracking emails and order confirmations (status, attempts,
+// last error) and the manual Retry. Admin only, via requireAdmin above.
+router.get("/customer-emails", customerEmails.list);
+router.post("/customer-emails/:kind/:id/retry", customerEmails.retry);
+
+// Phase 2: customer requests (delivery instructions, rescheduling, issues,
+// returns) and the delivery analytics report. Admin only, via requireAdmin above.
+const adminRequests = require("../controllers/adminRequestsController");
+router.get("/orders/:orderId/delivery-preferences", adminRequests.preferences);
+router.get("/reschedule-requests", adminRequests.listReschedules);
+router.post("/reschedule-requests/:requestId/decision", adminRequests.decideReschedule);
+router.get("/issues", adminRequests.listIssues);
+router.get("/issues/:issueId", adminRequests.getIssue);
+router.patch("/issues/:issueId", adminRequests.updateIssue);
+router.get("/returns", adminRequests.listReturns);
+router.patch("/returns/:returnId", adminRequests.updateReturn);
+router.get("/delivery-analytics", adminRequests.analytics);
+
+// Phase 2 proof of delivery: photo and signature per delivered parcel.
+const proofOfDelivery = require("../controllers/proofOfDeliveryController");
+router.get("/orders/:orderId/proofs", proofOfDelivery.adminList);
+router.get("/orders/:orderId/parcels/:parcelNumber/proof/:kind", proofOfDelivery.adminImage);
+router.post("/orders/:orderId/parcels/:parcelNumber/proof", proofOfDelivery.adminUpload);
 
 module.exports = router;

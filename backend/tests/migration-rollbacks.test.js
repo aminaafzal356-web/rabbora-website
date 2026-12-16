@@ -9,6 +9,9 @@ const path = require("path");
 const DB_DIR = path.join(__dirname, "..", "database");
 
 const ROLLBACKS = [
+  "order_proof_of_delivery_rollback.sql",
+  "order_phase2_requests_rollback.sql",
+  "order_tracking_parcel_locations_rollback.sql",
   "order_tracking_email_retries_and_courier_rollback.sql",
   "order_tracking_statuses_and_notifications_rollback.sql",
   "order_tracking_rollback.sql",

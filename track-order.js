@@ -21,15 +21,18 @@
 
   // Wording for every status the server can send (same codes as the backend).
   var PARCEL_LABELS = {
-    order_placed: "Order placed",
+    order_placed: "Order received",
     order_confirmed: "Confirmed",
     processing: "Processing",
+    packed: "Packed",
     dispatched: "Dispatched",
     in_transit: "In transit",
     out_for_delivery: "Out for delivery",
+    delivery_attempted: "Delivery attempted",
     delivered: "Delivered",
+    delayed: "Delayed",
     cancelled: "Cancelled",
-    returned: "Returned"
+    returned: "Returned to sender"
   };
 
   var ORDER_LABELS = {
@@ -47,6 +50,7 @@
     "order_placed",
     "order_confirmed",
     "processing",
+    "packed",
     "dispatched",
     "in_transit",
     "out_for_delivery",
@@ -55,8 +59,16 @@
 
   var CLOSED_NOTES = {
     cancelled: "This parcel has been cancelled.",
-    returned: "This parcel has been returned."
+    returned: "This parcel has been returned to sender."
   };
+
+  // Shown above the stages for parcels that need attention.
+  var ATTENTION_NOTES = {
+    delivery_attempted: "A delivery was attempted but could not be completed. Contact us if you have questions about the next delivery.",
+    delayed: "This parcel is delayed. Contact us if you have questions."
+  };
+
+  var MANUAL_TRACKING_NOTE = "Tracking updates are added manually by Rabbora. Please check back for the latest delivery information.";
 
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July",
     "August", "September", "October", "November", "December"];
@@ -70,6 +82,9 @@
   var statusEl = document.getElementById("trackStatus");
   var results = document.getElementById("trackResults");
   var busy = false;
+  // The order number and email of the last successful lookup. Kept only in
+  // memory for the map button; never stored in the browser.
+  var lastLookup = null;
 
   var FIELDS = {
     orderNumber: { input: orderInput, error: document.getElementById("trackOrderNumberError") },
@@ -173,6 +188,17 @@
     return parts.join(" ");
   }
 
+  // Where a parcel sits on the stage list. An attempted delivery is still
+  // "out for delivery"; a delayed parcel is shown at its last normal stage.
+  function stageForDisplay(p) {
+    if (p.status === "delivery_attempted") return "out_for_delivery";
+    if (p.status === "delayed") {
+      var last = (p.events || []).filter(function (e) { return STAGES.indexOf(e.status) !== -1; })[0];
+      return last ? last.status : "";
+    }
+    return p.status;
+  }
+
   function stagesHtml(status) {
     var current = STAGES.indexOf(status);
     var items = STAGES.map(function (code, i) {
@@ -230,9 +256,19 @@
       "</header>" +
       (closed
         ? '<p class="track-closed">' + esc(CLOSED_NOTES[p.status]) + " Contact us if you have any questions.</p>"
-        : stagesHtml(p.status)) +
+        : (ATTENTION_NOTES[p.status] ? '<p class="track-closed">' + esc(ATTENTION_NOTES[p.status]) + "</p>" : "") +
+          stagesHtml(stageForDisplay(p))) +
       '<dl class="track-facts">' + facts + "</dl>" +
       (trackingLink ? '<p class="track-parcel__link">' + trackingLink + "</p>" : "") +
+      // The map is offered only when the courier's live location feed is verified (p.liveMap)
+      // and the parcel is out for delivery. It loads only when the customer opens it.
+      (p.status === "out_for_delivery" && p.liveMap === true
+        ? '<div class="track-map-block">' +
+            '<button type="button" class="btn btn--outline-forest track-map__open" data-map-parcel="' + number +
+            '" aria-expanded="false">Show map of last recorded position</button>' +
+            '<div class="track-map__body" hidden></div>' +
+          "</div>"
+        : "") +
       '<h4 class="track-subhead">Tracking history</h4>' +
       timelineHtml(p.events) +
       "</section>";
@@ -257,6 +293,7 @@
       html += '<div class="track-empty"><p>Your order has been received. Shipment details will appear here once your parcels have been recorded.</p></div>';
     }
 
+    if (parcels.length) html += '<p class="track-manual">' + esc(MANUAL_TRACKING_NOTE) + "</p>";
     html += '<p class="track-help">Questions about your order? <a href="contact.html">Contact us</a>.</p>';
 
     results.innerHTML = html;
@@ -335,11 +372,65 @@
       setBusy(false);
       if (result.ok && result.data && result.data.success) {
         setStatus("Your order details are below.", "success");
+        lastLookup = { orderNumber: orderNumber, email: email };
         render(result.data);
         return;
       }
       failed(result);
     });
+  });
+
+  // ---------- live delivery map ----------
+  // Opens the map for one parcel. The position is fetched only now, and the
+  // map library loads only now. A second click hides the map again.
+  function showMapFor(button) {
+    var block = button.parentNode;
+    var body = block.querySelector(".track-map__body");
+    if (!body || !lastLookup || !api) return;
+
+    if (!body.hidden) {
+      body.hidden = true;
+      button.setAttribute("aria-expanded", "false");
+      return;
+    }
+    body.hidden = false;
+    button.setAttribute("aria-expanded", "true");
+    body.innerHTML = '<p class="track-muted">Loading map…</p>';
+
+    api.request("/track-order/location", {
+      method: "POST",
+      body: {
+        orderNumber: lastLookup.orderNumber,
+        email: lastLookup.email,
+        parcelNumber: Number(button.getAttribute("data-map-parcel"))
+      }
+    }).then(function (result) {
+      if (!(result.ok && result.data && result.data.success)) {
+        body.innerHTML = '<p class="track-muted">' + esc(
+          (result.data && result.data.message) || "We couldn't load the map right now. Please try again later."
+        ) + "</p>";
+        return;
+      }
+      if (!result.data.available) {
+        body.innerHTML = '<p class="track-muted">' + esc(result.data.message) + "</p>";
+        return;
+      }
+      return window.RabboraParcelMap.show(body, result.data.position);
+    }).catch(function () {
+      body.innerHTML = '<p class="track-muted">We couldn\'t load the map right now. Please try again later.</p>';
+    });
+  }
+
+  results.addEventListener("click", function (event) {
+    var target = event.target;
+    var button = target && target.closest ? target.closest("[data-map-parcel]") : null;
+    if (!button) return;
+    if (!window.RabboraParcelMap) {
+      var body = button.parentNode.querySelector(".track-map__body");
+      if (body) body.innerHTML = '<p class="track-muted">The map is not available on this page.</p>';
+      return;
+    }
+    showMapFor(button);
   });
 
   // Clear a field's message as soon as the customer edits it.

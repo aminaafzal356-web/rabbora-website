@@ -42,6 +42,14 @@ router.post(
   c.trackOrder
 );
 
+// The live map's position for one parcel. Same checks and the same limits as the lookup.
+router.post(
+  "/location",
+  limitByIp(limiters.ip, TOO_MANY),
+  limitByOrderNumber(limiters.orderNumber, TOO_MANY),
+  c.trackParcelLocation
+);
+
 router.limiters = limiters; // used by the automated tests only
 
 module.exports = router;

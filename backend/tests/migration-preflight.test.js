@@ -45,7 +45,7 @@ async function preflightAfter(change) {
 before(async () => {
   if (!RUN) return;
   // The migrations this preflight guards must already be applied to the test database.
-  for (const f of ["order_tracking.sql", "order_tracking_statuses_and_notifications.sql", "order_tracking_email_retries_and_courier.sql"]) {
+  for (const f of ["order_tracking.sql", "order_tracking_statuses_and_notifications.sql", "order_tracking_email_retries_and_courier.sql", "order_tracking_parcel_locations.sql", "order_phase2_requests.sql"]) {
     await db.query(fs.readFileSync(path.join(__dirname, "..", "database", f), "utf8"));
   }
 });
@@ -65,6 +65,12 @@ realTest("the preflight refuses when a column a new table needs is missing (roll
   const r = await preflightAfter("ALTER TABLE order_emails RENAME COLUMN last_error TO last_error_renamed");
   assert.equal(r.ok, false);
   assert.match(r.message, /order_emails\.last_error/);
+});
+
+realTest("the preflight refuses when a parcel position column is missing once its table exists (rolled back)", async () => {
+  const r = await preflightAfter("ALTER TABLE order_parcel_locations RENAME COLUMN accuracy_m TO accuracy_renamed");
+  assert.equal(r.ok, false);
+  assert.match(r.message, /order_parcel_locations\.accuracy_m/);
 });
 
 realTest("the preflight refuses when an order column the payment path needs is missing (rolled back)", async () => {

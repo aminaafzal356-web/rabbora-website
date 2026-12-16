@@ -148,8 +148,10 @@ test("a customer parcel carries only customer-safe fields", () => {
   const parcel = service.formatCustomerParcel(INTERNAL_PARCEL_ROW, []);
   assert.deepEqual(Object.keys(parcel).sort(), [
     "courier", "deliveredAt", "dispatchedAt", "estimatedDeliveryDate", "events",
-    "parcelNumber", "status", "statusLabel", "trackingNumber", "trackingUrl",
+    "liveMap", "parcelNumber", "status", "statusLabel", "trackingNumber", "trackingUrl",
   ]);
+  // liveMap is a yes/no flag only. It is false until a courier location feed is verified.
+  assert.equal(parcel.liveMap, false);
   assert.deepEqual(Object.keys(parcel.courier).sort(), ["name", "otherName"]);
   assert.equal(JSON.stringify(parcel).includes("INTERNAL"), false, "admin delivery notes never go out");
   assert.equal(JSON.stringify(parcel).includes("created_by") || JSON.stringify(parcel).includes("createdBy"), false);
@@ -296,7 +298,12 @@ test("the site footer links to the tracking page under the name Track Your Order
   assert.doesNotMatch(footer, /label: "Track Order"/);
 });
 
-test("the tracking page is not in the sitemap (it is marked noindex)", () => {
+// sitemapService.js belongs to the search-engine (SEO) work, committed separately.
+// This check runs as soon as that file is present.
+const SITEMAP_PRESENT = fs.existsSync(path.join(ROOT, "backend/services/sitemapService.js"));
+test("the tracking page is not in the sitemap (it is marked noindex)", {
+  skip: SITEMAP_PRESENT ? false : "sitemapService.js is part of the SEO work, not this change",
+}, () => {
   const sitemap = read("backend/services/sitemapService.js");
   assert.doesNotMatch(sitemap, /track-order/);
 });
@@ -460,6 +467,19 @@ realTest("tracking history comes back newest first, with the recorded wording", 
   });
 });
 
+realTest("a parcel with no recorded updates yet gives an empty history, not an error", async () => {
+  resetLimits();
+  const email = nextEmail("noevents");
+  const order = await makeOrder({ email, status: "shipped" });
+  await makeParcel(order.id, 1, { status: "dispatched", tracking: "NOEVENTS1" });
+  await withServer(async (base) => {
+    const res = await post(base, { orderNumber: order.orderNumber, email });
+    assert.equal(res.status, 200);
+    assert.equal(res.json.parcels.length, 1);
+    assert.deepEqual(res.json.parcels[0].events, []);
+  });
+});
+
 realTest("a delivered parcel and a fully delivered order are shown as delivered", async () => {
   resetLimits();
   const email = nextEmail("delivered");
@@ -483,7 +503,7 @@ realTest("cancelled and returned parcels are shown as such and counted separatel
   await makeParcel(order.id, 3, { status: "delivered", deliveredAt: "2026-12-02 09:00:00" });
   await withServer(async (base) => {
     const res = await post(base, { orderNumber: order.orderNumber, email });
-    assert.deepEqual(res.json.parcels.map((p) => p.statusLabel), ["Cancelled", "Returned", "Delivered"]);
+    assert.deepEqual(res.json.parcels.map((p) => p.statusLabel), ["Cancelled", "Returned to sender", "Delivered"]);
     assert.equal(res.json.progress.cancelled, 1);
     assert.equal(res.json.progress.returned, 1);
     assert.equal(res.json.progress.delivered, 1);

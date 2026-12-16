@@ -89,6 +89,16 @@ app.use(...createOriginGuard(ALLOWED_ORIGINS));
 // cookie; it is trusted only when the Stripe-Signature header is valid.
 app.post("/api/payments/stripe/webhook", express.raw({ type: "application/json", limit: "1mb" }), paymentRoutes.webhook);
 
+// Proof-of-delivery uploads (Phase 2): the image is sent as base64 inside JSON,
+// so this one staff route gets a larger limit (a 2 MB image is about 2.8 MB of
+// text). Registered BEFORE the general parser below, which then skips this
+// request because its body is already parsed. The route checks the type and size itself.
+app.post(
+  "/api/admin/orders/:orderId/parcels/:parcelNumber/proof",
+  express.json({ limit: "3mb" }),
+  (req, res, next) => next()
+);
+
 // Parse JSON request bodies (limit protects against huge bodies).
 app.use(express.json({ limit: "200kb" }));
 
@@ -242,4 +252,14 @@ app.listen(PORT, (err) => {
   const emailService = require("./services/emailService");
   console.log(emailService.describe());
   emailService.configWarnings().forEach((w) => console.warn("Password reset warning: " + w));
+  // Tracking, customer email and courier settings: on / off and why. Never
+  // prints a key or address. A fatal problem (for example a test database in
+  // production) stops the server.
+  const trackingSettings = require("./config/trackingSettings").report();
+  if (trackingSettings.fatal.length) {
+    process.exit(1);
+  }
+  // Automatic retries for tracking emails and order confirmations (only when
+  // one of their switches is on).
+  require("./services/customerEmailSweep").startCustomerEmailSweep();
 });

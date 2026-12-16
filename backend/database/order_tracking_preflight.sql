@@ -34,7 +34,8 @@ orders_columns(name) AS (
 ),
 tracking_tables(name) AS (
   VALUES ('couriers'), ('order_shipments'), ('order_tracking_events'),
-         ('order_tracking_notifications'), ('order_emails'), ('email_attempts')
+         ('order_tracking_notifications'), ('order_emails'), ('email_attempts'),
+         ('order_parcel_locations')
 ),
 -- owner: 'base' = created by order_tracking.sql (and its own columns);
 --        'statuses' = created by order_tracking_statuses_and_notifications.sql;
@@ -83,7 +84,13 @@ expected_columns(tbl, col, owner) AS (
   ('email_attempts', 'order_email_id', 'email'), ('email_attempts', 'attempt_no', 'email'),
   ('email_attempts', 'triggered_by', 'email'), ('email_attempts', 'outcome', 'email'),
   ('email_attempts', 'error_code', 'email'), ('email_attempts', 'failure_kind', 'email'),
-  ('email_attempts', 'admin_user_id', 'email'), ('email_attempts', 'created_at', 'email')
+  ('email_attempts', 'admin_user_id', 'email'), ('email_attempts', 'created_at', 'email'),
+  -- owner 'location' = added by order_tracking_parcel_locations.sql (the whole table is new).
+  ('order_parcel_locations', 'id', 'location'), ('order_parcel_locations', 'shipment_id', 'location'),
+  ('order_parcel_locations', 'order_id', 'location'), ('order_parcel_locations', 'latitude', 'location'),
+  ('order_parcel_locations', 'longitude', 'location'), ('order_parcel_locations', 'accuracy_m', 'location'),
+  ('order_parcel_locations', 'recorded_at', 'location'), ('order_parcel_locations', 'source', 'location'),
+  ('order_parcel_locations', 'created_by', 'location'), ('order_parcel_locations', 'created_at', 'location')
 ),
 -- Index and constraint names the migrations create, and the table each belongs to.
 expected_names(name, tbl) AS (
@@ -101,7 +108,8 @@ expected_names(name, tbl) AS (
   ('order_emails_once', 'order_emails'),
   ('order_emails_due_idx', 'order_emails'),
   ('email_attempts_tracking_no', 'email_attempts'),
-  ('email_attempts_order_no', 'email_attempts')
+  ('email_attempts_order_no', 'email_attempts'),
+  ('order_parcel_locations_latest_idx', 'order_parcel_locations')
 ),
 index_now AS (
   SELECT i.relname AS name, t.relname AS tbl
@@ -248,7 +256,8 @@ results AS (
            WHEN to_regclass('public.order_shipments') IS NULL THEN 'order_tracking.sql'
            WHEN to_regclass('public.order_tracking_notifications') IS NULL THEN 'order_tracking_statuses_and_notifications.sql'
            WHEN to_regclass('public.order_emails') IS NULL THEN 'order_tracking_email_retries_and_courier.sql'
-           ELSE 'none: all three order tracking migrations are present' END
+           WHEN to_regclass('public.order_parcel_locations') IS NULL THEN 'order_tracking_parcel_locations.sql'
+           ELSE 'none: all four order tracking migrations are present' END
 
   UNION ALL
   -- H. Approximate sizes, for information only (from planner statistics, not exact counts).
@@ -259,7 +268,8 @@ results AS (
     JOIN pg_namespace n ON n.oid = c.relnamespace
    WHERE n.nspname = 'public' AND c.relkind = 'r'
      AND c.relname IN ('orders', 'users', 'order_shipments', 'order_tracking_events',
-                       'order_tracking_notifications', 'order_emails', 'email_attempts')
+                       'order_tracking_notifications', 'order_emails', 'email_attempts',
+                       'order_parcel_locations')
 ),
 summary AS (
   SELECT 'Z. overall'::text AS section,
