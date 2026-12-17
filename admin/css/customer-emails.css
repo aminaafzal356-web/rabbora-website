@@ -1,0 +1,25 @@
+/* Customer emails panel (admin). Uses the admin design tokens. */
+.ce-panel { margin-top: 1.5rem; }
+.ce-head { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: space-between; align-items: flex-start; }
+.ce-muted, .ce-meta { color: #6b6b61; font-size: .9rem; margin: .25rem 0 0; }
+.ce-notice { margin: .75rem 0; padding: .6rem .8rem; border: 1px solid var(--color-border, #e6dfcf); border-radius: 6px; background: var(--color-ivory-soft, #faf7f0); font-size: .9rem; }
+.ce-filters { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: 1rem 0; }
+.ce-filters button { border: 1px solid var(--color-border, #e6dfcf); background: #fff; border-radius: 999px; padding: .35rem .85rem; font: inherit; font-size: .9rem; cursor: pointer; }
+.ce-filters button[aria-pressed="true"] { background: var(--color-forest, #1b3a2f); color: #fff; border-color: var(--color-forest, #1b3a2f); }
+.ce-filters select { border: 1px solid var(--color-border, #e6dfcf); border-radius: 6px; padding: .35rem .6rem; font: inherit; font-size: .9rem; }
+.ce-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .75rem; }
+.ce-item { display: grid; grid-template-columns: minmax(0, 1.4fr) auto minmax(0, 2fr) auto; gap: .75rem 1rem; align-items: start; padding: .9rem 1rem; border: 1px solid var(--color-border, #e6dfcf); border-radius: 8px; background: #fff; }
+.ce-item__order { font-weight: 600; margin: 0; }
+.ce-item__type { margin: .15rem 0 0; font-size: .9rem; color: #444; }
+.ce-error { margin: .35rem 0 0; font-size: .9rem; color: #8a2d1f; }
+.ce-badge { display: inline-block; padding: .2rem .6rem; border-radius: 999px; font-size: .8rem; font-weight: 600; }
+.ce-badge--warn { background: #fdf0d5; color: #7a5300; }
+.ce-badge--ok { background: #e3f1e6; color: #1f5a2c; }
+.ce-badge--info { background: #e5eef9; color: #1d4f86; }
+.ce-badge--danger { background: #f9e1dc; color: #8a2d1f; }
+.ce-flash { padding: .6rem .8rem; border-radius: 6px; background: var(--color-ivory-soft, #faf7f0); border: 1px solid var(--color-border, #e6dfcf); font-size: .92rem; }
+.ce-pager { display: flex; gap: .5rem; justify-content: flex-end; margin-top: 1rem; }
+@media (max-width: 720px) {
+  .ce-item { grid-template-columns: 1fr; }
+  .ce-item__action { justify-self: start; }
+}

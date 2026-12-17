@@ -10,7 +10,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/admin.css?v=admin-3" />
-  <link rel="stylesheet" href="css/order-tracking.css?v=admin-3" />
+  <link rel="stylesheet" href="css/order-tracking.css?v=admin-6" />
+  <link rel="stylesheet" href="css/customer-emails.css?v=admin-6" />
 </head>
 <body class="admin admin--loading">
 
@@ -43,6 +44,36 @@
 
         <!-- Shipments for the selected order (js/order-tracking.js, Part 2). -->
         <section class="admin-panel ot-panel" id="shipmentPanel" aria-label="Shipments" hidden tabindex="-1"></section>
+
+        <!-- Customer emails: tracking emails and order confirmations (js/customer-emails.js). -->
+        <section class="admin-panel ce-panel" id="customerEmailsPanel" aria-labelledby="ceTitle">
+          <div class="ce-head">
+            <div>
+              <h2 class="admin-section-title" id="ceTitle">Customer emails</h2>
+              <p class="ce-muted">Tracking emails and order confirmations. Customer email addresses are not shown here. Automatic tries stop after 3 attempts. A failed email can be retried by hand, up to 6 attempts in total.</p>
+            </div>
+            <button type="button" class="admin-btn admin-btn--ghost admin-btn--sm" id="ceRefresh">Refresh</button>
+          </div>
+          <p class="ce-notice" id="ceSwitches" hidden></p>
+          <div class="ce-filters" role="group" aria-label="Filter by status">
+            <button type="button" data-ce-state="all" aria-pressed="true">All</button>
+            <button type="button" data-ce-state="pending" aria-pressed="false">Pending</button>
+            <button type="button" data-ce-state="sent" aria-pressed="false">Sent</button>
+            <button type="button" data-ce-state="retried" aria-pressed="false">Retried</button>
+            <button type="button" data-ce-state="failed" aria-pressed="false">Failed</button>
+            <label class="admin-label" for="ceKind" style="margin-left:auto;">Type</label>
+            <select id="ceKind">
+              <option value="all">All types</option>
+              <option value="tracking">Tracking emails</option>
+              <option value="order">Order confirmations</option>
+            </select>
+          </div>
+          <div id="ceBody" aria-live="polite"></div>
+          <div class="ce-pager">
+            <button type="button" class="admin-btn admin-btn--ghost admin-btn--sm" id="cePrev">Previous</button>
+            <button type="button" class="admin-btn admin-btn--ghost admin-btn--sm" id="ceNext">Next</button>
+          </div>
+        </section>
 
         <section class="admin-panel">
           <div class="admin-toolbar admin-toolbar--three-plain">
@@ -103,6 +134,7 @@
   <script src="../api-config.js"></script>
   <script src="js/admin-auth.js?v=admin-3"></script>
   <script src="js/orders.js?v=admin-3"></script>
-  <script src="js/order-tracking.js?v=admin-3"></script>
+  <script src="js/order-tracking.js?v=admin-6"></script>
+  <script src="js/customer-emails.js?v=admin-9"></script>
 </body>
 </html>

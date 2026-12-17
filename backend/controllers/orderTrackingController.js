@@ -11,7 +11,8 @@
 
 const service = require("../services/orderTrackingService");
 const { parseId } = require("../utils/validate");
-const { badRequest, notFound } = require("../utils/AppError");
+const { AppError, badRequest, notFound } = require("../utils/AppError");
+const courierSyncService = require("../services/courierSyncService");
 
 function ids(req) {
   const orderId = parseId(req.params.orderId);
@@ -75,8 +76,21 @@ async function listEvents(req, res) {
   res.json({ success: true, events });
 }
 
+// Asks the courier for updates on one parcel. Returns mode "manual" with the
+// reason when the courier is not live, so staff can see that nothing was checked.
+async function courierSync(req, res) {
+  const orderId = parseId(req.params.orderId);
+  const parcelId = parseId(req.params.parcelId);
+  if (!orderId || !parcelId) throw notFound("Parcel not found.");
+  const result = await courierSyncService.syncParcelFromCourier(orderId, parcelId);
+  if (result.status !== 200) throw new AppError(result.status, result.code, result.message);
+  res.set("Cache-Control", "no-store");
+  res.json({ success: true, ...result });
+}
+
 module.exports = {
   listCouriers,
+  courierSync,
   getTracking,
   createParcel,
   updateParcel,

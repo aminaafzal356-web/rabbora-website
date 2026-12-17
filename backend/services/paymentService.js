@@ -27,6 +27,7 @@
 const crypto = require("crypto");
 const db = require("../config/db");
 const { withTransaction } = require("../utils/transaction");
+const orderEmailService = require("./orderEmailService");
 const { toPence } = require("../utils/pricing");
 const { AppError, notFound } = require("../utils/AppError");
 const stripeConfig = require("../config/stripe");
@@ -251,7 +252,17 @@ async function markPaidFromSession(session, source) {
       return { result: "no_order" };
     }
     return applyPaidLocked(client, r.rows[0], session, source);
-  });
+  }).then(afterPaid);
+}
+
+// Runs only after the paid transaction has committed. Sends the order
+// confirmation in the background, so the payment response is not delayed.
+// The confirmation is sent at most once per order (see orderEmailService).
+function afterPaid(outcome) {
+  if (outcome && (outcome.result === "paid" || outcome.result === "repaired") && outcome.orderId) {
+    orderEmailService.sendOrderConfirmation(outcome.orderId).catch(() => {});
+  }
+  return outcome;
 }
 
 // Marks an order paid from a PaymentIntent that Stripe reports as succeeded.
@@ -268,7 +279,7 @@ async function markPaidFromIntent(intent, source) {
     const r = await client.query("SELECT * FROM orders WHERE id = $1 FOR UPDATE", [orderId]);
     if (!r.rows[0]) return { result: "no_order" };
     return applyPaidLocked(client, r.rows[0], intent, source);
-  });
+  }).then(afterPaid);
 }
 
 // Removes from the basket the lines the paid order contained. Lines the

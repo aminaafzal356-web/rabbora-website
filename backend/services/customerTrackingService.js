@@ -14,6 +14,7 @@
 const db = require("../config/db");
 const { progressOf } = require("./orderTrackingService");
 const { AppError } = require("../utils/AppError");
+const { liveMapOffered } = require("./liveLocationFeeds");
 
 const NOT_FOUND_CODE = "TRACKING_NOT_FOUND";
 const NOT_FOUND_MESSAGE =
@@ -31,15 +32,18 @@ const ORDER_LABELS = {
 };
 
 const PARCEL_LABELS = {
-  order_placed: "Order placed",
+  order_placed: "Order received",
   order_confirmed: "Confirmed",
   processing: "Processing",
+  packed: "Packed",
   dispatched: "Dispatched",
   in_transit: "In transit",
   out_for_delivery: "Out for delivery",
+  delivery_attempted: "Delivery attempted",
   delivered: "Delivered",
+  delayed: "Delayed",
   cancelled: "Cancelled",
-  returned: "Returned",
+  returned: "Returned to sender",
 };
 
 // Customer-safe shape of one event in a parcel's history.
@@ -69,6 +73,9 @@ function formatCustomerParcel(row, events) {
     dispatchedAt: row.dispatched_at || null,
     estimatedDeliveryDate: row.estimated_delivery_date || null,
     deliveredAt: row.delivered_at || null,
+    // True only for a courier whose location feed is verified and switched on.
+    // Until then the live map is not offered for any parcel.
+    liveMap: liveMapOffered(row.courier_code),
     events: events.map(formatCustomerEvent),
   };
 }
@@ -86,11 +93,32 @@ async function findOrderTracking(orderNumber, email) {
   );
   const order = found.rows[0];
   if (!order) throw new AppError(404, NOT_FOUND_CODE, NOT_FOUND_MESSAGE);
+  return loadTrackingFor(order);
+}
 
+// Signed-in customer: tracking for one of their own orders (or any order for
+// an admin). Someone else's order gives the same 404 as a missing one.
+async function findOwnOrderTracking(user, orderId) {
+  const found = await db.query(
+    `SELECT o.id, o.order_number, o.status, o.user_id,
+            to_char(o.created_at, 'YYYY-MM-DD"T"HH24:MI:SS') AS placed_at
+       FROM orders o
+      WHERE o.id = $1`,
+    [orderId]
+  );
+  const order = found.rows[0];
+  if (!order || (order.user_id !== user.id && user.role !== "admin")) {
+    throw new AppError(404, NOT_FOUND_CODE, NOT_FOUND_MESSAGE);
+  }
+  return loadTrackingFor(order);
+}
+
+// Parcels, history and progress for an order row already checked by the caller.
+async function loadTrackingFor(order) {
   const orderId = Number(order.id);
 
   const parcelRows = await db.query(
-    `SELECT s.id, s.parcel_number, s.courier_other_name, s.tracking_number, s.tracking_url,
+    `SELECT s.id, s.parcel_number, s.courier_code, s.courier_other_name, s.tracking_number, s.tracking_url,
             s.tracking_status,
             to_char(s.dispatched_at, 'YYYY-MM-DD"T"HH24:MI:SS') AS dispatched_at,
             to_char(s.estimated_delivery_date, 'YYYY-MM-DD') AS estimated_delivery_date,
@@ -147,6 +175,7 @@ async function findOrderTracking(orderNumber, email) {
 }
 
 module.exports = {
+  findOwnOrderTracking,
   NOT_FOUND_CODE,
   NOT_FOUND_MESSAGE,
   ORDER_LABELS,

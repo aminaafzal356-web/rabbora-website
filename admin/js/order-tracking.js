@@ -23,21 +23,24 @@
 
   // Same parcel statuses as backend/services/orderTrackingService.js.
   var STATUSES = [
-    { code: "order_placed", label: "Order placed", tone: "neutral" },
+    { code: "order_placed", label: "Order received", tone: "neutral" },
     { code: "order_confirmed", label: "Order confirmed", tone: "neutral" },
     { code: "processing", label: "Processing", tone: "neutral" },
+    { code: "packed", label: "Packed", tone: "neutral" },
     { code: "dispatched", label: "Dispatched", tone: "warn" },
     { code: "in_transit", label: "In transit", tone: "warn" },
     { code: "out_for_delivery", label: "Out for delivery", tone: "warn" },
+    { code: "delivery_attempted", label: "Delivery attempted", tone: "danger" },
     { code: "delivered", label: "Delivered", tone: "ok" },
+    { code: "delayed", label: "Delayed", tone: "danger" },
     { code: "cancelled", label: "Cancelled", tone: "off" },
-    { code: "returned", label: "Returned", tone: "danger" }
+    { code: "returned", label: "Returned to sender", tone: "danger" }
   ];
   var STATUS_BY_CODE = {};
   STATUSES.forEach(function (s) { STATUS_BY_CODE[s.code] = s; });
 
   // The normal journey, in order. Cancelled and returned are not on it.
-  var STAGES = ["order_placed", "order_confirmed", "processing", "dispatched", "in_transit", "out_for_delivery", "delivered"];
+  var STAGES = ["order_placed", "order_confirmed", "processing", "packed", "dispatched", "in_transit", "out_for_delivery", "delivered"];
 
   var ORDER_LABELS = { pending: "Pending", confirmed: "Confirmed", processing: "Processing", shipped: "Shipped", delivered: "Delivered", cancelled: "Cancelled", refunded: "Refunded" };
   var ORDER_TONE = { pending: "warn", confirmed: "neutral", processing: "neutral", shipped: "ok", delivered: "ok", cancelled: "off", refunded: "off" };
@@ -68,17 +71,30 @@
   }
 
   // Returns null when a parcel may move from `from` to `to`, otherwise the reason.
+  // Guidance only: the server applies the same rules and has the final say.
+  // For a delayed parcel the server knows the last stage, so this does not
+  // block a resume; the server will reject an impossible one.
   function transitionProblem(from, to) {
     if (!STATUS_BY_CODE[to]) return "Choose a valid status.";
     if (from === to) return "The parcel is already in this status.";
     if (from === "cancelled" || from === "returned") return "This parcel is closed, so its status cannot change.";
+    if (to === "delayed") return from === "delivered" ? "A delivered parcel cannot be marked delayed." : null;
     if (to === "cancelled") {
-      return stageRank(from) <= stageRank("processing") ? null : "A parcel can only be cancelled before it is dispatched.";
+      return stageRank(from === "delivery_attempted" ? "out_for_delivery" : from) <= stageRank("processing")
+        ? null : "A parcel can only be cancelled before it is dispatched.";
     }
     if (to === "returned") {
-      return from === "delivered" ? null : "A parcel can only be marked returned after it is delivered.";
+      return from === "delivered" || from === "delivery_attempted" ? null
+        : "A parcel can only be marked returned after it is delivered or a delivery was attempted.";
     }
-    if (stageRank(to) <= stageRank(from)) return "A parcel cannot move backwards.";
+    if (to === "delivery_attempted") {
+      return from === "out_for_delivery" || from === "delayed" ? null
+        : "A delivery can only be attempted while the parcel is out for delivery.";
+    }
+    if (from === "delayed") return null;
+    if (from === "delivery_attempted" && to === "out_for_delivery") return null;
+    var fromRank = from === "delivery_attempted" ? stageRank("out_for_delivery") : stageRank(from);
+    if (stageRank(to) <= fromRank) return "A parcel cannot move backwards.";
     return null;
   }
 
@@ -207,6 +223,8 @@
           '<h2 class="admin-panel__title ot-head__title" id="otTitle" tabindex="-1">Order ' + esc(state.orderNumber || "") + " " +
             (state.orderStatus ? orderBadge(state.orderStatus) : "") + "</h2>" +
           '<p class="admin-hint">An order can have several parcels. Each parcel has its own courier, tracking number and history.</p>' +
+          '<p class="ot-notice" role="note"><strong>Tracking updates are added manually.</strong> There is no live courier feed. ' +
+            "A parcel shows only the statuses staff record here, and customers see the same updates on their tracking page.</p>" +
         "</div>" +
         '<div class="ot-head__actions">' +
           '<button type="button" class="admin-btn admin-btn--primary" data-ot="new"' + (state.closed || state.loading || state.loadError ? " disabled" : "") +
@@ -353,12 +371,43 @@
                 '<time class="ot-timeline__time" datetime="' + esc(e.occurredAt || "") + '">' + esc(dateTime(e.occurredAt)) + "</time></div>" +
               (e.description ? '<p class="ot-timeline__text">' + esc(e.description) + "</p>" : "") +
               (e.location ? '<p class="ot-timeline__meta">Location: ' + esc(e.location) + "</p>" : "") +
-              '<p class="ot-timeline__meta">' + (e.createdBy == null ? "Admin not recorded" : "Added by an admin") + "</p>" +
+              (e.source === "courier_api"
+                ? '<p class="ot-timeline__meta"><span class="ot-source ot-source--courier">From courier</span> Received automatically from the courier.</p>'
+                : '<p class="ot-timeline__meta"><span class="ot-source ot-source--manual">Entered manually</span> ' + (e.createdBy == null ? "Recorded by staff." : "Added by a staff member.") + "</p>") +
             "</div>" +
           "</li>"
         );
       }).join("") + "</ol>"
     );
+  }
+
+  // Plain wording for why a courier is not checked automatically.
+  var COURIER_REASON = {
+    "manual-only": "This courier has no automatic tracking. Updates are entered manually.",
+    "switched-off": "Automatic courier tracking is switched off for this courier. Updates are entered manually.",
+    "credentials-missing": "Courier credentials are not set up yet. Updates are entered manually.",
+    "endpoint-missing": "The courier connection is not set up yet. Updates are entered manually.",
+    "not-confirmed": "The courier connection has not been confirmed yet. Updates are entered manually."
+  };
+
+  function courierHtml(p) {
+    return (
+      '<p class="ot-muted">Courier tracking is <strong>not active</strong> for this parcel, so every update here is entered by staff.</p>' +
+      '<div class="ot-courier-check">' +
+        '<button type="button" class="admin-btn admin-btn--ghost admin-btn--sm" data-ot="courier-sync" data-parcel-id="' + esc(p.id) + '">Check courier for updates</button>' +
+        '<p class="ot-muted ot-courier-check__note" id="ot-courier-note-' + esc(p.id) + '" role="status"></p>' +
+      "</div>"
+    );
+  }
+
+  function courierSyncMessage(result) {
+    if (result.mode === "courier" && result.error) {
+      return "The courier could not be reached (" + result.error + "). Nothing was changed. Try again later.";
+    }
+    if (result.mode === "courier") {
+      return "Courier checked: " + (result.stored || 0) + " new update(s) added" + (result.skipped ? ", " + result.skipped + " skipped" : "") + ".";
+    }
+    return COURIER_REASON[result.reason] || "Courier tracking is not active. Updates are entered manually.";
   }
 
   function parcelHtml(p) {
@@ -382,6 +431,7 @@
         '<div class="ot-parcel__section"><h4 class="ot-subhead">Update status</h4>' + statusPart + "</div>" +
         '<details class="ot-disclosure"><summary>Edit shipment details</summary>' + detailsFormHtml(p) + "</details>" +
         '<details class="ot-disclosure"><summary>Add a tracking note</summary>' + noteFormHtml(p) + "</details>" +
+        '<div class="ot-parcel__section"><h4 class="ot-subhead">Courier updates</h4>' + courierHtml(p) + "</div>" +
         '<div class="ot-parcel__section"><h4 class="ot-subhead">Tracking history</h4>' + timelineHtml(p.events) + "</div>" +
       "</article>"
     );
@@ -542,6 +592,18 @@
     return "/admin/orders/" + encodeURIComponent(state.orderId);
   }
 
+  // Asks the courier for updates on one parcel. Says plainly when nothing was checked.
+  function courierSync(button) {
+    var parcelId = button.getAttribute("data-parcel-id");
+    var note = document.getElementById("ot-courier-note-" + parcelId);
+    button.disabled = true;
+    A.request(base() + "/parcels/" + encodeURIComponent(parcelId) + "/courier-sync", { method: "POST" }).then(function (result) {
+      button.disabled = false;
+      if (note) note.textContent = result.ok && result.data ? courierSyncMessage(result.data) : "The courier check could not be run.";
+      if (result.ok && result.data && result.data.mode === "courier" && !result.data.error) load();
+    });
+  }
+
   function saveNew(form) {
     var v = readValues(form);
     if (!A.showErrors(form, validateParcel(v))) return;
@@ -665,6 +727,8 @@
       render();
     } else if (action === "retry") {
       load();
+    } else if (action === "courier-sync") {
+      courierSync(button);
     }
   });
 

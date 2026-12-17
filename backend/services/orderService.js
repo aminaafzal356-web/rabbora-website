@@ -14,6 +14,7 @@
 const db = require("../config/db");
 const { withTransaction } = require("../utils/transaction");
 const notificationService = require("./notificationService");
+const orderEmailService = require("./orderEmailService");
 const { toPence, fromPence, penceToNumeric, CURRENCY } = require("../utils/pricing");
 const { AppError, notFound, badRequest, forbidden, conflict } = require("../utils/AppError");
 const { checkUnitPrice } = require("../routes/cart");
@@ -292,6 +293,12 @@ async function placeOrder(user, input) {
 
     return formatOrder(order, items);
   });
+
+  // Order confirmation for orders that are not waiting for an online payment.
+  // Online orders are confirmed by paymentService once the payment is recorded.
+  // Background send: checkout never waits for the email.
+  // (The flag is read again here, because `online` is local to the transaction.)
+  if (!stripeConfig.isConfigured()) orderEmailService.sendOrderConfirmation(placed.id).catch(() => {});
 
   // Admin notification: only after the order is committed.
   await notificationService.notifyEvent({
