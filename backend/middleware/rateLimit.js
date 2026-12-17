@@ -40,6 +40,20 @@ class RateLimiter {
     };
   }
 
+  // Checks the key WITHOUT recording a hit. Returns { allowed, retryAfterSeconds }.
+  // Used where only failures should count (for example, failed logins).
+  peek(key) {
+    const now = Date.now();
+    const entry = this.hits.get(key);
+    if (!entry || entry.resetAt <= now) {
+      return { allowed: true, retryAfterSeconds: 0 };
+    }
+    return {
+      allowed: entry.count < this.limit,
+      retryAfterSeconds: Math.max(1, Math.ceil((entry.resetAt - now) / 1000)),
+    };
+  }
+
   sweep() {
     const now = Date.now();
     for (const [key, entry] of this.hits) {

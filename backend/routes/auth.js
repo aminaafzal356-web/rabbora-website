@@ -27,8 +27,52 @@ const {
 } = require("../config/session");
 const { sendWelcomeEmail } = require("../services/welcomeEmailService");
 const notificationService = require("../services/notificationService");
+const { RateLimiter, limitByIp, clientIp } = require("../middleware/rateLimit");
 
 const router = express.Router();
+
+// Login limits. Only FAILED logins are counted, so a customer who signs in
+// correctly is never counted against.
+//   * ipFailures:    30 failed logins per 15 minutes from one IP address.
+//   * emailFromIp:   10 failed logins per 15 minutes for one email from one IP.
+//                    Keyed by IP too, so one attacker cannot lock an account
+//                    for the real customer on a different connection.
+//   * emailFailures: 50 failed logins per hour for one email from any IP. This
+//                    slows guessing spread across many addresses. It is the one
+//                    limit that an attacker could use to lock a known account;
+//                    it is set high on purpose and is documented as a trade-off.
+// The counts live in this server's memory (see middleware/rateLimit.js).
+const FIFTEEN_MINUTES = 15 * 60 * 1000;
+const ONE_HOUR = 60 * 60 * 1000;
+const LOGIN_TOO_MANY = "Too many login attempts. Please wait 15 minutes and try again.";
+const loginLimiters = {
+  ipFailures: new RateLimiter({ limit: 30, windowMs: FIFTEEN_MINUTES }),
+  emailFromIp: new RateLimiter({ limit: 10, windowMs: FIFTEEN_MINUTES }),
+  emailFailures: new RateLimiter({ limit: 50, windowMs: ONE_HOUR }),
+};
+
+// Returns the Retry-After seconds when any login limit is already used up,
+// otherwise null. Does not record anything.
+function loginBlockedFor(ip, email) {
+  const checks = [
+    loginLimiters.ipFailures.peek(ip),
+    loginLimiters.emailFromIp.peek(`${ip}|${email}`),
+    loginLimiters.emailFailures.peek(email),
+  ];
+  const blocked = checks.filter((c) => !c.allowed);
+  if (blocked.length === 0) return null;
+  return Math.max(...blocked.map((c) => c.retryAfterSeconds));
+}
+
+// Records one failed login against each limit.
+function recordLoginFailure(ip, email) {
+  loginLimiters.ipFailures.hit(ip);
+  loginLimiters.emailFromIp.hit(`${ip}|${email}`);
+  loginLimiters.emailFailures.hit(email);
+}
+
+// Registration: 10 new accounts per hour from one IP address.
+const registerLimiter = new RateLimiter({ limit: 10, windowMs: ONE_HOUR });
 
 // Same rules as the Create Account form (frontend register.js) and the
 // users table (backend/database/users.sql).
@@ -88,7 +132,12 @@ function validateRegistration(body) {
 }
 
 // POST /api/register
-router.post("/register", async (req, res) => {
+const limitRegister = limitByIp(
+  registerLimiter,
+  "Too many new accounts from this connection. Please wait an hour and try again."
+);
+
+router.post("/register", limitRegister, async (req, res) => {
   const body = req.body && typeof req.body === "object" ? req.body : {};
   const { values, errors } = validateRegistration(body);
 
@@ -228,6 +277,14 @@ router.post("/login", async (req, res) => {
     });
   }
 
+  // Checked before the database is asked, so a guessing run stops here.
+  const ip = clientIp(req);
+  const retryAfter = loginBlockedFor(ip, values.email);
+  if (retryAfter !== null) {
+    res.set("Retry-After", String(retryAfter));
+    return res.status(429).json({ success: false, code: "TOO_MANY_REQUESTS", message: LOGIN_TOO_MANY });
+  }
+
   try {
     // 1. Find the account by its (lowercase) email.
     const result = await db.query(
@@ -248,6 +305,7 @@ router.post("/login", async (req, res) => {
 
     // 3. Unknown email, wrong password or inactive account -> same answer.
     if (!user || !passwordMatches || passwordTooLong || user.is_active !== true) {
+      recordLoginFailure(ip, values.email);
       return res.status(401).json({
         success: false,
         message: INVALID_LOGIN_MESSAGE,
@@ -372,5 +430,8 @@ router.get("/me", async (req, res) => {
     });
   }
 });
+
+router.loginLimiters = loginLimiters; // used by the automated tests only
+router.registerLimiter = registerLimiter; // used by the automated tests only
 
 module.exports = router;

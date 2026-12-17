@@ -48,8 +48,19 @@ const { apiNotFound, errorHandler } = require("./middleware/errorHandler");
 const { createSiteMiddleware, resolveFrontendDir, frontendCandidates } = require("./middleware/staticSite");
 const { buildAllowedOrigins, createOriginGuard } = require("./middleware/originCheck");
 const { createSeoRouter } = require("./routes/seo");
+const { siteUrl } = require("./utils/siteUrl");
+const productionCheck = require("./config/productionCheck");
 
 const PORT = Number(process.env.PORT) || 5000;
+
+// Production-only requirements (config/productionCheck.js), checked before the
+// port opens. A fatal problem stops the server. Values are never printed.
+const productionReport = productionCheck.evaluate(process.env);
+productionReport.warnings.forEach((w) => console.warn("Production settings warning: " + w));
+productionReport.fatal.forEach((f) => console.error("Production settings FATAL: " + f));
+if (productionReport.fatal.length) {
+  process.exit(1);
+}
 
 const app = express();
 
@@ -68,11 +79,12 @@ if (IS_PRODUCTION) {
 // The allowed list is in middleware/originCheck.js. In development it includes
 // the Live Server frontend (localhost:5500) and this server itself
 // (localhost:PORT and 127.0.0.1:PORT). In production (NODE_ENV=production) it
-// contains only the addresses in FRONTEND_ORIGIN.
+// contains only the live site (SITE_URL) and the addresses in FRONTEND_ORIGIN.
 const originConfig = buildAllowedOrigins({
   port: PORT,
   isProduction: IS_PRODUCTION,
   frontendOrigin: process.env.FRONTEND_ORIGIN,
+  siteOrigin: siteUrl(),
 });
 const ALLOWED_ORIGINS = originConfig.origins;
 if (originConfig.ignored.length) {
@@ -146,7 +158,12 @@ app.get("/api/health", (req, res) => {
 
 // TEMPORARY — checks that the backend can reach PostgreSQL.
 // Remove once real database-backed routes exist.
+// Development only: on the live site it answers as an unknown route, so the
+// public cannot learn anything about the database from it.
 app.get("/api/db-test", async (req, res) => {
+  if (IS_PRODUCTION) {
+    return res.status(404).json({ success: false, code: "NOT_FOUND", message: "API route not found" });
+  }
   try {
     await db.testConnection();
     res.json({

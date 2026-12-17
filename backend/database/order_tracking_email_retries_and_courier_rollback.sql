@@ -18,10 +18,10 @@ BEGIN;
 
 DO $$
 DECLARE
-  stamp text := to_char(clock_timestamp(), 'YYYYMMDDHH24MISSUS') || '_' || substr(md5(random()::text), 1, 6);
+  -- Short stamp: keeps every renamed name under PostgreSQL's 63-character limit.
+  stamp text := to_char(clock_timestamp(), 'YYYYMMDDHH24MISS') || '_' || substr(md5(random()::text), 1, 4);
   idx text;
   seq text;
-  r record;
 BEGIN
   IF to_regclass('order_emails') IS NOT NULL THEN
     EXECUTE format('ALTER TABLE order_emails RENAME TO %I', 'order_emails_retired_' || stamp);
@@ -49,19 +49,11 @@ BEGIN
     END IF;
   END LOOP;
 
-  -- Rename the kept tables' remaining constraints (CHECK and FOREIGN KEY), so
-  -- that the migration creates them under their normal names when re-applied.
-  FOREACH idx IN ARRAY ARRAY['order_emails_retired_' || stamp, 'email_attempts_retired_' || stamp] LOOP
-    IF to_regclass(idx) IS NOT NULL THEN
-      FOR r IN
-        SELECT c.conname AS cn
-          FROM pg_constraint c
-         WHERE c.conrelid = idx::regclass AND c.contype IN ('c', 'f', 'u', 'p')
-      LOOP
-        EXECUTE format('ALTER TABLE %I RENAME CONSTRAINT %I TO %I', idx, r.cn, r.cn || '_r' || stamp);
-      END LOOP;
-    END IF;
-  END LOOP;
+  -- CHECK and FOREIGN KEY constraint names belong to their own table, so the
+  -- kept tables can keep them: re-applying the migration creates new tables
+  -- with the same names without a clash. Primary keys and unique constraints
+  -- are backed by indexes, which were renamed above, so they are already
+  -- stamped. (Renaming them again made names too long for PostgreSQL.)
 END $$;
 
 COMMIT;

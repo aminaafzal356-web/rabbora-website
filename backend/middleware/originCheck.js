@@ -34,10 +34,18 @@ function normalizeOrigin(value) {
   return url.origin;
 }
 
-function buildAllowedOrigins({ port = 5000, isProduction = false, frontendOrigin = "" } = {}) {
+// siteOrigin: the live site address (SITE_URL). In production it is always
+// allowed, so a missing or partial FRONTEND_ORIGIN cannot block the live
+// site's own requests (browsers send an Origin header on same-site requests too).
+function buildAllowedOrigins({ port = 5000, isProduction = false, frontendOrigin = "", siteOrigin = "" } = {}) {
+  // The Live Server address is kept in every mode (an existing, deliberate
+  // developer workflow). This server's own development address is not.
   const list = [...LOCAL_FRONTEND_ORIGINS];
   if (!isProduction) {
     list.push(`http://localhost:${port}`, `http://127.0.0.1:${port}`);
+  } else {
+    const site = normalizeOrigin(siteOrigin);
+    if (site) list.push(site);
   }
   const ignored = [];
   String(frontendOrigin || "")
