@@ -1,18 +1,305 @@
-/* Rabbora Living — admin: delivery services, ratings and SMS (Phase 4).
-   Loaded after support-tickets.css; only adds what that file does not define. */
+/* Rabbora Living — admin: delivery services, ratings and SMS (admin/css/delivery-services.css).
+   Phase 4. Loaded after admin.css, support-tickets.css and delivery-requests.css.
 
-.st-check {
+   Every rule that changes a shared class (st-*, dr-*, admin-btn, admin-section-title,
+   and so on) is limited to this page's three panels, so the other admin pages keep
+   their look. Colours, radii and fonts come from the admin tokens in admin.css (--a-*). */
+
+:root {
+  --ds-field-border: rgba(35, 35, 32, 0.2);
+  --ds-field-focus: rgba(164, 123, 76, 0.2);
+  --ds-soft: #faf8f3;
+  --ds-hover: #fcfbf8;
+}
+
+/* =========================================================
+   Page intro and tabs (inside .admin-content)
+   ========================================================= */
+
+.admin-content:has(#dsPanel-services) > .dr-intro {
+  max-width: 62ch;
+  margin: 0 0 1.25rem;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--a-muted);
+}
+
+.admin-content:has(#dsPanel-services) > .dr-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.35rem;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 1.5rem;
+  padding: 0.3rem;
+  overflow-x: auto;
+  border: 1px solid var(--a-border);
+  border-radius: 999px;
+  background: var(--a-white);
+  box-shadow: var(--a-shadow);
+  -webkit-overflow-scrolling: touch;
+}
+
+.admin-content:has(#dsPanel-services) > .dr-tabs [role="tab"] {
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding: 0.5rem 1.1rem;
+  border: 0;
+  border-bottom: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--a-muted);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.admin-content:has(#dsPanel-services) > .dr-tabs [role="tab"]:hover {
+  color: var(--a-forest-dark);
+}
+
+.admin-content:has(#dsPanel-services) > .dr-tabs [role="tab"][aria-selected="true"] {
+  background: var(--a-forest);
+  color: var(--a-white);
+}
+
+.admin-content:has(#dsPanel-services) > .dr-tabs [role="tab"]:focus-visible {
+  outline: 2px solid var(--a-brass);
+  outline-offset: 2px;
+}
+
+/* =========================================================
+   The three panels
+   ========================================================= */
+
+:is(#dsPanel-services, #dsPanel-feedback, #dsPanel-sms).admin-panel {
+  margin-bottom: 1.5rem;
+  padding: 1.25rem;
+  border-radius: var(--a-radius);
+}
+
+@media (min-width: 768px) {
+  :is(#dsPanel-services, #dsPanel-feedback, #dsPanel-sms).admin-panel {
+    padding: 1.75rem;
+  }
+}
+
+/* Section heading. admin.css never defined .admin-section-title, so it is styled here. */
+:is(#dsPanel-services, #dsPanel-feedback, #dsPanel-sms) .admin-section-title {
+  margin: 0;
+  font-family: var(--a-display);
+  font-size: 1.7rem;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--a-forest-dark);
+}
+
+:is(#dsPanel-services, #dsPanel-feedback, #dsPanel-sms) .dr-head {
+  align-items: center;
+  padding-bottom: 0.9rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--a-border);
+}
+
+/* Description paragraph directly under a heading. */
+:is(#dsPanel-services, #dsPanel-feedback, #dsPanel-sms) > p.st-muted {
+  max-width: 70ch;
+  margin: 0 0 1.25rem;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--a-muted);
+}
+
+/* Muted helper and empty-state text. */
+:is(#dsPanel-services, #dsPanel-feedback, #dsPanel-sms) .st-muted {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--a-muted);
+}
+
+:is(#dsPanel-services, #dsPanel-feedback, #dsPanel-sms) p.st-muted:empty {
+  display: none;
+}
+
+/* Error text: a clear banner, hidden when empty. */
+:is(#dsPanel-services, #dsPanel-feedback, #dsPanel-sms) .st-error {
+  margin: 0 0 1rem;
+  padding: 0.7rem 0.9rem;
+  border-radius: var(--a-radius-sm);
+  background: var(--a-off-bg);
+  color: var(--a-off);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+:is(#dsPanel-services, #dsPanel-feedback, #dsPanel-sms) .st-error[hidden] {
+  display: none;
+}
+
+/* =========================================================
+   Forms: fields, checkboxes, actions
+   ========================================================= */
+
+:is(#dsPanel-services, #dsPanel-feedback, #dsPanel-sms) .st-field {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--a-forest-dark);
+}
+
+:is(#dsPanel-services, #dsPanel-feedback, #dsPanel-sms)
+  :is(.st-field input:not([type="checkbox"]), .st-field select, .st-field textarea, .st-filters input, .st-filters select) {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  box-sizing: border-box;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--ds-field-border);
+  border-radius: var(--a-radius-sm);
+  background: var(--a-white);
+  color: var(--a-ink);
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 400;
+  line-height: 1.4;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+:is(#dsPanel-services, #dsPanel-feedback, #dsPanel-sms)
+  :is(.st-field input:not([type="checkbox"]), .st-field select, .st-field textarea, .st-filters input, .st-filters select)::placeholder {
+  color: rgba(35, 35, 32, 0.42);
+}
+
+:is(#dsPanel-services, #dsPanel-feedback, #dsPanel-sms)
+  :is(.st-field input:not([type="checkbox"]), .st-field select, .st-field textarea, .st-filters input, .st-filters select):focus {
+  outline: none;
+  border-color: var(--a-brass);
+  box-shadow: 0 0 0 3px var(--ds-field-focus);
+}
+
+:is(#dsPanel-services, #dsPanel-feedback, #dsPanel-sms)
+  :is(.st-field input, .st-field select, .st-field textarea)[aria-invalid="true"] {
+  border-color: #c06b55;
+}
+
+:is(#dsPanel-services, #dsPanel-feedback, #dsPanel-sms)
+  :is(.st-field input, .st-field select, .st-field textarea):disabled {
+  background: var(--a-bg);
+  color: var(--a-muted);
+}
+
+:is(#dsPanel-services, #dsPanel-feedback, #dsPanel-sms) .st-field select {
+  padding-right: 2.2rem;
+  cursor: pointer;
+}
+
+:is(#dsPanel-services, #dsPanel-feedback, #dsPanel-sms) .st-check {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.55rem;
+  margin: 0.25rem 0;
   font-size: 0.9rem;
-  margin: 0.5rem 0;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--a-ink);
+  cursor: pointer;
 }
+
+:is(#dsPanel-services, #dsPanel-feedback, #dsPanel-sms) .st-check input {
+  flex: 0 0 auto;
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
+  accent-color: var(--a-forest);
+}
+
+:is(#dsPanel-services, #dsPanel-feedback, #dsPanel-sms) .st-form {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0;
+}
+
+:is(#dsPanel-services, #dsPanel-feedback, #dsPanel-sms) .st-section {
+  margin: 0 0 0.2rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--a-border);
+  font-family: var(--a-display);
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: var(--a-forest-dark);
+}
+
+:is(#dsPanel-services, #dsPanel-feedback, #dsPanel-sms) .st-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.25rem;
+}
+
+/* Filters row on the Ratings tab. */
+:is(#dsPanel-services, #dsPanel-feedback, #dsPanel-sms) .st-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.85rem;
+  align-items: end;
+  margin: 0 0 1.25rem;
+}
+
+:is(#dsPanel-services, #dsPanel-feedback, #dsPanel-sms) .st-filters .admin-btn {
+  width: 100%;
+  min-height: 44px;
+}
+
+/* =========================================================
+   Buttons: consistent height, hover, focus and disabled states
+   ========================================================= */
+
+:is(#dsPanel-services, #dsPanel-feedback, #dsPanel-sms) .admin-btn {
+  min-height: 42px;
+  padding: 0 1.25rem;
+  border-radius: var(--a-radius-sm);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+}
+
+:is(#dsPanel-services, #dsPanel-feedback, #dsPanel-sms) .admin-btn--sm {
+  min-height: 40px;
+  padding: 0 1rem;
+}
+
+:is(#dsPanel-services, #dsPanel-feedback, #dsPanel-sms) .admin-btn--primary:hover:not(:disabled) {
+  box-shadow: 0 4px 12px rgba(18, 40, 31, 0.18);
+}
+
+:is(#dsPanel-services, #dsPanel-feedback, #dsPanel-sms) .admin-btn--ghost:hover:not(:disabled) {
+  background: var(--ds-hover);
+  border-color: var(--a-forest);
+}
+
+:is(#dsPanel-services, #dsPanel-feedback, #dsPanel-sms) .admin-btn:focus-visible {
+  outline: 2px solid var(--a-brass);
+  outline-offset: 2px;
+}
+
+:is(#dsPanel-services, #dsPanel-feedback, #dsPanel-sms) .admin-btn:disabled {
+  opacity: 0.55;
+  cursor: wait;
+  box-shadow: none;
+}
+
+/* =========================================================
+   Cards: the new-service form and each service / rating card
+   ========================================================= */
 
 .ds-grid {
   display: grid;
-  grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
-  gap: 1.25rem;
+  grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
+  gap: 1.5rem;
   align-items: start;
 }
 
@@ -22,53 +309,144 @@
   min-width: 0;
 }
 
-.ds-card {
-  background: #fff;
-  border: 1px solid #e6e1d8;
-  border-radius: 10px;
-  padding: 1rem 1.1rem;
+:is(#dsPanel-services, #dsPanel-feedback) .ds-card {
   display: grid;
-  gap: 0.6rem;
+  gap: 0.9rem;
   min-width: 0;
+  padding: 1.25rem;
+  border: 1px solid var(--a-border);
+  border-radius: var(--a-radius);
+  background: var(--a-white);
+  box-shadow: var(--a-shadow);
 }
 
-.ds-card__head {
+:is(#dsPanel-services, #dsPanel-feedback) .ds-card__head {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 0.75rem;
   flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.6rem 0.9rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--a-border);
 }
 
-.ds-card__title {
-  font-size: 1rem;
+:is(#dsPanel-services, #dsPanel-feedback) .ds-card__title {
   margin: 0;
+  min-width: 0;
+  font-family: var(--a-display);
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1.25;
+  color: var(--a-ink);
   overflow-wrap: anywhere;
+}
+
+:is(#dsPanel-services, #dsPanel-feedback) .ds-card__title .st-muted {
+  font-family: var(--a-mono);
+  font-size: 0.76rem;
+  color: var(--a-muted);
 }
 
 .ds-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
 }
 
-.ds-status {
+/* Feedback comment text inside a rating card. */
+:is(#dsPanel-feedback) .st-msg__body {
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  border-radius: var(--a-radius-sm);
+  background: var(--ds-soft);
   font-size: 0.92rem;
-  line-height: 1.5;
-  margin-bottom: 1rem;
+  line-height: 1.6;
+  color: var(--a-ink);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   Status badges
+   ========================================================= */
+
+:is(#dsPanel-services, #dsPanel-feedback, #dsPanel-sms) .st-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.22rem 0.7rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  background: #eee9dc;
+  color: #4a4636;
+}
+
+:is(#dsPanel-services, #dsPanel-feedback, #dsPanel-sms) .st-badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.8;
+}
+
+:is(#dsPanel-services, #dsPanel-feedback, #dsPanel-sms) .st-badge--ok {
+  background: var(--a-ok-bg);
+  color: var(--a-ok);
+}
+
+:is(#dsPanel-services, #dsPanel-feedback, #dsPanel-sms) .st-badge--off {
+  background: var(--a-off-bg);
+  color: var(--a-off);
+}
+
+:is(#dsPanel-services, #dsPanel-feedback, #dsPanel-sms) .st-badge--warn {
+  background: var(--a-warn-bg);
+  color: var(--a-warn);
+}
+
+/* =========================================================
+   SMS status summary
+   ========================================================= */
+
+.ds-status {
+  margin: 0 0 1.25rem;
+  padding: 0.95rem 1.1rem;
+  border-left: 3px solid var(--a-forest);
+  border-radius: var(--a-radius-sm);
+  background: var(--a-ivory);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--a-ink);
+}
+
+.ds-status:empty {
+  display: none;
 }
 
 .ds-status p {
-  margin: 0.25rem 0;
+  margin: 0.2rem 0;
 }
+
+.ds-status p:first-child {
+  font-weight: 600;
+  color: var(--a-forest-dark);
+}
+
+/* =========================================================
+   Tables (SMS messages)
+   ========================================================= */
 
 .ds-table-wrap {
   width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
-  border: 1px solid #e6e1d8;
-  border-radius: 10px;
-  background: #fff;
+  border: 1px solid var(--a-border);
+  border-radius: var(--a-radius-sm);
+  background: var(--a-white);
 }
 
 .ds-table {
@@ -77,41 +455,95 @@
   font-size: 0.88rem;
 }
 
-.ds-table th,
-.ds-table td {
+.ds-table th {
+  padding: 0.7rem 0.85rem;
+  background: var(--ds-soft);
+  border-bottom: 1px solid var(--a-border);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
   text-align: left;
-  padding: 0.6rem 0.75rem;
-  border-bottom: 1px solid #efeae1;
-  vertical-align: top;
+  text-transform: uppercase;
+  color: var(--a-muted);
   white-space: nowrap;
 }
 
-.ds-table th {
-  font-weight: 600;
-  background: #faf8f4;
+.ds-table td {
+  min-width: 7rem;
+  padding: 0.75rem 0.85rem;
+  border-bottom: 1px solid var(--a-border);
+  vertical-align: middle;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
-.ds-table tr:last-child td {
+.ds-table tbody tr:last-child td {
   border-bottom: 0;
 }
 
+.ds-table tbody tr:hover {
+  background: var(--ds-hover);
+}
+
+.ds-table td.st-muted {
+  padding: 1.5rem 0.85rem;
+  text-align: center;
+}
+
+/* Rating stars. */
 .ds-stars {
   color: #b8862b;
   letter-spacing: 0.08em;
-  font-size: 1rem;
 }
 
-@media (max-width: 900px) {
+/* =========================================================
+   Layout breakpoints
+   ========================================================= */
+
+@media (max-width: 1023px) {
   .ds-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
-@media (max-width: 560px) {
-  .ds-row {
-    grid-template-columns: 1fr;
+@media (max-width: 640px) {
+  :is(#dsPanel-services, #dsPanel-feedback, #dsPanel-sms).admin-panel {
+    padding: 1rem;
   }
-  .ds-card {
-    padding: 0.85rem;
+
+  :is(#dsPanel-services, #dsPanel-feedback, #dsPanel-sms) .admin-section-title {
+    font-size: 1.5rem;
+  }
+
+  .admin-content:has(#dsPanel-services) > .dr-tabs {
+    width: 100%;
+  }
+
+  .ds-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  :is(#dsPanel-services, #dsPanel-feedback) .ds-card {
+    padding: 1rem;
+  }
+
+  :is(#dsPanel-services, #dsPanel-feedback, #dsPanel-sms) .st-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  :is(#dsPanel-services, #dsPanel-feedback, #dsPanel-sms) .st-actions .admin-btn {
+    width: 100%;
+  }
+
+  :is(#dsPanel-services, #dsPanel-feedback, #dsPanel-sms) .st-filters {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 420px) {
+  :is(#dsPanel-services, #dsPanel-feedback, #dsPanel-sms) .st-filters {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
