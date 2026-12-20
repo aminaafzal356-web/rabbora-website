@@ -117,12 +117,28 @@ const adminRequests = require("../controllers/adminRequestsController");
 router.get("/orders/:orderId/delivery-preferences", adminRequests.preferences);
 router.get("/reschedule-requests", adminRequests.listReschedules);
 router.post("/reschedule-requests/:requestId/decision", adminRequests.decideReschedule);
-router.get("/issues", adminRequests.listIssues);
-router.get("/issues/:issueId", adminRequests.getIssue);
-router.patch("/issues/:issueId", adminRequests.updateIssue);
+// Phase 4 support tickets: list, thread, status, replies, internal notes, images.
+// (These replace the Phase 2 issue handlers on the same URLs.)
+const supportTickets = require("../controllers/supportTicketsController");
+router.get("/issues", supportTickets.adminListIssues);
+router.get("/issues/:issueId", supportTickets.adminGetIssue);
+router.patch("/issues/:issueId", supportTickets.adminUpdateIssue);
+router.post("/issues/:issueId/messages", supportTickets.adminReply);
+router.post("/issues/:issueId/notes", supportTickets.adminNote);
+router.get("/issues/:issueId/attachments/:attachmentId", supportTickets.adminAttachment);
+router.get("/staff-members", supportTickets.staffMembers);
 router.get("/returns", adminRequests.listReturns);
 router.patch("/returns/:returnId", adminRequests.updateReturn);
 router.get("/delivery-analytics", adminRequests.analytics);
+
+// Phase 4: delivery services, feedback and SMS (controllers/phase4Controller.js)
+router.get("/delivery-options", require("../controllers/phase4Controller").adminListOptions);
+router.post("/delivery-options", require("../controllers/phase4Controller").adminCreateOption);
+router.patch("/delivery-options/:id", require("../controllers/phase4Controller").adminUpdateOption);
+router.get("/feedback", require("../controllers/phase4Controller").adminListFeedback);
+router.patch("/feedback/:id/visibility", require("../controllers/phase4Controller").adminSetFeedbackVisibility);
+router.get("/sms", require("../controllers/phase4Controller").adminSmsStatus);
+router.post("/sms/process", require("../controllers/phase4Controller").adminProcessSms);
 
 // Phase 2 proof of delivery: photo and signature per delivered parcel.
 const proofOfDelivery = require("../controllers/proofOfDeliveryController");

@@ -17,6 +17,8 @@
 
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="order-requests.css?v=1" />
+  <link rel="stylesheet" href="order-support.css?v=1" />
+  <link rel="stylesheet" href="order-phase4.css?v=1" />
   <link rel="stylesheet" href="footer.css?v=footer-1" />
 </head>
 <body>
@@ -331,6 +333,23 @@
         </section>
 
         <!-- Reschedule a parcel. -->
+        <section class="req-card p4-card" aria-labelledby="reqP4SuggestTitle" id="reqP4Suggest" hidden>
+          <h2 class="req-card__title" id="reqP4SuggestTitle">Your saved delivery instructions</h2>
+          <p class="req-muted">These are the instructions saved to your account. They are not on this order until you use them and save.</p>
+          <div id="reqP4SuggestBody"></div>
+          <div class="req-actions"><button type="button" class="btn btn--outline-forest" id="reqP4UseSaved">Use these for this order</button></div>
+        </section>
+
+        <section class="req-card p4-card" aria-labelledby="reqP4OptionsTitle" id="reqP4Options" hidden>
+          <h2 class="req-card__title" id="reqP4OptionsTitle">Delivery service</h2>
+          <div id="reqP4OptionsBody"><p class="req-muted">Loading&hellip;</p></div>
+        </section>
+
+        <section class="req-card p4-card" aria-labelledby="reqP4RatingsTitle" id="reqP4Ratings" hidden>
+          <h2 class="req-card__title" id="reqP4RatingsTitle">Rate your delivery</h2>
+          <div id="reqP4RatingsBody"></div>
+        </section>
+
         <section class="req-card" aria-labelledby="reqRescheduleTitle">
           <h2 class="req-card__title" id="reqRescheduleTitle">Change a delivery date</h2>
           <p class="req-muted">Ask for a new date between tomorrow and 30 days from today. Our team confirms each request.</p>
@@ -370,9 +389,12 @@
                 <option value="damaged">Damaged item</option>
                 <option value="missing_item">Missing item</option>
                 <option value="wrong_item">Wrong item</option>
-                <option value="late">Late delivery</option>
+                <option value="late">Delayed delivery</option>
                 <option value="delivery_driver">Delivery driver</option>
-                <option value="other">Something else</option>
+                <option value="failed_delivery">Failed delivery attempt</option>
+                <option value="missing_parcel">Missing parcel</option>
+                <option value="incorrect_delivery_info">Incorrect delivery information</option>
+                <option value="other">General complaint</option>
               </select>
               <p class="req-field__error" data-error hidden></p>
             </div>
@@ -386,12 +408,42 @@
               <textarea id="reqIssueDescription" name="description" rows="4" maxlength="2000" placeholder="At least 10 characters."></textarea>
               <p class="req-field__error" data-error hidden></p>
             </div>
+            <div class="req-field" data-field="attachments">
+              <label for="reqIssueImages">Photos (optional, up to 3)</label>
+              <input id="reqIssueImages" name="attachments" type="file" accept="image/jpeg,image/png,image/webp" multiple />
+              <p class="req-muted">JPEG, PNG or WebP, 2 MB or smaller each.</p>
+              <p class="req-field__error" data-error hidden></p>
+            </div>
             <div class="req-actions">
               <button type="submit" class="btn btn--forest" id="reqIssueSave">Send report</button>
             </div>
           </form>
           <h3 class="req-subtitle">Your reports</h3>
           <div id="reqIssueList" class="req-list"><p class="req-muted">Loading&hellip;</p></div>
+
+          <div id="reqThreadCard" class="ost-thread" hidden aria-live="polite">
+            <div class="ost-thread__head">
+              <h3 class="req-subtitle" id="reqThreadTitle">Request</h3>
+              <span class="ost-status" id="reqThreadStatus"></span>
+              <button type="button" class="req-btn-small" id="reqThreadClose">Close</button>
+            </div>
+            <ol class="ost-thread__list" id="reqThread"></ol>
+            <form id="reqReplyForm" class="req-form ost-reply" novalidate hidden>
+              <div class="req-field">
+                <label for="reqReplyText">Your reply</label>
+                <textarea id="reqReplyText" rows="3" maxlength="2000" placeholder="Write your message (up to 2000 characters)."></textarea>
+              </div>
+              <div class="req-field">
+                <label for="reqReplyImages">Add photos (optional, up to 3)</label>
+                <input id="reqReplyImages" type="file" accept="image/jpeg,image/png,image/webp" multiple />
+              </div>
+              <p class="req-field__error ost-error" id="reqReplyError" role="alert" hidden></p>
+              <div class="req-actions">
+                <button type="submit" class="btn btn--forest" id="reqReplySave">Send reply</button>
+              </div>
+            </form>
+            <p class="req-muted" id="reqThreadClosed" hidden>This request is closed. If you still need help, please report a new problem.</p>
+          </div>
         </section>
 
         <!-- Returns and replacements (after delivery). -->
@@ -443,6 +495,8 @@
   <script src="api-config.js"></script>
   <script src="customer.js?v=customer-1"></script>
   <script src="parcel-map.js?v=1"></script>
+  <script src="order-support.js?v=1"></script>
   <script src="order-requests.js?v=1"></script>
+  <script src="order-phase4.js?v=1"></script>
 </body>
 </html>

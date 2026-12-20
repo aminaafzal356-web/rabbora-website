@@ -16,6 +16,9 @@
 const db = require("../config/db");
 const { AppError, validationError } = require("../utils/AppError");
 const { withTransaction } = require("../utils/transaction");
+const { notifyCustomer } = require("./customerNotificationService");
+const { queueSms } = require("./smsNotificationService");
+const { recordAdminAction } = require("./adminActivityService");
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
@@ -32,6 +35,16 @@ const ISSUE_CATEGORIES = ["damaged", "missing_item", "wrong_item", "late", "deli
 const ISSUE_STATUSES = ["open", "in_review", "resolved", "closed"];
 const RETURN_TYPES = ["return", "replacement"];
 const RETURN_STATUSES = ["requested", "approved", "rejected", "item_received", "refund_recorded", "replacement_sent", "closed"];
+// Customer-facing wording for each return status. Staff notes are never included.
+const RETURN_STATUS_LABEL = Object.freeze({
+  requested: "Requested",
+  approved: "Approved",
+  rejected: "Not approved",
+  item_received: "Item received",
+  refund_recorded: "Refund recorded",
+  replacement_sent: "Replacement sent",
+  closed: "Closed",
+});
 const RESCHEDULE_STATUSES = ["requested", "approved", "declined", "cancelled"];
 
 // Allowed moves. A status not listed here cannot be reached from the current one.
@@ -87,13 +100,19 @@ function bodyOf(body) {
 }
 
 // Loads an order and checks the caller may act on it. Returns the order row.
-async function ownedOrder(runner, orderId, user, { lock = false } = {}) {
+// The order, if the signed-in user may use it. Customers see only their own orders.
+// Staff may READ any order (ownerOnly false, the default). A customer ACTION
+// (ownerOnly true) is allowed only for the customer who placed the order, even
+// when the caller is an admin. Staff keep their own admin routes for changes.
+async function ownedOrder(runner, orderId, user, { lock = false, ownerOnly = false } = {}) {
   const r = await runner.query(
     `SELECT id, user_id, status, order_number FROM orders WHERE id = $1${lock ? " FOR UPDATE" : ""}`,
     [orderId]
   );
   const order = r.rows[0];
-  if (!order || (order.user_id !== user.id && user.role !== "admin")) {
+  const isOwner = !!order && order.user_id === user.id;
+  const staffMayRead = !ownerOnly && user.role === "admin";
+  if (!order || (!isOwner && !staffMayRead)) {
     throw fail(404, "ORDER_NOT_FOUND", "Order not found.");
   }
   return order;
@@ -136,7 +155,21 @@ async function preferencesFor(orderId, order) {
 
 async function getPreferences(orderId, user) {
   const order = await ownedOrder(db, orderId, user);
-  return preferencesFor(orderId, order);
+  const prefs = await preferencesFor(orderId, order);
+  if (prefs.updatedAt) return prefs;
+  // No instructions on this order yet: show the account's saved instructions as a
+  // suggestion only. Nothing is written to the order until the customer saves it.
+  const acc = order.user_id
+    ? await db.query(
+        "SELECT instructions, safe_place FROM customer_delivery_preferences WHERE user_id = $1",
+        [order.user_id]
+      )
+    : { rows: [] };
+  const row = acc.rows[0];
+  const suggestion = row && (row.instructions || row.safe_place)
+    ? { instructions: row.instructions || null, safePlace: row.safe_place || null }
+    : null;
+  return { ...prefs, suggestion };
 }
 
 async function savePreferences(orderId, user, body) {
@@ -149,7 +182,7 @@ async function savePreferences(orderId, user, body) {
   if (errors.length) throw validationError(errors);
 
   await withTransaction(async (client) => {
-    const order = await ownedOrder(client, orderId, user, { lock: true });
+    const order = await ownedOrder(client, orderId, user, { lock: true, ownerOnly: true });
     if (!EDITABLE_ORDER_STATUSES.includes(order.status)) {
       throw fail(409, "PREFERENCES_LOCKED", "This order has already been dispatched, so delivery instructions can no longer be changed.");
     }
@@ -216,7 +249,7 @@ async function requestReschedule(orderId, parcelNumber, user, body, now = new Da
   if (errors.length) throw validationError(errors);
 
   return withTransaction(async (client) => {
-    const order = await ownedOrder(client, orderId, user, { lock: true });
+    const order = await ownedOrder(client, orderId, user, { lock: true, ownerOnly: true });
     if (CLOSED_ORDER_STATUSES.includes(order.status)) {
       throw fail(409, "ORDER_CLOSED", "This order is closed, so its delivery date cannot be changed.");
     }
@@ -244,7 +277,7 @@ async function requestReschedule(orderId, parcelNumber, user, body, now = new Da
 
 async function cancelReschedule(orderId, requestId, user) {
   return withTransaction(async (client) => {
-    await ownedOrder(client, orderId, user, { lock: true });
+    await ownedOrder(client, orderId, user, { lock: true, ownerOnly: true });
     const r = await client.query(
       "SELECT id, status FROM delivery_reschedule_requests WHERE id = $1 AND order_id = $2 FOR UPDATE",
       [requestId, orderId]
@@ -272,7 +305,7 @@ async function decideReschedule(requestId, admin, body) {
   if (note.error) errors.push(note.error);
   if (errors.length) throw validationError(errors);
 
-  return withTransaction(async (client) => {
+  const result = await withTransaction(async (client) => {
     const r = await client.query(
       `SELECT r.id, r.status, r.requested_date, r.shipment_id, r.order_id, s.tracking_status
          FROM delivery_reschedule_requests r
@@ -299,9 +332,36 @@ async function decideReschedule(requestId, admin, body) {
         WHERE id = $1`,
       [requestId, approve ? "approved" : "declined", note.value, admin.id]
     );
+    await recordAdminAction(client, {
+      actorId: admin.id,
+      action: approve ? "reschedule.approve" : "reschedule.decline",
+      entityType: "delivery_reschedule_request",
+      entityId: requestId,
+      orderId: row.order_id,
+      details: { to: approve ? "approved" : "declined" },
+    });
     const out = await client.query(`${RESCHEDULE_SELECT} WHERE r.id = $1`, [requestId]);
-    return formatReschedule(out.rows[0]);
+    return { formatted: formatReschedule(out.rows[0]), orderId: row.order_id, approve };
   });
+
+  // After the commit: tell the customer (in the notification centre and, if they agreed, by SMS).
+  const o = (await db.query("SELECT user_id, order_number FROM orders WHERE id = $1", [result.orderId])).rows[0];
+  if (o && o.user_id) {
+    const dedupeKey = `reschedule:${requestId}:decided`;
+    await notifyCustomer({
+      userId: o.user_id,
+      orderId: result.orderId,
+      category: "rescheduling",
+      title: result.approve ? "Delivery date updated" : "Delivery date request declined",
+      body: result.approve
+        ? `Your new delivery date for order ${o.order_number} has been approved.`
+        : `We could not move the delivery for order ${o.order_number} to the date you asked for. Open your order to see our note.`,
+      linkPath: `/order-requests.html?order=${result.orderId}`,
+      dedupeKey,
+    });
+    await queueSms({ userId: o.user_id, orderId: result.orderId, orderNumber: o.order_number, category: "rescheduling", template: "rescheduling", dedupeKey });
+  }
+  return result.formatted;
 }
 
 async function adminListReschedules(status) {
@@ -377,7 +437,7 @@ async function reportIssue(orderId, user, body) {
   if (errors.length) throw validationError(errors);
 
   return withTransaction(async (client) => {
-    await ownedOrder(client, orderId, user, { lock: true });
+    await ownedOrder(client, orderId, user, { lock: true, ownerOnly: true });
     let shipmentId = null;
     if (parcelNumber !== null) {
       const parcel = await parcelByNumber(client, orderId, parcelNumber);
@@ -515,7 +575,7 @@ async function requestReturn(orderId, user, body, now = new Date()) {
   if (errors.length) throw validationError(errors);
 
   return withTransaction(async (client) => {
-    const order = await ownedOrder(client, orderId, user, { lock: true });
+    const order = await ownedOrder(client, orderId, user, { lock: true, ownerOnly: true });
     if (order.status !== "delivered") {
       throw fail(409, "RETURN_NOT_ELIGIBLE", "A return or replacement can be requested once the order has been delivered.");
     }
@@ -588,8 +648,8 @@ async function adminUpdateReturn(returnId, admin, body) {
   }
   if (errors.length) throw validationError(errors);
 
-  return withTransaction(async (client) => {
-    const r = await client.query("SELECT id, request_type, status FROM order_returns WHERE id = $1 FOR UPDATE", [returnId]);
+  const result = await withTransaction(async (client) => {
+    const r = await client.query("SELECT id, request_type, status, user_id, order_id FROM order_returns WHERE id = $1 FOR UPDATE", [returnId]);
     const row = r.rows[0];
     if (!row) throw fail(404, "RETURN_NOT_FOUND", "Return request not found.");
     const next = hasStatus ? b.status : row.status;
@@ -612,9 +672,34 @@ async function adminUpdateReturn(returnId, admin, body) {
         tracking.value === undefined ? null : tracking.value,
       ]
     );
+    await recordAdminAction(client, {
+      actorId: admin.id,
+      action: "return.update",
+      entityType: "order_return",
+      entityId: returnId,
+      orderId: row.order_id,
+      details: { from: row.status, to: next },
+    });
     const out = await client.query(`${RETURN_SELECT} WHERE id = $1`, [returnId]);
-    return formatReturn(out.rows[0]);
+    return { formatted: formatReturn(out.rows[0]), userId: row.user_id, orderId: row.order_id, next, from: row.status };
   });
+
+  // After the commit: tell the customer about the new status (no staff notes).
+  if (result.from !== result.next && result.userId) {
+    const o = (await db.query("SELECT order_number FROM orders WHERE id = $1", [result.orderId])).rows[0];
+    const label = RETURN_STATUS_LABEL[result.next] || "Updated";
+    const orderPart = o ? `order ${o.order_number}` : "your order";
+    await notifyCustomer({
+      userId: result.userId,
+      orderId: result.orderId,
+      category: "return_replacement",
+      title: `Return or replacement: ${label}`,
+      body: `The status of your return or replacement for ${orderPart} is now: ${label}.`,
+      linkPath: `/order-requests.html?order=${result.orderId}`,
+      dedupeKey: `return:${returnId}:${result.next}`,
+    });
+  }
+  return result.formatted;
 }
 
 module.exports = {

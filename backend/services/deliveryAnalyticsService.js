@@ -17,6 +17,7 @@
 
 const db = require("../config/db");
 const { badRequest } = require("../utils/AppError");
+const { ratingSummary } = require("./deliveryFeedbackService");
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const DEFAULT_DAYS = 90;
@@ -182,15 +183,38 @@ async function requestCounts({ from, to }) {
   };
 }
 
+// Premium delivery choices made on orders placed in the range (the price is recorded,
+// not charged, by this batch — see deliveryOptionsService.js).
+async function premiumCounts({ from, to }) {
+  const r = await db.query(
+    `SELECT s.label_snapshot, COUNT(*) AS n
+       FROM order_delivery_selections s JOIN orders o ON o.id = s.order_id
+      WHERE o.created_at >= $1::date AND o.created_at < ($2::date + 1)
+      GROUP BY s.label_snapshot ORDER BY s.label_snapshot`,
+    [from, to]
+  );
+  const byOption = {};
+  let total = 0;
+  for (const row of r.rows) {
+    byOption[row.label_snapshot] = toInt(row.n);
+    total += toInt(row.n);
+  }
+  return { total, byOption };
+}
+
 // The full report for the staff dashboard.
 async function report(query = {}, now = new Date()) {
   const range = resolveRange(query, now);
   const counts = await parcelCounts(range);
   const requests = await requestCounts(range);
+  const ratings = await ratingSummary(range);
+  const premium = await premiumCounts(range);
   const t = counts.totals;
   return {
     range,
     totals: t,
+    ratings,
+    premiumDelivery: premium,
     rates: {
       successRate: rate(t.delivered, t.delivered + t.returned + t.cancelled),
       onTimeRate: rate(t.onTime, t.onTime + t.late),

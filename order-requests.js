@@ -37,11 +37,12 @@
   var PARCEL_CLOSED = ["delivered", "cancelled", "returned"];
   var RESCHEDULE_LABEL = { requested: "Waiting for us", approved: "Approved", declined: "Not approved", cancelled: "Cancelled" };
   var RESCHEDULE_TONE = { requested: "warn", approved: "done", declined: "alert", cancelled: "closed" };
-  var ISSUE_LABEL = { open: "Open", in_review: "Being reviewed", resolved: "Resolved", closed: "Closed" };
-  var ISSUE_TONE = { open: "warn", in_review: "warn", resolved: "done", closed: "closed" };
+  var ISSUE_LABEL = { open: "Open", in_review: "In progress", awaiting_customer: "Awaiting your reply", resolved: "Resolved", closed: "Closed" };
+  var ISSUE_TONE = { open: "warn", in_review: "warn", awaiting_customer: "alert", resolved: "done", closed: "closed" };
   var CATEGORY_LABEL = {
     damaged: "Damaged item", missing_item: "Missing item", wrong_item: "Wrong item",
-    late: "Late delivery", delivery_driver: "Delivery driver", other: "Something else"
+    late: "Delayed delivery", delivery_driver: "Delivery driver", failed_delivery: "Failed delivery attempt",
+    missing_parcel: "Missing parcel", incorrect_delivery_info: "Incorrect delivery information", other: "General complaint"
   };
   var RETURN_TYPE_LABEL = { return: "Return for a refund", replacement: "Replacement" };
   var RETURN_LABEL = {
@@ -330,6 +331,7 @@
         '<p class="req-item__meta">Reported ' + esc(dateText(i.createdAt)) + "</p>" +
         '<p class="req-item__body">' + esc(i.description) + "</p>" +
         (i.adminResolution ? '<p class="req-item__body"><strong>Our reply:</strong> ' + esc(i.adminResolution) + "</p>" : "") +
+        '<div class="req-item__actions"><button type="button" class="req-btn-small" data-open-issue="' + esc(i.id) + '">Open conversation</button></div>' +
         "</article>";
     }).join("");
   }
@@ -398,14 +400,32 @@
     clearFlash();
     clearFieldErrors(el.issueForm);
     setBusy(el.issueSave, true, "Send report");
-    var body = { category: el.issueCategory.value, description: el.issueDescription.value };
+    var body = {
+      category: el.issueCategory.value,
+      description: el.issueDescription.value,
+      clientToken: window.RabboraOrderSupport.token()
+    };
     if (el.issueParcel.value) body.parcelNumber = Number(el.issueParcel.value);
-    C.request(BASE + "/issues", { method: "POST", body: body }).then(function (result) {
+    var photos = byId("reqIssueImages");
+    window.RabboraOrderSupport.readImages(photos).then(function (attachments) {
+      if (attachments.length) body.attachments = attachments;
+      return C.request(BASE + "/issues", { method: "POST", body: body });
+    }).then(function (result) {
       setBusy(el.issueSave, false, "Send report");
-      if (result.ok) { el.issueForm.reset(); showFlash("Thank you. We have received your report and will reply here."); return load(); }
+      if (result.ok) {
+        el.issueForm.reset();
+        showFlash("Thank you. We have received your report and will reply here.");
+        return load();
+      }
       if (!showFieldErrors(el.issueForm, result)) fail(result, "We couldn't send your report.");
+    }).catch(function (err) {
+      setBusy(el.issueSave, false, "Send report");
+      showFlash(err && err.message ? err.message : "We couldn't send your report.", true);
     });
   });
+
+  // A reply or status change made in the thread: refresh the list so the badge is current.
+  document.addEventListener("rabbora:issue-changed", function () { load(); });
 
   el.returnForm.addEventListener("submit", function (event) {
     event.preventDefault();

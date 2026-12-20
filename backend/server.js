@@ -44,6 +44,9 @@ const reviewRoutes = require("./routes/reviews");
 const inventoryRoutes = require("./routes/inventory");
 const adminRoutes = require("./routes/admin");
 const paymentRoutes = require("./routes/payments");
+const customerNotificationRoutes = require("./routes/customerNotifications");
+const customerAccountRoutes = require("./routes/customerAccount");
+const { requireAuth } = require("./middleware/auth");
 const { apiNotFound, errorHandler } = require("./middleware/errorHandler");
 const { createSiteMiddleware, resolveFrontendDir, frontendCandidates } = require("./middleware/staticSite");
 const { buildAllowedOrigins, createOriginGuard } = require("./middleware/originCheck");
@@ -108,6 +111,17 @@ app.post("/api/payments/stripe/webhook", express.raw({ type: "application/json",
 app.post(
   "/api/admin/orders/:orderId/parcels/:parcelNumber/proof",
   express.json({ limit: "3mb" }),
+  (req, res, next) => next()
+);
+
+// Support tickets (Phase 4): a new request or a reply may attach up to three
+// images as base64 (about 8.5 MB of text at most). Unlike the proof route above,
+// the login check runs FIRST, so a logged-out visitor cannot make the server
+// read a large body. The route checks the image type and size itself.
+app.post(
+  ["/api/orders/:id/issues", "/api/orders/:id/issues/:issueId/messages"],
+  requireAuth,
+  express.json({ limit: "9mb" }),
   (req, res, next) => next()
 );
 
@@ -222,6 +236,8 @@ app.use("/api/cart", cartRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/wishlist", wishlistRoutes);
 app.use("/api/orders", orderRoutes);
+app.use("/api/customer-notifications", customerNotificationRoutes);
+app.use("/api/customer-account", customerAccountRoutes);
 app.use("/api/reviews", reviewRoutes);
 app.use("/api/inventory", inventoryRoutes);
 

@@ -1,0 +1,117 @@
+/* Rabbora Living — admin: delivery services, ratings and SMS (Phase 4).
+   Loaded after support-tickets.css; only adds what that file does not define. */
+
+.st-check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+  margin: 0.5rem 0;
+}
+
+.ds-grid {
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.ds-list {
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.ds-card {
+  background: #fff;
+  border: 1px solid #e6e1d8;
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+  display: grid;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.ds-card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.ds-card__title {
+  font-size: 1rem;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.ds-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.ds-status {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  margin-bottom: 1rem;
+}
+
+.ds-status p {
+  margin: 0.25rem 0;
+}
+
+.ds-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid #e6e1d8;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.ds-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.ds-table th,
+.ds-table td {
+  text-align: left;
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid #efeae1;
+  vertical-align: top;
+  white-space: nowrap;
+}
+
+.ds-table th {
+  font-weight: 600;
+  background: #faf8f4;
+}
+
+.ds-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.ds-stars {
+  color: #b8862b;
+  letter-spacing: 0.08em;
+  font-size: 1rem;
+}
+
+@media (max-width: 900px) {
+  .ds-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .ds-row {
+    grid-template-columns: 1fr;
+  }
+  .ds-card {
+    padding: 0.85rem;
+  }
+}

@@ -1,0 +1,47 @@
+/* Rabbora Living — customer notification centre (account-notifications.css). Phase 4, Batch 1. */
+
+.account-notify__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.account-notify__count {
+  display: inline-block;
+  min-width: 1.3rem;
+  margin-left: 0.25rem;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background: #1f5a32;
+  color: #fff;
+  font-size: 0.75rem;
+  line-height: 1.3rem;
+  text-align: center;
+}
+.account-notify__count[hidden] { display: none; }
+
+.account-notify__ul {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.account-notify__item {
+  padding: 0.75rem 0.9rem;
+  border: 1px solid #d8d2c4;
+  border-radius: 10px;
+  background: #fff;
+}
+.account-notify__item.is-unread { border-left: 4px solid #1f5a32; }
+
+.account-notify__meta { margin: 0 0 0.2rem; font-size: 0.8rem; color: #6a6657; }
+.account-notify__title { margin: 0 0 0.3rem; font-weight: 600; }
+a.account-notify__title { color: inherit; text-decoration: underline; }
+.account-notify__body { margin: 0 0 0.5rem; overflow-wrap: anywhere; }
+
+#accountNotifyMessage.is-error { color: #a1260d; }
+#accountNotifyReadAll[hidden] { display: none; }

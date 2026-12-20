@@ -53,8 +53,6 @@
     tabs: document.querySelectorAll("[data-tab]"),
     rescheduleStatus: document.getElementById("drRescheduleStatus"),
     rescheduleList: document.getElementById("drRescheduleList"),
-    issueStatus: document.getElementById("drIssueStatus"),
-    issueList: document.getElementById("drIssueList"),
     returnStatus: document.getElementById("drReturnStatus"),
     returnList: document.getElementById("drReturnList"),
     orderForm: document.getElementById("drOrderForm"),
@@ -96,7 +94,7 @@
       if (panel) panel.hidden = t !== name;
     });
     if (name === "reschedules") loadReschedules();
-    if (name === "issues") loadIssues();
+    if (name === "issues" && window.RabboraSupportTickets) window.RabboraSupportTickets.load();
     if (name === "returns") loadReturns();
     if (name === "order" && options && options.orderId) openOrder(options.orderId);
   }
@@ -163,54 +161,8 @@
 
   els.rescheduleStatus.addEventListener("change", loadReschedules);
 
-  // ---------- issues ----------
-
-  function loadIssues() {
-    var status = els.issueStatus.value;
-    els.issueList.innerHTML = '<p class="dr-muted">Loading…</p>';
-    A.request("/admin/issues" + (status ? "?status=" + encodeURIComponent(status) : "")).then(function (result) {
-      if (!(result.ok && result.data)) return setFailed(els.issueList, result, "We couldn't load the issues.");
-      var rows = result.data.issues || [];
-      if (!rows.length) { els.issueList.innerHTML = '<p class="dr-muted">No issues to show.</p>'; return; }
-      els.issueList.innerHTML = rows.map(function (i) {
-        var next = ISSUE_NEXT[i.status] || [];
-        var options = [i.status].concat(next).map(function (s) {
-          return '<option value="' + esc(s) + '"' + (s === i.status ? " selected" : "") + ">" + esc(ISSUE_LABEL[s]) + "</option>";
-        }).join("");
-        return '<article class="dr-item">' +
-          '<div class="dr-item__head"><h3>' + esc(CATEGORY_LABEL[i.category] || i.category) +
-          (i.parcelNumber ? " · Parcel " + esc(i.parcelNumber) : "") + " · Order " + esc(i.orderNumber) + "</h3>" +
-          badge(ISSUE_LABEL[i.status] || i.status, i.status === "open" ? "warn" : i.status === "resolved" ? "ok" : "off") + "</div>" +
-          '<p class="dr-item__meta">Reported ' + esc(when(i.createdAt)) + "</p>" +
-          '<p class="dr-item__body">' + esc(i.description) + "</p>" +
-          '<form class="dr-edit" data-issue="' + esc(i.id) + '">' +
-            '<label class="dr-filter">Status<select name="status"' + (next.length ? "" : " disabled") + ">" + options + "</select></label>" +
-            '<label class="dr-filter">Reply to the customer<textarea name="adminResolution" rows="3" maxlength="2000">' + esc(i.adminResolution || "") + "</textarea></label>" +
-            '<div class="dr-actions">' +
-              (next.length ? '<button type="submit" class="admin-btn admin-btn--primary admin-btn--sm">Save</button>' : '<span class="dr-muted">This issue is closed.</span>') +
-              orderLink(i) +
-            "</div></form></article>";
-      }).join("");
-    });
-  }
-
-  els.issueList.addEventListener("submit", function (event) {
-    var form = event.target.closest("form[data-issue]");
-    if (!form) return;
-    event.preventDefault();
-    var save = form.querySelector("button[type=submit]");
-    if (save) save.disabled = true;
-    var body = { status: form.elements.status.value, adminResolution: form.elements.adminResolution.value };
-    A.request("/admin/issues/" + encodeURIComponent(form.getAttribute("data-issue")), { method: "PATCH", body: body }).then(function (result) {
-      if (save) save.disabled = false;
-      if (result.ok) { A.flash("Issue saved.", "success"); return loadIssues(); }
-      A.flash(A.errorMessage(result, "The issue could not be saved."), "error");
-    });
-  });
-
-  els.issueStatus.addEventListener("change", loadIssues);
-
   // ---------- returns ----------
+  // (Support requests are handled by js/support-tickets.js.)
 
   function loadReturns() {
     var status = els.returnStatus.value;

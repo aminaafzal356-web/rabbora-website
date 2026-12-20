@@ -19,6 +19,7 @@ const { toPence, fromPence, penceToNumeric, CURRENCY } = require("../utils/prici
 const { AppError, notFound, badRequest, forbidden, conflict } = require("../utils/AppError");
 const { checkUnitPrice } = require("../routes/cart");
 const userService = require("./userService");
+const deliveryOptions = require("./deliveryOptionsService");
 const stripeConfig = require("../config/stripe");
 
 // Free Mainland UK delivery (as the site says). Can be changed in .env
@@ -221,11 +222,16 @@ async function placeOrder(user, input) {
       );
     }
 
-    // 4. Totals in whole pence.
+    // 4. Totals in whole pence. A premium delivery service is priced here from the
+    // database (never from the request) and added to the total the customer pays.
     const subtotal = lines.reduce((sum, l) => sum + toPence(l.unit_price) * l.quantity, 0);
     const ship = shippingPence();
     const discount = 0;
-    const total = subtotal + ship - discount;
+    const premiumId = deliveryOptions.optionIdFrom(input.deliveryOptionId);
+    const premium = premiumId === null
+      ? null
+      : await deliveryOptions.checkoutPremium(client, premiumId, { subtotalPence: subtotal, postcode: shipping.postcode });
+    const total = subtotal + ship - discount + (premium ? premium.pricePence : 0);
 
     const orderResult = await client.query(
       `INSERT INTO orders (order_number, user_id, currency, subtotal, shipping, discount, total,
@@ -238,7 +244,7 @@ async function placeOrder(user, input) {
         user.id,
         CURRENCY,
         penceToNumeric(subtotal),
-        penceToNumeric(ship),
+        penceToNumeric(ship + (premium ? premium.pricePence : 0)),
         penceToNumeric(discount),
         penceToNumeric(total),
         user.email,
@@ -250,6 +256,14 @@ async function placeOrder(user, input) {
       ]
     );
     const order = orderResult.rows[0];
+
+    if (premium) {
+      await client.query(
+        `INSERT INTO order_delivery_selections (order_id, option_id, label_snapshot, price_pence_snapshot, selected_at)
+         VALUES ($1, $2, $3, $4, CURRENT_TIMESTAMP)`,
+        [order.id, premium.id, premium.label, premium.pricePence]
+      );
+    }
 
     const items = [];
     for (const line of lines) {

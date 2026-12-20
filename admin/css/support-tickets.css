@@ -1,0 +1,97 @@
+/* Rabbora Living — support tickets for staff (admin/css/support-tickets.css). Phase 4, Batch 1. */
+
+.st-layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.st-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.6rem;
+  align-items: end;
+  margin-bottom: 0.75rem;
+}
+.st-filters label { display: grid; gap: 0.25rem; font-size: 0.8rem; }
+.st-filters select,
+.st-filters input { padding: 0.4rem 0.5rem; font: inherit; border: 1px solid #c9c2b2; border-radius: 6px; background: #fff; }
+
+.st-list {
+  display: grid;
+  gap: 0.5rem;
+  max-height: 70vh;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.st-row {
+  display: grid;
+  gap: 0.2rem;
+  width: 100%;
+  padding: 0.6rem 0.75rem;
+  text-align: left;
+  font: inherit;
+  border: 1px solid #d8d2c4;
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+}
+.st-row.is-selected { border-color: #1f5a32; box-shadow: inset 3px 0 0 #1f5a32; }
+.st-row__title { font-weight: 600; }
+.st-row__meta { font-size: 0.8rem; color: #5f5a4b; }
+
+.st-detail {
+  min-width: 0;
+  padding: 1rem;
+  border: 1px solid #d8d2c4;
+  border-radius: 10px;
+  background: #fff;
+}
+.st-detail__head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; justify-content: space-between; }
+.st-detail__title { margin: 0; font-size: 1.1rem; }
+.st-detail__desc { white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.st-muted { color: #5f5a4b; font-size: 0.85rem; }
+.st-error { color: #a1260d; margin: 0.25rem 0; }
+.st-error[hidden] { display: none; }
+.st-section { margin: 1.25rem 0 0.5rem; }
+
+.st-form { display: grid; gap: 0.6rem; margin: 0.75rem 0; }
+.st-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.6rem; }
+.st-field { display: grid; gap: 0.25rem; font-size: 0.85rem; }
+.st-field textarea,
+.st-field select { font: inherit; padding: 0.45rem 0.5rem; border: 1px solid #c9c2b2; border-radius: 6px; background: #fff; }
+.st-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+
+.st-thread { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.6rem; max-height: 420px; overflow-y: auto; }
+.st-msg { padding: 0.6rem 0.75rem; border-radius: 8px; background: #f5f2ea; }
+.st-msg--staff { background: #e4efe7; }
+.st-msg--internal { background: #fff4d6; border: 1px dashed #c9a227; }
+.st-msg--event { background: transparent; font-size: 0.8rem; color: #5f5a4b; }
+.st-msg__head { margin: 0 0 0.2rem; font-size: 0.78rem; color: #5f5a4b; }
+.st-msg__body { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.st-atts { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.4rem; }
+.st-att { width: 140px; max-width: 45%; height: auto; border-radius: 6px; border: 1px solid #d8d2c4; }
+
+.st-history { font-size: 0.82rem; color: #5f5a4b; padding-left: 1.1rem; }
+
+.st-badge {
+  display: inline-block;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  background: #eee9dc;
+  color: #4a4636;
+}
+.st-badge--warn { background: #fdf0c8; color: #6b5200; }
+.st-badge--alert { background: #fbe3d6; color: #7a2e0e; }
+.st-badge--ok { background: #dcefe1; color: #1f5a32; }
+.st-badge--off { background: #e6e6e6; color: #444; }
+
+@media (max-width: 860px) {
+  .st-layout { grid-template-columns: 1fr; }
+  .st-list { max-height: none; }
+  .st-att { max-width: 100%; width: 100%; }
+}

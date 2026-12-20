@@ -11,6 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/admin.css?v=admin-3" />
   <link rel="stylesheet" href="css/delivery-requests.css?v=admin-1" />
+  <link rel="stylesheet" href="css/support-tickets.css?v=1" />
 </head>
 <body class="admin admin--loading">
 
@@ -65,21 +66,53 @@
           <div id="drRescheduleList" class="dr-list" aria-live="polite"></div>
         </section>
 
-        <!-- Issues and complaints: status and resolution (js/delivery-requests.js). -->
+        <!-- Support requests: threads, internal notes, status, assignment (js/support-tickets.js). -->
         <section class="admin-panel dr-panel" id="drPanel-issues" role="tabpanel" aria-labelledby="drTab-issues" hidden>
           <div class="dr-head">
-            <h2 class="admin-section-title">Issues and complaints</h2>
-            <label class="dr-filter">Status
-              <select id="drIssueStatus">
-                <option value="">All</option>
-                <option value="open">Open</option>
-                <option value="in_review">Being reviewed</option>
-                <option value="resolved">Resolved</option>
-                <option value="closed">Closed</option>
-              </select>
-            </label>
+            <h2 class="admin-section-title">Support requests</h2>
           </div>
-          <div id="drIssueList" class="dr-list" aria-live="polite"></div>
+          <div class="st-layout">
+            <div>
+              <div class="st-filters">
+                <label>Status
+                  <select id="stStatus">
+                    <option value="">All</option>
+                    <option value="open">Open</option>
+                    <option value="in_review">In progress</option>
+                    <option value="awaiting_customer">Awaiting customer</option>
+                    <option value="resolved">Resolved</option>
+                    <option value="closed">Closed</option>
+                  </select>
+                </label>
+                <label>Reason
+                  <select id="stCategory">
+                    <option value="">All</option>
+                    <option value="damaged">Damaged item</option>
+                    <option value="missing_item">Missing item</option>
+                    <option value="wrong_item">Wrong item</option>
+                    <option value="late">Delayed delivery</option>
+                    <option value="delivery_driver">Delivery driver</option>
+                    <option value="failed_delivery">Failed delivery attempt</option>
+                    <option value="missing_parcel">Missing parcel</option>
+                    <option value="incorrect_delivery_info">Incorrect delivery information</option>
+                    <option value="other">General complaint</option>
+                  </select>
+                </label>
+                <label>Assigned
+                  <select id="stAssigned"><option value="">Any assignee</option><option value="unassigned">Unassigned</option></select>
+                </label>
+                <label>Order number
+                  <input id="stOrderId" type="text" inputmode="numeric" maxlength="10" placeholder="Order id" />
+                </label>
+                <button type="button" class="admin-btn admin-btn--ghost admin-btn--sm" id="stApply">Apply filters</button>
+              </div>
+              <p class="st-muted" id="stTruncated" hidden>Only the first 200 requests are shown. Narrow the filters to see more.</p>
+              <div id="stList" class="st-list" aria-live="polite"></div>
+            </div>
+            <div id="stDetail" class="st-detail" aria-live="polite">
+              <p class="st-muted">Choose a request on the left to read it.</p>
+            </div>
+          </div>
         </section>
 
         <!-- Returns and replacements (js/delivery-requests.js). -->
@@ -149,6 +182,7 @@
 
   <script src="../api-config.js"></script>
   <script src="js/admin-auth.js?v=admin-3"></script>
+  <script src="js/support-tickets.js?v=1"></script>
   <script src="js/delivery-requests.js?v=admin-1"></script>
 </body>
 </html>

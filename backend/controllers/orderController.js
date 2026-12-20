@@ -13,7 +13,7 @@ module.exports = {
   // optional { notes }
   create: async (req, res) => {
     const body = isPlainObject(req.body) ? req.body : {};
-    const d = check(body).id("shippingAddressId").id("billingAddressId").text("notes", { max: 1000 }).done();
+    const d = check(body).id("shippingAddressId").id("billingAddressId").id("deliveryOptionId").text("notes", { max: 1000 }).done();
     if (!d.shippingAddressId) {
       if (!isPlainObject(body.shippingAddress)) {
         throw validationError([{ field: "shippingAddress", message: "shippingAddressId or shippingAddress is required." }]);

@@ -1,0 +1,79 @@
+/* Rabbora Living — support thread on My order (order-support.css). Phase 4, Batch 1. */
+
+.ost-thread {
+  margin-top: 1.25rem;
+  padding: 1rem;
+  border: 1px solid #d8d2c4;
+  border-radius: 12px;
+  background: #fff;
+}
+.ost-thread[hidden] { display: none; }
+
+.ost-thread__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 0.75rem;
+}
+.ost-thread__head .req-subtitle { margin: 0; flex: 1 1 auto; }
+
+.ost-status {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  background: #eee9dc;
+  color: #4a4636;
+}
+.ost-status--awaiting_customer { background: #fbe3d6; color: #7a2e0e; }
+.ost-status--resolved { background: #dcefe1; color: #1f5a32; }
+.ost-status--closed { background: #e6e6e6; color: #444; }
+
+.ost-thread__list {
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+  max-height: 480px;
+  overflow-y: auto;
+}
+
+.ost-msg {
+  max-width: 88%;
+  padding: 0.6rem 0.8rem;
+  border-radius: 10px;
+  background: #f5f2ea;
+}
+.ost-msg--you { margin-left: auto; background: #e4efe7; }
+.ost-msg__head { margin: 0 0 0.25rem; font-size: 0.78rem; color: #6a6657; }
+.ost-msg__body { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+.ost-event {
+  justify-self: center;
+  font-size: 0.8rem;
+  color: #6a6657;
+  text-align: center;
+}
+
+.ost-atts { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
+.ost-att {
+  width: 160px;
+  max-width: 45%;
+  height: auto;
+  border-radius: 8px;
+  border: 1px solid #d8d2c4;
+  background: #fff;
+}
+.ost-att--failed { min-height: 60px; padding: 0.5rem; font-size: 0.8rem; }
+
+.ost-reply input[type="file"] { max-width: 100%; }
+.ost-error { color: #a1260d; margin: 0.25rem 0; }
+.ost-error[hidden] { display: none; }
+
+@media (max-width: 480px) {
+  .ost-thread { padding: 0.75rem; }
+  .ost-msg { max-width: 100%; }
+  .ost-att { max-width: 100%; width: 100%; }
+}

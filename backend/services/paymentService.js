@@ -114,7 +114,7 @@ function lineName(item) {
 
 // Stripe line items from the saved order. Every amount is whole pence
 // taken from NUMERIC columns, and the sum must equal the order total.
-function lineItemsFor(order, items) {
+function lineItemsFor(order, items, premiumPence = 0) {
   const totalPence = toPence(order.total);
   const shippingPence = toPence(order.shipping);
   const discountPence = toPence(order.discount);
@@ -128,8 +128,13 @@ function lineItemsFor(order, items) {
         product_data: { name: lineName(item) },
       },
     }));
-    if (shippingPence > 0) {
-      lines.push({ quantity: 1, price_data: { currency: STRIPE_CURRENCY, unit_amount: shippingPence, product_data: { name: "Delivery" } } });
+    // The order's shipping amount includes any premium service, so split it back out.
+    const standardPence = shippingPence - premiumPence;
+    if (standardPence > 0) {
+      lines.push({ quantity: 1, price_data: { currency: STRIPE_CURRENCY, unit_amount: standardPence, product_data: { name: "Delivery" } } });
+    }
+    if (premiumPence > 0) {
+      lines.push({ quantity: 1, price_data: { currency: STRIPE_CURRENCY, unit_amount: premiumPence, product_data: { name: "Premium delivery" } } });
     }
   } else {
     // A discount can't be shown per line safely, so charge the order total as one line.
@@ -403,7 +408,9 @@ async function createCheckoutSession(user, orderId, returnBase) {
     if (order.currency !== "GBP") throw new AppError(409, "ORDER_NOT_PAYABLE", "This order can't be paid online. Please contact us.");
 
     const itemsResult = await client.query("SELECT * FROM order_items WHERE order_id = $1 ORDER BY id", [order.id]);
-    const { lines, totalPence } = lineItemsFor(order, itemsResult.rows);
+    const premiumResult = await client.query("SELECT price_pence_snapshot FROM order_delivery_selections WHERE order_id = $1", [order.id]);
+    const premiumPence = premiumResult.rows[0] ? Number(premiumResult.rows[0].price_pence_snapshot) : 0;
+    const { lines, totalPence } = lineItemsFor(order, itemsResult.rows, premiumPence);
     if (totalPence < MIN_PENCE) throw new AppError(409, "ORDER_NOT_PAYABLE", "This order total is too small to pay online.");
 
     // 1. The order's saved session: re-use it while it is open and correct.

@@ -28,6 +28,8 @@
   <link rel="stylesheet" href="account.css?v=pw-toggle-3" />
   <link rel="stylesheet" href="customer.css?v=customer-2" />
   <link rel="stylesheet" href="track-order.css?v=account-tracking-2" />
+  <link rel="stylesheet" href="account-notifications.css?v=1" />
+  <link rel="stylesheet" href="account-delivery-settings.css?v=1" />
 
   <script type="application/ld+json">
   {
@@ -452,6 +454,8 @@
           <button type="button" class="account-dash__tab is-active" role="tab" id="accountTabDetails" aria-controls="accountPanelDetails" aria-selected="true" data-account-tab="details">Account details</button>
           <button type="button" class="account-dash__tab" role="tab" id="accountTabAddresses" aria-controls="accountPanelAddresses" aria-selected="false" tabindex="-1" data-account-tab="addresses">Addresses</button>
           <button type="button" class="account-dash__tab" role="tab" id="accountTabOrders" aria-controls="accountPanelOrders" aria-selected="false" tabindex="-1" data-account-tab="orders">My orders</button>
+          <button type="button" class="account-dash__tab" role="tab" id="accountTabNotifications" aria-controls="accountPanelNotifications" aria-selected="false" tabindex="-1" data-account-tab="notifications">Notifications <span class="account-notify__count" id="accountNotifyCount" hidden></span></button>
+          <button type="button" class="account-dash__tab" role="tab" id="accountTabDelivery" aria-controls="accountPanelDelivery" aria-selected="false" tabindex="-1" data-account-tab="delivery">Delivery settings</button>
         </div>
 
         <p class="account-dash__status" id="accountDashStatus" role="status" aria-live="polite"></p>
@@ -517,6 +521,55 @@
           </div>
         </div>
 
+        <!-- Delivery settings: saved instructions and SMS consent (account-delivery-settings.js). -->
+        <div class="account-dash__panel" role="tabpanel" id="accountPanelDelivery" aria-labelledby="accountTabDelivery" hidden>
+          <div class="account-dash__card">
+            <h3 class="account-dash__subheading">Delivery instructions</h3>
+            <p class="account-dash__message">Saved here, these suggest instructions for new orders. Orders you have already placed keep their own instructions.</p>
+            <form id="accountDeliveryPrefForm" class="ads-form" novalidate>
+              <label class="ads-field">Instructions
+                <textarea id="accountDeliveryInstructions" name="instructions" rows="3" maxlength="500" placeholder="For example: ring the bell twice, the gate is open."></textarea>
+              </label>
+              <label class="ads-field">Safe place
+                <input id="accountDeliverySafePlace" name="safePlace" type="text" maxlength="200" autocomplete="off" placeholder="For example: back porch" />
+              </label>
+              <div class="ads-actions"><button type="submit" class="btn btn--forest" id="accountDeliveryPrefSave">Save instructions</button></div>
+              <p class="ads-message" id="accountDeliveryPrefMessage" role="status" hidden></p>
+            </form>
+          </div>
+
+          <div class="account-dash__card">
+            <h3 class="account-dash__subheading">SMS messages</h3>
+            <div class="ads-status" id="accountSmsStatus" aria-live="polite"></div>
+            <form id="accountSmsForm" class="ads-form" novalidate hidden>
+              <label class="ads-field">Mobile number
+                <input id="accountSmsPhone" name="phone" type="tel" autocomplete="tel" placeholder="+447700900000" maxlength="20" />
+              </label>
+              <label class="ads-check">
+                <input id="accountSmsConsent" name="consent" type="checkbox" />
+                <span>I agree to receive text messages from Rabbora Living about my orders and deliveries. I can turn this off at any time.</span>
+              </label>
+              <div class="ads-actions"><button type="submit" class="btn btn--forest" id="accountSmsSave">Turn on SMS</button></div>
+            </form>
+            <div class="ads-actions">
+              <button type="button" class="btn btn--outline-forest" id="accountSmsWithdraw" hidden>Turn off SMS</button>
+            </div>
+            <p class="ads-message" id="accountSmsMessage" role="status" hidden></p>
+          </div>
+        </div>
+
+        <!-- Notifications -->
+        <div class="account-dash__panel" role="tabpanel" id="accountPanelNotifications" aria-labelledby="accountTabNotifications" hidden>
+          <div class="account-dash__card">
+            <div class="account-notify__head">
+              <h3 class="account-dash__subheading">Notifications</h3>
+              <button type="button" class="btn btn--outline-forest" id="accountNotifyReadAll" hidden>Mark all as read</button>
+            </div>
+            <p class="account-dash__message" id="accountNotifyMessage" role="status" hidden></p>
+            <div id="accountNotifyList" class="account-notify__list"><p class="account-dash__message">Loading&hellip;</p></div>
+          </div>
+        </div>
+
       </div>
     </section>
 
@@ -541,6 +594,8 @@
   <script src="customer.js?v=customer-1"></script>
   <script src="parcel-map.js?v=1"></script>
   <script src="account-dashboard.js?v=account-tracking-4"></script>
+  <script src="account-notifications.js?v=1"></script>
+  <script src="account-delivery-settings.js?v=1"></script>
   <script src="account.js?v=customer-1"></script>
 </body>
 </html>

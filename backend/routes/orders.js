@@ -31,10 +31,22 @@ router.put("/:id/delivery-preferences", requireAuth, customerRequests.savePrefer
 router.get("/:id/reschedule-requests", requireAuth, customerRequests.listReschedules);
 router.post("/:id/parcels/:parcelNumber/reschedule-requests", requireAuth, customerRequests.requestReschedule);
 router.post("/:id/reschedule-requests/:requestId/cancel", requireAuth, customerRequests.cancelReschedule);
-router.get("/:id/issues", requireAuth, customerRequests.listIssues);
-router.post("/:id/issues", requireAuth, customerRequests.reportIssue);
+// Phase 4 support tickets (replaces the Phase 2 issue handlers; same URLs, a
+// superset of the same data). Each handler checks the order belongs to the caller.
+const supportTickets = require("../controllers/supportTicketsController");
+router.get("/:id/issues", requireAuth, supportTickets.listIssues);
+router.post("/:id/issues", requireAuth, supportTickets.reportIssue);
+router.get("/:id/issues/:issueId", requireAuth, supportTickets.getIssue);
+router.post("/:id/issues/:issueId/messages", requireAuth, supportTickets.customerReply);
+router.get("/:id/issues/:issueId/attachments/:attachmentId", requireAuth, supportTickets.customerAttachment);
 router.get("/:id/returns", requireAuth, customerRequests.listReturns);
 router.post("/:id/returns", requireAuth, customerRequests.requestReturn);
+
+// Phase 4: premium delivery services and delivery ratings (controllers/phase4Controller.js)
+router.get("/:id/delivery-options", requireAuth, require("../controllers/phase4Controller").getOrderOptions);
+router.put("/:id/delivery-options", requireAuth, require("../controllers/phase4Controller").selectOrderOption);
+router.get("/:id/parcels/:parcelNumber/feedback", requireAuth, require("../controllers/phase4Controller").getParcelFeedback);
+router.post("/:id/parcels/:parcelNumber/feedback", requireAuth, require("../controllers/phase4Controller").submitParcelFeedback);
 router.patch("/:id", requireAdmin, c.adminUpdate);
 
 module.exports = router;
