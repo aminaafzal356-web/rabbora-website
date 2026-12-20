@@ -522,39 +522,61 @@
         </div>
 
         <!-- Delivery settings: saved instructions and SMS consent (account-delivery-settings.js). -->
-        <div class="account-dash__panel" role="tabpanel" id="accountPanelDelivery" aria-labelledby="accountTabDelivery" hidden>
-          <div class="account-dash__card">
-            <h3 class="account-dash__subheading">Delivery instructions</h3>
-            <p class="account-dash__message">Saved here, these suggest instructions for new orders. Orders you have already placed keep their own instructions.</p>
-            <form id="accountDeliveryPrefForm" class="ads-form" novalidate>
-              <label class="ads-field">Instructions
-                <textarea id="accountDeliveryInstructions" name="instructions" rows="3" maxlength="500" placeholder="For example: ring the bell twice, the gate is open."></textarea>
-              </label>
-              <label class="ads-field">Safe place
-                <input id="accountDeliverySafePlace" name="safePlace" type="text" maxlength="200" autocomplete="off" placeholder="For example: back porch" />
-              </label>
-              <div class="ads-actions"><button type="submit" class="btn btn--forest" id="accountDeliveryPrefSave">Save instructions</button></div>
-              <p class="ads-message" id="accountDeliveryPrefMessage" role="status" hidden></p>
-            </form>
-          </div>
+        <div class="account-dash__panel ads" role="tabpanel" id="accountPanelDelivery" aria-labelledby="accountTabDelivery" hidden>
+          <header class="ads-head">
+            <h3 class="ads-head__title">Delivery settings</h3>
+            <p class="ads-head__intro">Tell us how to deliver to you, and choose whether we may text you about your orders.</p>
+          </header>
 
-          <div class="account-dash__card">
-            <h3 class="account-dash__subheading">SMS messages</h3>
-            <div class="ads-status" id="accountSmsStatus" aria-live="polite"></div>
-            <form id="accountSmsForm" class="ads-form" novalidate hidden>
-              <label class="ads-field">Mobile number
-                <input id="accountSmsPhone" name="phone" type="tel" autocomplete="tel" placeholder="+447700900000" maxlength="20" />
-              </label>
-              <label class="ads-check">
-                <input id="accountSmsConsent" name="consent" type="checkbox" />
-                <span>I agree to receive text messages from Rabbora Living about my orders and deliveries. I can turn this off at any time.</span>
-              </label>
-              <div class="ads-actions"><button type="submit" class="btn btn--forest" id="accountSmsSave">Turn on SMS</button></div>
-            </form>
-            <div class="ads-actions">
-              <button type="button" class="btn btn--outline-forest" id="accountSmsWithdraw" hidden>Turn off SMS</button>
-            </div>
-            <p class="ads-message" id="accountSmsMessage" role="status" hidden></p>
+          <div class="ads-layout">
+            <section class="ads-card" aria-labelledby="adsInstructionsTitle">
+              <div class="ads-card__head">
+                <h4 class="ads-card__title" id="adsInstructionsTitle">Delivery instructions</h4>
+                <p class="ads-card__lead">Saved here, these suggest instructions for new orders. Orders you have already placed keep their own instructions.</p>
+              </div>
+              <form id="accountDeliveryPrefForm" class="ads-form" novalidate>
+                <label class="ads-field" for="accountDeliveryInstructions">
+                  <span class="ads-field__label">Instructions</span>
+                  <textarea id="accountDeliveryInstructions" name="instructions" rows="4" maxlength="500" placeholder="For example: ring the bell twice, the gate is open."></textarea>
+                </label>
+                <p class="ads-field__hint">Up to 500 characters.</p>
+                <label class="ads-field" for="accountDeliverySafePlace">
+                  <span class="ads-field__label">Safe place</span>
+                  <input id="accountDeliverySafePlace" name="safePlace" type="text" maxlength="200" autocomplete="off" placeholder="For example: back porch" />
+                </label>
+                <p class="ads-field__hint">Where we can leave your parcel if no one is home. Up to 200 characters.</p>
+                <div class="ads-actions">
+                  <button type="submit" class="btn btn--forest ads-btn" id="accountDeliveryPrefSave">Save instructions</button>
+                </div>
+                <p class="ads-message" id="accountDeliveryPrefMessage" role="status" hidden></p>
+              </form>
+            </section>
+
+            <section class="ads-card" aria-labelledby="adsSmsTitle">
+              <div class="ads-card__head">
+                <h4 class="ads-card__title" id="adsSmsTitle">SMS messages</h4>
+                <p class="ads-card__lead">Text messages about your orders and deliveries. You can turn them off at any time.</p>
+              </div>
+              <div class="ads-status" id="accountSmsStatus" aria-live="polite"></div>
+              <form id="accountSmsForm" class="ads-form" novalidate hidden>
+                <label class="ads-field" for="accountSmsPhone">
+                  <span class="ads-field__label">Mobile number</span>
+                  <input id="accountSmsPhone" name="phone" type="tel" autocomplete="tel" placeholder="+447700900000" maxlength="20" />
+                </label>
+                <p class="ads-field__hint">International format, for example +447700900000.</p>
+                <label class="ads-check" for="accountSmsConsent">
+                  <input id="accountSmsConsent" name="consent" type="checkbox" />
+                  <span>I agree to receive text messages from Rabbora Living about my orders and deliveries. I can turn this off at any time.</span>
+                </label>
+                <div class="ads-actions">
+                  <button type="submit" class="btn btn--forest ads-btn" id="accountSmsSave">Turn on SMS</button>
+                </div>
+              </form>
+              <div class="ads-actions">
+                <button type="button" class="btn btn--outline-forest ads-btn" id="accountSmsWithdraw" hidden>Turn off SMS</button>
+              </div>
+              <p class="ads-message" id="accountSmsMessage" role="status" hidden></p>
+            </section>
           </div>
         </div>
 
