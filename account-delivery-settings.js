@@ -39,7 +39,10 @@
   };
   if (!el.prefForm || !el.smsForm) return;
 
+  // loaded: both lists were shown successfully. loading: a request is running now.
+  // A failed load is not marked as loaded, so opening the tab again tries once more.
   var loaded = false;
+  var loading = false;
 
   function setMessage(node, text, isError) {
     node.textContent = text || "";
@@ -92,18 +95,27 @@
     el.smsConsent.checked = false;
   }
 
+  // Each loader resolves to true when its data was shown, false otherwise.
   function loadPreferences() {
     return C.request("/customer-account/delivery-preferences").then(function (result) {
-      if (!(result.ok && result.data)) return setMessage(el.prefMessage, "Your delivery instructions could not be loaded.", true);
+      if (!(result.ok && result.data)) {
+        setMessage(el.prefMessage, "Your delivery instructions could not be loaded.", true);
+        return false;
+      }
       el.instructions.value = result.data.instructions || "";
       el.safePlace.value = result.data.safePlace || "";
+      return true;
     });
   }
 
   function loadSms() {
     return C.request("/customer-account/sms").then(function (result) {
-      if (!(result.ok && result.data)) return setMessage(el.smsMessage, "Your SMS settings could not be loaded.", true);
+      if (!(result.ok && result.data)) {
+        setMessage(el.smsMessage, "Your SMS settings could not be loaded.", true);
+        return false;
+      }
       renderSms(result.data);
+      return true;
     });
   }
 
@@ -164,13 +176,18 @@
     });
   });
 
-  // Load when the tab is first opened.
+  // Load when the tab is opened. Once both lists are shown they are not
+  // fetched again; after a failed load the next opening retries.
   if (el.tab) {
     el.tab.addEventListener("click", function () {
-      if (loaded) return;
-      loaded = true;
-      loadPreferences();
-      loadSms();
+      if (loaded || loading) return;
+      loading = true;
+      Promise.all([loadPreferences(), loadSms()]).then(function (results) {
+        loading = false;
+        loaded = results[0] === true && results[1] === true;
+      }, function () {
+        loading = false;
+      });
     });
   }
 })();

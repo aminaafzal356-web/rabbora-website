@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services, ratings and SMS | Rabbora Admin</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="../images/img-2.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/admin.css?v=admin-3" />
+  <link rel="stylesheet" href="css/delivery-requests.css?v=admin-1" />
+  <link rel="stylesheet" href="css/support-tickets.css?v=1" />
+  <link rel="stylesheet" href="css/delivery-services.css?v=1" />
+</head>
+<body class="admin admin--loading">
+
+  <a href="#adminContent" class="admin-skip">Skip to content</a>
+
+  <!-- Shown until GET /api/auth/me confirms an admin (admin-auth.js). -->
+  <div class="admin-boot" aria-hidden="true"><span class="admin-spinner"></span></div>
+
+  <div class="admin-layout" id="adminLayout">
+    <aside class="admin-sidebar" id="adminSidebar" aria-label="Admin navigation"></aside>
+    <div class="admin-scrim" id="adminScrim"></div>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <button type="button" class="admin-menu-toggle" id="adminMenuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="adminSidebar">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="admin-topbar__title">
+          <p class="admin-eyebrow">Delivery</p>
+          <h1 class="admin-page-title" id="adminPageTitle">Services, ratings and SMS</h1>
+        </div>
+        <div class="admin-user" id="adminUser"></div>
+      </header>
+
+      <main class="admin-content" id="adminContent">
+        <p class="admin-flash" id="adminFlash" role="status" aria-live="polite" hidden></p>
+
+        <p class="dr-intro">Premium delivery services, customer ratings and SMS delivery history. Customer phone numbers are never shown here, only the last four digits. Every change is recorded in the audit trail.</p>
+
+        <div class="dr-tabs" role="tablist" aria-label="Services, ratings and SMS">
+          <button type="button" role="tab" id="dsTab-services" aria-controls="dsPanel-services" aria-selected="true" data-ds-tab="services">Delivery services</button>
+          <button type="button" role="tab" id="dsTab-feedback" aria-controls="dsPanel-feedback" aria-selected="false" tabindex="-1" data-ds-tab="feedback">Ratings</button>
+          <button type="button" role="tab" id="dsTab-sms" aria-controls="dsPanel-sms" aria-selected="false" tabindex="-1" data-ds-tab="sms">SMS</button>
+        </div>
+
+        <!-- Delivery services (js/delivery-services.js) -->
+        <section class="admin-panel dr-panel" id="dsPanel-services" role="tabpanel" aria-labelledby="dsTab-services">
+          <div class="dr-head"><h2 class="admin-section-title">Delivery services</h2></div>
+          <p class="st-muted">A service is shown to a customer only when it is active, the order meets its minimum, and the postcode is in its areas. Leave the areas empty for everywhere in the UK.</p>
+
+          <div class="ds-grid">
+            <form class="st-form ds-card" id="dsCreateForm" novalidate>
+              <h3 class="st-section">New service</h3>
+              <label class="st-field">Code (lower case, no spaces)<input name="code" type="text" maxlength="40" placeholder="next_day" autocomplete="off" /></label>
+              <label class="st-field">Name<input name="label" type="text" maxlength="80" placeholder="Next-day delivery" /></label>
+              <label class="st-field">Description (optional)<input name="description" type="text" maxlength="300" /></label>
+              <label class="st-field">Price (£)<input name="price" type="text" inputmode="decimal" placeholder="4.99" /></label>
+              <label class="st-field">Minimum order (£, optional)<input name="minOrder" type="text" inputmode="decimal" placeholder="0" /></label>
+              <label class="st-field">Postcode areas (comma separated, optional)<input name="areas" type="text" placeholder="SW1, E1" /></label>
+              <label class="st-check"><input name="active" type="checkbox" /> Active (offer to customers now)</label>
+              <p class="st-error" id="dsCreateError" role="alert" hidden></p>
+              <div class="st-actions"><button type="submit" class="admin-btn admin-btn--primary admin-btn--sm">Create service</button></div>
+            </form>
+
+            <div id="dsList" class="ds-list" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <!-- Ratings (js/delivery-services.js) -->
+        <section class="admin-panel dr-panel" id="dsPanel-feedback" role="tabpanel" aria-labelledby="dsTab-feedback" hidden>
+          <div class="dr-head"><h2 class="admin-section-title">Ratings</h2></div>
+          <div class="st-filters">
+            <label class="st-field">Stars
+              <select id="dsFbRating">
+                <option value="">All</option>
+                <option value="5">5</option><option value="4">4</option><option value="3">3</option><option value="2">2</option><option value="1">1</option>
+              </select>
+            </label>
+            <label class="st-field">Shown or hidden
+              <select id="dsFbHidden">
+                <option value="">All</option>
+                <option value="false">Shown</option>
+                <option value="true">Hidden</option>
+              </select>
+            </label>
+            <label class="st-field">From<input id="dsFbFrom" type="date" /></label>
+            <label class="st-field">To<input id="dsFbTo" type="date" /></label>
+            <button type="button" class="admin-btn admin-btn--ghost admin-btn--sm" id="dsFbApply">Apply filters</button>
+          </div>
+          <div id="dsFbList" class="ds-list" aria-live="polite"></div>
+        </section>
+
+        <!-- SMS (js/delivery-services.js) -->
+        <section class="admin-panel dr-panel" id="dsPanel-sms" role="tabpanel" aria-labelledby="dsTab-sms" hidden>
+          <div class="dr-head"><h2 class="admin-section-title">SMS</h2></div>
+          <div id="dsSmsStatus" class="ds-status" aria-live="polite"></div>
+          <div class="st-actions">
+            <button type="button" class="admin-btn admin-btn--primary admin-btn--sm" id="dsSmsProcess">Send due messages now</button>
+          </div>
+          <p class="st-error" id="dsSmsError" role="alert" hidden></p>
+          <div class="ds-table-wrap">
+            <table class="ds-table">
+              <thead><tr><th>When</th><th>Order</th><th>Message</th><th>Status</th><th>Reason</th><th>Attempts</th><th>Number</th></tr></thead>
+              <tbody id="dsSmsRows"></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../api-config.js"></script>
+  <script src="js/admin-auth.js?v=admin-3"></script>
+  <script src="js/delivery-services.js?v=1"></script>
+</body>
+</html>
