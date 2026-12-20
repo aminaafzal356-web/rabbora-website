@@ -38,6 +38,7 @@
 
   var loaded = false;
   var busy = false;
+  var queued = false;
 
   function esc(v) { return C.escapeHtml(v == null ? "" : String(v)); }
 
@@ -97,12 +98,19 @@
     el.list.innerHTML = '<ul class="account-notify__ul">' + items.map(itemHtml).join("") + "</ul>";
   }
 
+  // Loads the list from the server. If a request is already running, the
+  // newest request is queued and runs straight after it, so a refresh
+  // (for example after logging in) is never silently dropped.
   function load() {
-    if (busy) return Promise.resolve();
+    if (busy) {
+      queued = true;
+      return Promise.resolve();
+    }
     busy = true;
     return C.request("/customer-notifications").then(function (result) {
       busy = false;
       if (result.status === 401) {
+        loaded = false;
         el.list.innerHTML = '<p class="account-dash__message">Please log in to see your notifications.</p>';
         setCount(0);
         return;
@@ -116,6 +124,11 @@
     }).catch(function () {
       busy = false;
       el.list.innerHTML = '<p class="account-dash__message">Your notifications could not be loaded right now. Please try again later.</p>';
+    }).then(function () {
+      if (queued) {
+        queued = false;
+        return load();
+      }
     });
   }
 
@@ -154,13 +167,17 @@
   }
 
   // Load when the tab is opened, and once at start so the unread count shows.
+  // Opening the tab always fetches the latest list (also after a login
+  // that happened while the tab was closed, or after an earlier 401).
   if (el.tab) {
-    el.tab.addEventListener("click", function () {
-      if (!loaded) load();
-    });
+    el.tab.addEventListener("click", function () { load(); });
   }
   load();
 
-  // Refresh the count when the customer returns to this page (for example after reading a reply).
-  window.addEventListener("focus", function () { if (loaded) load(); });
+  // account.js announces a successful in-page login; reload at once so the
+  // "Please log in" message is replaced without a page refresh.
+  window.addEventListener("rabbora:login", function () { load(); });
+
+  // Refresh when the customer returns to this page (for example after reading a reply).
+  window.addEventListener("focus", function () { load(); });
 })();

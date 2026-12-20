@@ -460,6 +460,9 @@
             // The backend has set the HttpOnly session cookie, so this
             // view also comes back after a page refresh (via /api/me).
             showAccountView(data.user, true);
+            // Tell the other account panels (for example Notifications) that
+            // the customer is now logged in, so they reload their data.
+            window.dispatchEvent(new CustomEvent("rabbora:login"));
             announce(successMessage);
             // The guest cart is sent to the account first, then (if the
             // visitor came from the checkout) the checkout opens again.
