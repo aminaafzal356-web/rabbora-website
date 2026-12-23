@@ -16,6 +16,22 @@
 
   var PAGE_SIZE = 25;
 
+  // Same reasons and sign rules as backend/services/inventoryService.js.
+  // sign: 1 = must add stock, -1 = must remove stock, 0 = either way.
+  var REASONS = {
+    stock_in: { label: "Stock in (goods received)", sign: 1 },
+    stock_out: { label: "Stock out (removed from sale)", sign: -1 },
+    count_correction: { label: "Stock count correction", sign: 0 },
+    damaged: { label: "Damaged or written off", sign: -1 },
+    other: { label: "Other (add a note)", sign: 0 }
+  };
+  var MOVEMENT_LABELS = {
+    opening_balance: "Opening balance",
+    order_sale: "Sold on an order",
+    order_restock: "Put back (order cancelled or refunded)",
+    manual: "Manual change"
+  };
+
   var els = {
     summary: document.getElementById("invSummary"),
     search: document.getElementById("listSearch"),
@@ -98,7 +114,8 @@
         '<td data-label="Last updated" class="admin-nowrap">' + (it.tracked ? A.escapeHtml(A.formatDate(it.updatedAt)) : '<span class="admin-muted">—</span>') + "</td>" +
         '<td class="admin-row-actions">' +
           (it.tracked
-            ? '<button type="button" class="admin-btn admin-btn--ghost admin-btn--sm" data-adjust="' + index + '">Update stock</button>'
+            ? '<button type="button" class="admin-btn admin-btn--ghost admin-btn--sm" data-history="' + index + '">History</button> ' +
+              '<button type="button" class="admin-btn admin-btn--ghost admin-btn--sm" data-adjust="' + index + '">Update stock</button>'
             : '<button type="button" class="admin-btn admin-btn--ghost admin-btn--sm" data-track="' + index + '">Start tracking</button>') +
         "</td>" +
       "</tr>"
@@ -177,6 +194,14 @@
               '<label><input type="radio" name="mode" value="set" /><span>Set exact number</span></label>' +
             "</div></div>" +
           field("amount", "Amount", "", "For add / remove use e.g. 5 or -2.", 'inputmode="numeric"') +
+          '<div class="admin-field" data-field="reason"><label class="admin-label" for="s_reason">Reason</label>' +
+            '<select class="admin-input" id="s_reason" name="reason">' +
+              '<option value="">Choose a reason…</option>' +
+              Object.keys(REASONS).map(function (k) { return '<option value="' + k + '">' + A.escapeHtml(REASONS[k].label) + "</option>"; }).join("") +
+            "</select>" +
+            '<p class="admin-hint">Required when the stock changes. Every change is kept in the history.</p>' +
+            '<p class="admin-error" role="alert" hidden></p></div>' +
+          field("note", "Note (optional)", "", "Required when the reason is \"Other\".", 'maxlength="300"') +
           field("lowStockThreshold", "Alert at (low-stock level)", it.lowStockThreshold, "Low stock when stock is at or below this number.", 'inputmode="numeric"') +
           '<div class="admin-field"><span class="admin-label">Stock</span><p class="admin-before-after" id="beforeAfter"></p></div>' +
         "</div>" +
@@ -210,12 +235,23 @@
       var body = {};
       if (amountRaw) {
         var n = wholeNumber(amountRaw, mode === "adjust");
+        var reason = form.elements.reason.value;
+        var note = form.elements.note.value.trim();
         if (n === null) errors.amount = mode === "adjust" ? "Enter a whole number, e.g. 5 or -2." : "Enter a whole number of 0 or more.";
         else if (mode === "adjust" && n === 0) errors.amount = "Enter a number other than 0.";
         else if (mode === "adjust" && it.stockQuantity + n < 0) errors.amount = "Stock can't go below 0 (it is " + it.stockQuantity + ").";
         else if (Math.abs(n) > 1000000) errors.amount = "That number is too large.";
-        else if (mode === "adjust") body.adjustBy = n;
-        else body.stockQuantity = n;
+        else if (mode === "adjust" && REASONS[reason] && REASONS[reason].sign && Math.sign(n) !== REASONS[reason].sign) {
+          errors.amount = REASONS[reason].sign > 0 ? "Stock in must be a positive number, e.g. 5." : "This reason removes stock, so enter a negative number, e.g. -2.";
+        }
+        if (!reason) errors.reason = "Choose a reason for this change.";
+        else if (reason === "other" && !note) errors.note = "Add a note explaining this change.";
+        if (n !== null && !errors.amount && !errors.reason && !errors.note) {
+          body.reason = reason;
+          if (note) body.note = note;
+          if (mode === "adjust") body.adjustBy = n;
+          else body.stockQuantity = n;
+        }
       }
       var th = wholeNumber(form.elements.lowStockThreshold.value, false);
       if (th === null || th > 1000000) errors.lowStockThreshold = "Enter a whole number of 0 or more.";
@@ -241,6 +277,48 @@
         A.showErrors(form, A.fieldErrors(result));
         A.flash(A.errorMessage(result, "The stock could not be saved."), "error");
       });
+    });
+  }
+
+  // ---------- stock history (GET /api/inventory/:id/movements) ----------
+
+  function reasonText(code) {
+    if (REASONS[code]) return REASONS[code].label;
+    return MOVEMENT_LABELS[code] || code;
+  }
+
+  function openHistory(it) {
+    els.panel.hidden = false;
+    var title = '<div class="admin-panel__head"><h2 class="admin-panel__title">Stock history: ' + A.escapeHtml(it.productName) +
+      (it.level === "variant" ? " — " + A.escapeHtml(it.sizeLabel) : " (whole product)") + "</h2>" +
+      '<button type="button" class="admin-btn admin-btn--ghost admin-btn--sm" data-close>Close</button></div>';
+    els.panel.innerHTML = title + '<p class="admin-muted">Loading history…</p>';
+    els.panel.scrollIntoView({ block: "start", behavior: "smooth" });
+    A.request("/inventory/" + it.inventoryId + "/movements?limit=50").then(function (result) {
+      if (!result.ok || !result.data || !Array.isArray(result.data.movements)) {
+        els.panel.innerHTML = title + '<p class="admin-flash admin-flash--error">' +
+          A.escapeHtml(A.errorMessage(result, "The history could not be loaded.")) + "</p>";
+        return;
+      }
+      var rows = result.data.movements.map(function (m) {
+        var change = m.quantityChange > 0 ? "+" + m.quantityChange : String(m.quantityChange);
+        return "<tr>" +
+          '<td data-label="When" class="admin-nowrap">' + A.escapeHtml(A.formatDate(m.createdAt)) + "</td>" +
+          '<td data-label="Change"><strong>' + change + "</strong></td>" +
+          '<td data-label="Stock">' + m.stockBefore + " → " + m.stockAfter + "</td>" +
+          '<td data-label="Reason">' + A.escapeHtml(reasonText(m.reason)) +
+            (m.orderNumber ? ' <small class="admin-muted">Order ' + A.escapeHtml(m.orderNumber) + "</small>" : "") + "</td>" +
+          '<td data-label="Note">' + (m.note ? A.escapeHtml(m.note) : '<span class="admin-muted">—</span>') + "</td>" +
+          '<td data-label="By">' + (m.actorName ? A.escapeHtml(m.actorName) : '<span class="admin-muted">System</span>') + "</td>" +
+        "</tr>";
+      }).join("");
+      var shown = result.data.movements.length;
+      var total = result.data.total;
+      els.panel.innerHTML = title +
+        (rows
+          ? '<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>When</th><th>Change</th><th>Stock</th><th>Reason</th><th>Note</th><th>By</th></tr></thead><tbody>' + rows + "</tbody></table></div>" +
+            '<p class="admin-muted">Showing ' + shown + " of " + total + " movements, newest first.</p>"
+          : '<p class="admin-empty">No stock movements have been recorded for this item yet.</p>');
     });
   }
 
@@ -340,8 +418,10 @@
   els.rows.addEventListener("click", function (event) {
     var adj = event.target.closest("[data-adjust]");
     var trk = event.target.closest("[data-track]");
+    var his = event.target.closest("[data-history]");
     if (adj) openAdjust(state.items[Number(adj.getAttribute("data-adjust"))]);
     else if (trk) openTrack(state.items[Number(trk.getAttribute("data-track"))]);
+    else if (his) openHistory(state.items[Number(his.getAttribute("data-history"))]);
   });
   els.panel.addEventListener("click", function (event) { if (event.target.closest("[data-close]")) closePanel(); });
 

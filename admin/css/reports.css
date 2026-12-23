@@ -1,0 +1,105 @@
+/* Rabbora Living — admin sales, profit and reports (admin/reports.html).
+   Scoped to .rp-* so no other admin page is affected. Uses the admin tokens. */
+
+.rp-filters { margin-bottom: 16px; }
+.rp-filter-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(140px, 1fr)) auto;
+  gap: 12px;
+  align-items: end;
+}
+.rp-filter-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.rp-note { margin: 10px 0 0; font-size: 13px; color: var(--a-muted); line-height: 1.5; }
+
+.rp-h2 {
+  margin: 0 0 14px;
+  font-family: var(--a-display);
+  font-weight: 400;
+  font-size: 22px;
+  color: var(--a-ink);
+}
+.rp-section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; flex-wrap: wrap; margin-bottom: 4px; }
+.rp-section-head .rp-h2 { margin-bottom: 14px; }
+.rp-inline-field { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+.rp-inline-field .admin-label { margin: 0; }
+.rp-inline-field .admin-input { width: auto; min-width: 150px; }
+
+.rp-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.rp-two-col > .admin-panel { margin-bottom: 0; }
+
+/* KPI tiles */
+.rp-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 12px;
+}
+.rp-kpi {
+  border: 1px solid var(--a-border);
+  border-radius: var(--a-radius-sm);
+  background: var(--a-white);
+  padding: 14px 16px;
+  min-width: 0;
+}
+.rp-kpi__label { margin: 0 0 6px; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--a-muted); }
+.rp-kpi__value { margin: 0; font-family: var(--a-display); font-size: 24px; color: var(--a-forest-dark); overflow-wrap: anywhere; }
+.rp-kpi__note { margin: 6px 0 0; font-size: 12px; color: var(--a-muted); line-height: 1.4; }
+
+/* Tables */
+.rp-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.rp-table td, .rp-table th { white-space: nowrap; }
+.rp-table td:first-child, .rp-table th:first-child { white-space: normal; }
+.rp-num { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Badges for cost completeness */
+.rp-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 1.5;
+  white-space: normal;
+}
+.rp-badge--ok { background: var(--a-ok-bg); color: var(--a-ok); }
+.rp-badge--warn { background: var(--a-warn-bg); color: var(--a-warn); }
+
+/* States */
+.rp-state { margin: 0; padding: 18px 0; color: var(--a-muted); font-size: 14px; }
+.rp-state--error { color: var(--a-warn); }
+[data-state="loading"] .rp-state { color: var(--a-muted); }
+
+/* Chart */
+.rp-chart { margin: 0 0 16px; }
+.rp-chart svg { display: block; width: 100%; height: auto; max-height: 240px; }
+.rp-bar { fill: var(--a-forest); }
+.rp-bar:hover { fill: var(--a-brass); }
+.rp-axis { stroke: var(--a-border); stroke-width: 1; }
+.rp-axis-label { font-size: 11px; fill: var(--a-muted); font-family: var(--a-mono); }
+.rp-chart figcaption { margin-top: 6px; font-size: 12px; color: var(--a-muted); }
+
+/* Export and methodology */
+.rp-export { display: flex; align-items: flex-end; gap: 12px; flex-wrap: wrap; }
+.rp-export .admin-input { min-width: 240px; }
+.rp-method { margin: 0; padding-left: 20px; color: var(--a-muted); font-size: 14px; line-height: 1.6; }
+.rp-method li + li { margin-top: 6px; }
+
+/* Responsive */
+@media (max-width: 1100px) {
+  .rp-filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .rp-filter-actions { grid-column: 1 / -1; }
+}
+@media (max-width: 900px) {
+  .rp-two-col { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .rp-filter-grid { grid-template-columns: 1fr; }
+  .rp-kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .rp-kpi__value { font-size: 20px; }
+  .rp-inline-field { width: 100%; }
+  .rp-inline-field .admin-input { flex: 1; min-width: 0; }
+  .rp-export .admin-input { min-width: 0; width: 100%; }
+  .rp-export .admin-btn { width: 100%; }
+}

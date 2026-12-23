@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Automation &amp; retention | Rabbora Admin</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="../images/img-2.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/admin.css?v=admin-3" />
+  <link rel="stylesheet" href="css/reports.css?v=1" />
+</head>
+<body class="admin admin--loading">
+
+  <a href="#adminContent" class="admin-skip">Skip to content</a>
+
+  <!-- Shown until GET /api/auth/me confirms an admin (admin-auth.js). -->
+  <div class="admin-boot" aria-hidden="true"><span class="admin-spinner"></span></div>
+
+  <div class="admin-layout" id="adminLayout">
+    <aside class="admin-sidebar" id="adminSidebar" aria-label="Admin navigation"></aside>
+    <div class="admin-scrim" id="adminScrim"></div>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <button type="button" class="admin-menu-toggle" id="adminMenuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="adminSidebar">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="admin-topbar__title">
+          <p class="admin-eyebrow">Operations</p>
+          <h1 class="admin-page-title" id="adminPageTitle">Automation &amp; retention</h1>
+        </div>
+        <div class="admin-user" id="adminUser"></div>
+      </header>
+
+      <main class="admin-content" id="adminContent">
+        <p class="admin-flash" id="adminFlash" role="status" aria-live="polite" hidden></p>
+
+        <p class="rp-note admin-panel" style="margin-bottom:16px">
+          This page raises <strong>admin alerts only</strong>. It sends no email and no SMS to customers.
+          Marketing follow-up is a list for you to act on, and only customers with active newsletter consent appear in the marketing-eligible view.
+          Order and delivery messages to customers are sent by the existing transactional process and are not changed here.
+        </p>
+
+        <!-- Rules -->
+        <section class="admin-panel" aria-labelledby="auRulesTitle">
+          <div class="rp-section-head">
+            <h2 class="rp-h2" id="auRulesTitle">Rules</h2>
+            <div class="rp-filter-actions">
+              <button type="button" class="admin-btn admin-btn--primary" id="auRun">Run checks now</button>
+              <button type="button" class="admin-btn admin-btn--ghost" id="auRetry">Retry failed runs</button>
+            </div>
+          </div>
+          <p class="rp-note">Checks run when you press the button. Automatic scheduled runs are not set up on this server.</p>
+          <div id="auRules" data-state="loading"><p class="rp-state">Loading…</p></div>
+        </section>
+
+        <!-- Alerts -->
+        <section class="admin-panel" aria-labelledby="auAlertsTitle">
+          <div class="rp-section-head">
+            <h2 class="rp-h2" id="auAlertsTitle">Alerts</h2>
+            <div class="rp-inline-field">
+              <label class="admin-label" for="auAlertStatus">Show</label>
+              <select class="admin-input" id="auAlertStatus">
+                <option value="open">Open</option>
+                <option value="acknowledged">Acknowledged</option>
+                <option value="resolved">Resolved</option>
+                <option value="">All</option>
+              </select>
+            </div>
+          </div>
+          <div id="auAlerts" data-state="loading"><p class="rp-state">Loading…</p></div>
+        </section>
+
+        <!-- Run log -->
+        <section class="admin-panel" aria-labelledby="auRunsTitle">
+          <div class="rp-section-head">
+            <h2 class="rp-h2" id="auRunsTitle">Run log</h2>
+            <div class="rp-inline-field">
+              <label class="admin-label" for="auRunStatus">Show</label>
+              <select class="admin-input" id="auRunStatus">
+                <option value="">All</option>
+                <option value="failed">Failed</option>
+                <option value="succeeded">Succeeded</option>
+                <option value="skipped">Skipped</option>
+              </select>
+            </div>
+          </div>
+          <div id="auRuns" data-state="loading"><p class="rp-state">Loading…</p></div>
+        </section>
+
+        <!-- Customers -->
+        <section class="admin-panel" aria-labelledby="auCustTitle">
+          <h2 class="rp-h2" id="auCustTitle">Customers, repeat purchase and retention</h2>
+          <div class="rp-filters" style="padding:0;border:0;box-shadow:none;background:none">
+            <form id="auCustForm" class="rp-filter-grid" novalidate>
+              <div class="admin-field">
+                <label class="admin-label" for="auFrom">Retention cohort from</label>
+                <input class="admin-input" id="auFrom" type="date" required />
+              </div>
+              <div class="admin-field">
+                <label class="admin-label" for="auTo">to</label>
+                <input class="admin-input" id="auTo" type="date" required />
+              </div>
+              <div class="rp-filter-actions">
+                <button type="submit" class="admin-btn admin-btn--primary">Apply</button>
+              </div>
+            </form>
+          </div>
+          <div id="auCustSummary" data-state="loading"><p class="rp-state">Loading…</p></div>
+        </section>
+
+        <section class="admin-panel" aria-labelledby="auSegTitle">
+          <h2 class="rp-h2" id="auSegTitle">Segments</h2>
+          <p class="rp-note">Segments overlap: one customer can be in more than one. Thresholds are set in the rules above.</p>
+          <div id="auSegments" data-state="loading"><p class="rp-state">Loading…</p></div>
+        </section>
+
+        <section class="admin-panel" aria-labelledby="auListTitle">
+          <div class="rp-section-head">
+            <h2 class="rp-h2" id="auListTitle">Customer list</h2>
+            <div class="rp-filter-actions">
+              <label class="admin-label" style="display:flex;gap:8px;align-items:center;margin:0">
+                <input type="checkbox" id="auConsentOnly" /> Marketing-consented only
+              </label>
+            </div>
+          </div>
+          <p class="rp-note" id="auListNote">Choose a segment above to see its customers.</p>
+          <div id="auList" data-state="empty"></div>
+        </section>
+
+        <section class="admin-panel" aria-labelledby="auHistTitle" id="auHistPanel" hidden>
+          <h2 class="rp-h2" id="auHistTitle">Purchase history</h2>
+          <div id="auHistory" data-state="loading"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Logged in, but not an admin. -->
+  <div class="admin-denied" id="adminDenied" hidden>
+    <div class="admin-login__card">
+      <img class="admin-login__logo" src="../images/img-2.png" alt="Rabbora Living" width="64" height="64" />
+      <h1 class="admin-login__heading">Access denied</h1>
+      <p class="admin-login__sub">This account does not have admin access.</p>
+      <div class="admin-actions admin-actions--center">
+        <a class="admin-btn admin-btn--primary" href="../index.html">Back to the shop</a>
+        <button type="button" class="admin-btn admin-btn--ghost" data-admin-logout>Log out</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Backend not reachable. -->
+  <div class="admin-denied" id="adminOffline" hidden>
+    <div class="admin-login__card">
+      <h1 class="admin-login__heading">Admin panel unavailable</h1>
+      <p class="admin-login__sub"></p>
+      <div class="admin-actions admin-actions--center">
+        <button type="button" class="admin-btn admin-btn--primary" onclick="window.location.reload()">Try again</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../api-config.js"></script>
+  <script src="js/admin-auth.js?v=admin-4"></script>
+  <script src="js/automation.js?v=1"></script>
+</body>
+</html>

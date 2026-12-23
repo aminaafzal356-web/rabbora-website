@@ -42,6 +42,9 @@ const wishlistRoutes = require("./routes/wishlist");
 const orderRoutes = require("./routes/orders");
 const reviewRoutes = require("./routes/reviews");
 const inventoryRoutes = require("./routes/inventory");
+const purchasingRoutes = require("./routes/purchasing");
+const reportsRoutes = require("./routes/reports");
+const automationRoutes = require("./routes/automation");
 const adminRoutes = require("./routes/admin");
 const paymentRoutes = require("./routes/payments");
 const customerNotificationRoutes = require("./routes/customerNotifications");
@@ -240,6 +243,13 @@ app.use("/api/customer-notifications", customerNotificationRoutes);
 app.use("/api/customer-account", customerAccountRoutes);
 app.use("/api/reviews", reviewRoutes);
 app.use("/api/inventory", inventoryRoutes);
+app.use("/api/purchasing", purchasingRoutes);
+
+// Sales, profit and inventory reports (admin only): /api/reports/*
+app.use("/api/reports", reportsRoutes);
+
+// Automation, admin alerts and customer insights (admin only): /api/automation/*
+app.use("/api/automation", automationRoutes);
 
 // Payments (Stripe Checkout): config, checkout session, payment status
 app.use("/api/payments", paymentRoutes.router);

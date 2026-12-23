@@ -1,0 +1,110 @@
+/* Rabbora Living — admin suppliers & purchasing (admin/css/purchasing.css).
+   Uses the admin tokens from admin.css (--a-*). Only this page's own classes are styled. */
+
+.pp-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.35rem;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 0 1.5rem;
+  padding: 0.3rem;
+  overflow-x: auto;
+  border: 1px solid var(--a-border);
+  border-radius: 999px;
+  background: var(--a-white);
+  box-shadow: var(--a-shadow);
+}
+.pp-tabs [role="tab"] {
+  flex: 0 0 auto;
+  min-height: 40px;
+  padding: 0.5rem 1.1rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--a-muted);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.pp-tabs [role="tab"]:hover { color: var(--a-forest-dark); }
+.pp-tabs [role="tab"][aria-selected="true"] { background: var(--a-forest); color: var(--a-white); }
+.pp-tabs [role="tab"]:focus-visible { outline: 2px solid var(--a-brass); outline-offset: 2px; }
+
+.pp-actions-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0 0 0.85rem;
+}
+.pp-actions-bar .admin-result-count { margin: 0; }
+
+.pp-subhead {
+  margin: 1.25rem 0 0.5rem;
+  font-family: var(--a-display);
+  font-size: 1.15rem;
+  font-weight: 400;
+  color: var(--a-forest-dark);
+}
+
+.pp-line {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) minmax(0, 0.8fr) minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  align-items: end;
+  margin-bottom: 0.75rem;
+}
+.pp-line .admin-field { margin: 0; }
+
+.pp-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1.5rem;
+  align-items: center;
+  margin: 0.25rem 0 0.9rem;
+  font-size: 0.92rem;
+}
+
+.pp-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.pp-list {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--a-ink);
+}
+
+.pp-inline {
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: var(--a-radius-sm);
+  background: var(--a-ivory);
+}
+
+#ppPanel-orders .admin-table td,
+#ppPanel-suppliers .admin-table td,
+#ppPanel-invoices .admin-table td,
+#ppPanel-report .admin-table td { vertical-align: middle; }
+
+#ppEditor .admin-table td small { display: block; margin-top: 0.15rem; }
+
+@media (max-width: 900px) {
+  .pp-line { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .pp-line > button { justify-self: start; }
+  .pp-two { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .pp-line { grid-template-columns: minmax(0, 1fr); }
+  .pp-actions-bar .admin-btn { width: 100%; }
+  .pp-tabs { width: 100%; }
+}

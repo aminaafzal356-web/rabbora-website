@@ -1,0 +1,295 @@
+/* Rabbora Living — account: delivery settings and SMS consent (account-delivery-settings.css).
+   Phase 4. Styled to match the premium admin delivery page: cards, clear
+   headings, consistent spacing, refined fields and buttons. Uses the site's
+   colour tokens from account.css (ivory, white, forest green, brass, ink). */
+
+.ads {
+  --ads-line: rgba(35, 35, 32, 0.12);
+  --ads-line-strong: rgba(35, 35, 32, 0.22);
+  --ads-muted: rgba(35, 35, 32, 0.66);
+  --ads-ok: #1f5a32;
+  --ads-ok-bg: #eef4ec;
+  --ads-error: #a1260d;
+  --ads-error-bg: #fbeee9;
+}
+
+/* ---------- Panel heading ---------- */
+
+.ads-head {
+  display: grid;
+  gap: 0.4rem;
+  margin: 0 0 1.5rem;
+}
+
+.ads-head__title {
+  margin: 0;
+  font-family: var(--font-display, "Instrument Serif", Georgia, serif);
+  font-weight: 400;
+  font-size: 2rem;
+  line-height: 1.15;
+  color: var(--color-ink, #232320);
+}
+
+.ads-head__intro {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--ads-muted);
+}
+
+/* ---------- Two cards on wide screens, stacked on phones ---------- */
+
+.ads-layout {
+  display: grid;
+  gap: 1.25rem;
+  align-items: start;
+  min-width: 0;
+}
+
+@media (min-width: 960px) {
+  .ads-layout {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+.ads-card {
+  position: relative;
+  min-width: 0;
+  padding: 1.5rem 1.25rem;
+  border: 1px solid var(--ads-line);
+  border-radius: var(--radius-lg, 20px);
+  background-color: var(--color-white, #fff);
+  box-shadow: var(--shadow-sm, 0 2px 10px rgba(27, 58, 47, 0.08));
+}
+
+/* A thin brass rule along the top edge gives each card the same quiet accent. */
+.ads-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 1.25rem;
+  width: 3rem;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: var(--color-brass, #a47b4c);
+}
+
+.ads-card__head {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.ads-card__title {
+  margin: 0;
+  font-family: var(--font-display, "Instrument Serif", Georgia, serif);
+  font-weight: 400;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  color: var(--color-ink, #232320);
+  overflow-wrap: anywhere;
+}
+
+.ads-card__lead {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--ads-muted);
+}
+
+/* ---------- Form fields ---------- */
+
+.ads-form {
+  display: grid;
+  gap: 1.1rem;
+  margin-top: 1.4rem;
+  min-width: 0;
+}
+
+.ads-form[hidden],
+.ads-actions button[hidden] {
+  display: none;
+}
+
+.ads-field {
+  display: grid;
+  gap: 0.4rem;
+  min-width: 0;
+}
+
+.ads-field__label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-ink, #232320);
+}
+
+.ads-field input[type="text"],
+.ads-field input[type="tel"],
+.ads-field textarea {
+  width: 100%;
+  min-height: 48px;
+  box-sizing: border-box;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--ads-line-strong);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--color-ink, #232320);
+  font: inherit;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.ads-field textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.ads-field input::placeholder,
+.ads-field textarea::placeholder {
+  color: rgba(35, 35, 32, 0.45);
+}
+
+.ads-field input:focus,
+.ads-field textarea:focus {
+  outline: none;
+  border-color: var(--color-forest, #1b3a2f);
+  box-shadow: 0 0 0 3px rgba(164, 123, 76, 0.25);
+}
+
+.ads-field__hint {
+  margin: -0.6rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--ads-muted);
+}
+
+.ads-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--color-ink, #232320);
+}
+
+.ads-check input {
+  flex: 0 0 auto;
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: 0.2rem 0 0;
+  accent-color: var(--color-forest, #1b3a2f);
+}
+
+/* ---------- Buttons ---------- */
+
+.ads-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.ads-btn {
+  min-width: 13rem;
+  padding-inline: 1.75rem;
+}
+
+.ads-actions .ads-btn[disabled] {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+/* ---------- SMS status ---------- */
+
+.ads-status {
+  margin-top: 1.25rem;
+  padding: 1rem 1.1rem;
+  border-left: 3px solid var(--color-forest, #1b3a2f);
+  border-radius: 12px;
+  background: var(--color-ivory-soft, #f8f4eb);
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--color-ink, #232320);
+}
+
+.ads-status:empty {
+  display: none;
+}
+
+/* The "Turn off SMS" row sits directly in the card, after the status box. */
+.ads-card > .ads-actions {
+  margin-top: 1rem;
+}
+
+.ads-status p {
+  margin: 0.3rem 0;
+}
+
+.ads-status p:first-child {
+  font-weight: 600;
+  color: var(--color-forest-dark, #12281f);
+}
+
+/* ---------- Messages ---------- */
+
+.ads-message {
+  margin: 0;
+  padding: 0.75rem 0.9rem;
+  border-radius: 10px;
+  background: var(--ads-ok-bg);
+  color: var(--ads-ok);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.ads-message.is-error {
+  background: var(--ads-error-bg);
+  color: var(--ads-error);
+}
+
+.ads-message[hidden] {
+  display: none;
+}
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 639px) {
+  .ads-head__title {
+    font-size: 1.75rem;
+  }
+
+  .ads-card {
+    padding: 1.25rem 1rem 1.35rem;
+  }
+
+  .ads-card::before {
+    left: 1rem;
+  }
+
+  .ads-card__title {
+    font-size: 1.35rem;
+  }
+
+  .ads-actions {
+    flex-direction: column;
+  }
+
+  .ads-actions .ads-btn {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+/* ---------- Tablets ---------- */
+
+@media (min-width: 640px) and (max-width: 959px) {
+  .ads-card {
+    padding: 1.75rem;
+  }
+
+  .ads-card::before {
+    left: 1.75rem;
+  }
+}

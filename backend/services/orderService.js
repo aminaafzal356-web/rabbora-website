@@ -21,6 +21,7 @@ const { checkUnitPrice } = require("../routes/cart");
 const userService = require("./userService");
 const deliveryOptions = require("./deliveryOptionsService");
 const stripeConfig = require("../config/stripe");
+const inventoryService = require("./inventoryService");
 
 // Free Mainland UK delivery (as the site says). Can be changed in .env
 // with SHIPPING_FLAT_GBP=… (pounds), without code changes.
@@ -215,11 +216,15 @@ async function placeOrder(user, input) {
         );
       }
     }
+    // Taken off here (the rows are locked above). The movement rows are written
+    // once the order row exists, so each one can point at its order.
+    const deducted = [];
     for (const [invId, qty] of needed) {
-      await client.query(
-        "UPDATE inventory_items SET stock_quantity = stock_quantity - $1, updated_at = CURRENT_TIMESTAMP WHERE id = $2",
+      const u = await client.query(
+        "UPDATE inventory_items SET stock_quantity = stock_quantity - $1, updated_at = CURRENT_TIMESTAMP WHERE id = $2 RETURNING stock_quantity",
         [qty, invId]
       );
+      deducted.push({ invId, qty, after: u.rows[0].stock_quantity });
     }
 
     // 4. Totals in whole pence. A premium delivery service is priced here from the
@@ -272,8 +277,9 @@ async function placeOrder(user, input) {
         `INSERT INTO order_items (order_id, product_id, product_variant_id, frontend_product_id,
                                   product_name, product_slug, selected_size, selected_fabric,
                                   selected_storage, options, image, inventory_item_id,
-                                  quantity, unit_price, total_price)
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10::jsonb, $11, $12, $13, $14, $15)
+                                  quantity, unit_price, total_price, unit_cost_pence)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10::jsonb, $11, $12, $13, $14, $15,
+                 (SELECT last_unit_cost_pence FROM inventory_items WHERE id = $12))
          RETURNING *`,
         [
           order.id,
@@ -294,6 +300,19 @@ async function placeOrder(user, input) {
         ]
       );
       items.push(r.rows[0]);
+    }
+
+    for (const d of deducted) {
+      await inventoryService.recordMovement(client, {
+        inventoryItemId: d.invId,
+        movementType: "order_sale",
+        reason: "order_sale",
+        quantityChange: -d.qty,
+        stockBefore: d.after + d.qty,
+        stockAfter: d.after,
+        orderId: order.id,
+        actorUserId: user.id,
+      });
     }
 
     // 5. Online payment: keep the basket until the payment is confirmed
@@ -353,16 +372,25 @@ async function getOrder(user, id) {
 
 // ---------- changing status ----------
 
-// Puts back the stock an order took (only lines that took stock).
-async function restock(client, orderId) {
+// Puts back the stock an order took (only lines that took stock), and records
+// one restock movement per stock record. The unique index on inventory_movements
+// makes a second restock for the same order fail, so stock can never be put back twice.
+async function restock(client, orderId, actorUserId = null) {
   await client.query(
-    `UPDATE inventory_items i
-        SET stock_quantity = i.stock_quantity + s.qty, updated_at = CURRENT_TIMESTAMP
-       FROM (SELECT inventory_item_id, SUM(quantity) AS qty FROM order_items
-              WHERE order_id = $1 AND inventory_item_id IS NOT NULL
-              GROUP BY inventory_item_id) s
-      WHERE i.id = s.inventory_item_id`,
-    [orderId]
+    `WITH s AS (
+        SELECT inventory_item_id, SUM(quantity)::int AS qty FROM order_items
+         WHERE order_id = $1 AND inventory_item_id IS NOT NULL
+         GROUP BY inventory_item_id),
+      upd AS (
+        UPDATE inventory_items i
+           SET stock_quantity = i.stock_quantity + s.qty, updated_at = CURRENT_TIMESTAMP
+          FROM s
+         WHERE i.id = s.inventory_item_id
+        RETURNING i.id, i.stock_quantity AS after_qty, s.qty)
+     INSERT INTO inventory_movements
+       (inventory_item_id, movement_type, reason, quantity_change, stock_before, stock_after, order_id, actor_user_id)
+     SELECT id, 'order_restock', 'order_restock', qty, after_qty - qty, after_qty, $1, $2 FROM upd`,
+    [orderId, actorUserId]
   );
 }
 
@@ -376,7 +404,7 @@ async function cancelOwnOrder(user, id) {
       throw new AppError(400, "INVALID_ORDER", "This order can no longer be cancelled online. Please contact us.");
     }
     await client.query("UPDATE orders SET status = 'cancelled', updated_at = CURRENT_TIMESTAMP WHERE id = $1", [id]);
-    await restock(client, id);
+    await restock(client, id, user.id);
   });
   return getOrder(user, id);
 }
@@ -398,7 +426,7 @@ async function adminUpdateOrder(user, id, d) {
 
     const wasClosed = ["cancelled", "refunded"].includes(order.status);
     const nowClosed = ["cancelled", "refunded"].includes(d.status);
-    if (nowClosed && !wasClosed) await restock(client, id);
+    if (nowClosed && !wasClosed) await restock(client, id, user.id);
     if (wasClosed && d.status && !nowClosed) {
       throw new AppError(400, "INVALID_ORDER", "A cancelled or refunded order cannot be reopened.");
     }

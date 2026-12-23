@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sales &amp; profit | Rabbora Admin</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="../images/img-2.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/admin.css?v=admin-3" />
+  <link rel="stylesheet" href="css/reports.css?v=1" />
+</head>
+<body class="admin admin--loading">
+
+  <a href="#adminContent" class="admin-skip">Skip to content</a>
+
+  <!-- Shown until GET /api/auth/me confirms an admin (admin-auth.js). -->
+  <div class="admin-boot" aria-hidden="true"><span class="admin-spinner"></span></div>
+
+  <div class="admin-layout" id="adminLayout">
+    <aside class="admin-sidebar" id="adminSidebar" aria-label="Admin navigation"></aside>
+    <div class="admin-scrim" id="adminScrim"></div>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <button type="button" class="admin-menu-toggle" id="adminMenuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="adminSidebar">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="admin-topbar__title">
+          <p class="admin-eyebrow">Reports</p>
+          <h1 class="admin-page-title" id="adminPageTitle">Sales &amp; profit</h1>
+        </div>
+        <div class="admin-user" id="adminUser"></div>
+      </header>
+
+      <main class="admin-content" id="adminContent">
+        <p class="admin-flash" id="adminFlash" role="status" aria-live="polite" hidden></p>
+
+        <!-- Filters -->
+        <section class="admin-panel rp-filters" aria-label="Report filters">
+          <form id="rpFilters" class="rp-filter-grid" novalidate>
+            <div class="admin-field">
+              <label class="admin-label" for="rpFrom">From</label>
+              <input class="admin-input" id="rpFrom" type="date" required />
+            </div>
+            <div class="admin-field">
+              <label class="admin-label" for="rpTo">To</label>
+              <input class="admin-input" id="rpTo" type="date" required />
+            </div>
+            <div class="admin-field">
+              <label class="admin-label" for="rpPeriod">Group trend by</label>
+              <select class="admin-input" id="rpPeriod">
+                <option value="day">Day</option>
+                <option value="week">Week</option>
+                <option value="month">Month</option>
+                <option value="year">Year</option>
+              </select>
+            </div>
+            <div class="admin-field">
+              <label class="admin-label" for="rpCategory">Category</label>
+              <select class="admin-input" id="rpCategory">
+                <option value="">All categories</option>
+              </select>
+            </div>
+            <div class="rp-filter-actions">
+              <button type="submit" class="admin-btn admin-btn--primary" id="rpApply">Apply</button>
+              <button type="button" class="admin-btn admin-btn--ghost" id="rpLast30">Last 30 days</button>
+            </div>
+          </form>
+          <p class="rp-note">Figures include completed sales only. Refunded, cancelled and unpaid orders are shown separately. Category filters apply to the product and category tables.</p>
+        </section>
+
+        <!-- Summary -->
+        <section class="admin-panel" aria-labelledby="rpSummaryTitle">
+          <h2 class="rp-h2" id="rpSummaryTitle">Summary</h2>
+          <div id="rpSummary" class="rp-kpis" data-state="loading"><p class="rp-state">Loading…</p></div>
+        </section>
+
+        <!-- Trend -->
+        <section class="admin-panel" aria-labelledby="rpTrendTitle">
+          <div class="rp-section-head">
+            <h2 class="rp-h2" id="rpTrendTitle">Revenue trend</h2>
+          </div>
+          <div id="rpTrend" data-state="loading"><p class="rp-state">Loading…</p></div>
+        </section>
+
+        <!-- Products -->
+        <section class="admin-panel" aria-labelledby="rpProductsTitle">
+          <div class="rp-section-head">
+            <h2 class="rp-h2" id="rpProductsTitle">Products and gross profit</h2>
+            <div class="rp-inline-field">
+              <label class="admin-label" for="rpSort">Sort by</label>
+              <select class="admin-input" id="rpSort">
+                <option value="revenue">Revenue</option>
+                <option value="units">Units sold</option>
+              </select>
+            </div>
+          </div>
+          <div id="rpProducts" data-state="loading"><p class="rp-state">Loading…</p></div>
+        </section>
+
+        <div class="rp-two-col">
+          <section class="admin-panel" aria-labelledby="rpBestTitle">
+            <h2 class="rp-h2" id="rpBestTitle">Best sellers</h2>
+            <div id="rpBest" data-state="loading"><p class="rp-state">Loading…</p></div>
+          </section>
+
+          <section class="admin-panel" aria-labelledby="rpCatTitle">
+            <h2 class="rp-h2" id="rpCatTitle">Sales by category</h2>
+            <div id="rpCategories" data-state="loading"><p class="rp-state">Loading…</p></div>
+          </section>
+
+          <section class="admin-panel" aria-labelledby="rpPayTitle">
+            <h2 class="rp-h2" id="rpPayTitle">Payment methods</h2>
+            <div id="rpPayments" data-state="loading"><p class="rp-state">Loading…</p></div>
+          </section>
+
+          <section class="admin-panel" aria-labelledby="rpDelTitle">
+            <h2 class="rp-h2" id="rpDelTitle">Delivery performance</h2>
+            <div id="rpDelivery" data-state="loading"><p class="rp-state">Loading…</p></div>
+          </section>
+        </div>
+
+        <section class="admin-panel" aria-labelledby="rpInvTitle">
+          <h2 class="rp-h2" id="rpInvTitle">Inventory valuation (current stock, at recorded cost)</h2>
+          <div id="rpInventory" data-state="loading"><p class="rp-state">Loading…</p></div>
+        </section>
+
+        <section class="admin-panel" aria-labelledby="rpSupTitle">
+          <h2 class="rp-h2" id="rpSupTitle">Supplier purchasing costs (goods received in range)</h2>
+          <div id="rpSuppliers" data-state="loading"><p class="rp-state">Loading…</p></div>
+        </section>
+
+        <section class="admin-panel" aria-labelledby="rpExportTitle">
+          <h2 class="rp-h2" id="rpExportTitle">Export CSV</h2>
+          <div class="rp-export">
+            <div class="admin-field">
+              <label class="admin-label" for="rpExportType">Report</label>
+              <select class="admin-input" id="rpExportType">
+                <option value="trend">Revenue trend</option>
+                <option value="products">Products and gross profit</option>
+                <option value="categories">Sales by category</option>
+                <option value="payments">Payment methods</option>
+                <option value="supplier-costs">Supplier purchasing costs</option>
+                <option value="inventory">Inventory valuation</option>
+              </select>
+            </div>
+            <button type="button" class="admin-btn admin-btn--primary" id="rpExport">Download CSV</button>
+          </div>
+          <p class="rp-note" id="rpExportNote">Uses the date range above.</p>
+        </section>
+
+        <section class="admin-panel" aria-labelledby="rpMethTitle">
+          <h2 class="rp-h2" id="rpMethTitle">How these figures are worked out</h2>
+          <ul class="rp-method" id="rpMethodology"><li>Loading…</li></ul>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Logged in, but not an admin. -->
+  <div class="admin-denied" id="adminDenied" hidden>
+    <div class="admin-login__card">
+      <img class="admin-login__logo" src="../images/img-2.png" alt="Rabbora Living" width="64" height="64" />
+      <h1 class="admin-login__heading">Access denied</h1>
+      <p class="admin-login__sub">This account does not have admin access.</p>
+      <div class="admin-actions admin-actions--center">
+        <a class="admin-btn admin-btn--primary" href="../index.html">Back to the shop</a>
+        <button type="button" class="admin-btn admin-btn--ghost" data-admin-logout>Log out</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Backend not reachable. -->
+  <div class="admin-denied" id="adminOffline" hidden>
+    <div class="admin-login__card">
+      <h1 class="admin-login__heading">Admin panel unavailable</h1>
+      <p class="admin-login__sub"></p>
+      <div class="admin-actions admin-actions--center">
+        <button type="button" class="admin-btn admin-btn--primary" onclick="window.location.reload()">Try again</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../api-config.js"></script>
+  <script src="js/admin-auth.js?v=admin-4"></script>
+  <script src="js/reports.js?v=1"></script>
+</body>
+</html>

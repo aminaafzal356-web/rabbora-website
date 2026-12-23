@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suppliers &amp; purchasing | Rabbora Admin</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" href="../images/img-2.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/admin.css?v=admin-3" />
+  <link rel="stylesheet" href="css/purchasing.css?v=1" />
+</head>
+<body class="admin admin--loading">
+
+  <a href="#adminContent" class="admin-skip">Skip to content</a>
+
+  <!-- Shown until GET /api/auth/me confirms an admin (admin-auth.js). -->
+  <div class="admin-boot" aria-hidden="true"><span class="admin-spinner"></span></div>
+
+  <div class="admin-layout" id="adminLayout">
+    <aside class="admin-sidebar" id="adminSidebar" aria-label="Admin navigation"></aside>
+    <div class="admin-scrim" id="adminScrim"></div>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <button type="button" class="admin-menu-toggle" id="adminMenuToggle" aria-label="Open menu" aria-expanded="false" aria-controls="adminSidebar">
+          <span></span><span></span><span></span>
+        </button>
+        <div class="admin-topbar__title">
+          <p class="admin-eyebrow">Stock</p>
+          <h1 class="admin-page-title" id="adminPageTitle">Suppliers &amp; purchasing</h1>
+        </div>
+        <div class="admin-user" id="adminUser"></div>
+      </header>
+
+      <main class="admin-content" id="adminContent">
+        <p class="admin-flash" id="adminFlash" role="status" aria-live="polite" hidden></p>
+
+        <div class="pp-tabs" role="tablist" aria-label="Purchasing sections">
+          <button type="button" role="tab" id="ppTab-orders" aria-controls="ppPanel-orders" aria-selected="true" data-pp-tab="orders">Purchase orders</button>
+          <button type="button" role="tab" id="ppTab-suppliers" aria-controls="ppPanel-suppliers" aria-selected="false" tabindex="-1" data-pp-tab="suppliers">Suppliers</button>
+          <button type="button" role="tab" id="ppTab-invoices" aria-controls="ppPanel-invoices" aria-selected="false" tabindex="-1" data-pp-tab="invoices">Supplier invoices</button>
+          <button type="button" role="tab" id="ppTab-report" aria-controls="ppPanel-report" aria-selected="false" tabindex="-1" data-pp-tab="report">Supplier report</button>
+        </div>
+
+        <!-- Purchase orders -->
+        <section class="admin-panel" id="ppPanel-orders" role="tabpanel" aria-labelledby="ppTab-orders">
+          <div class="admin-toolbar admin-toolbar--two">
+            <div class="admin-field admin-toolbar__search">
+              <label class="admin-label" for="poSearch">Search</label>
+              <input class="admin-input" id="poSearch" type="search" placeholder="PO number, supplier or supplier reference" maxlength="100" autocomplete="off" />
+            </div>
+            <div class="admin-field">
+              <label class="admin-label" for="poStatus">Status</label>
+              <select class="admin-input" id="poStatus">
+                <option value="">All statuses</option>
+                <option value="draft">Draft</option>
+                <option value="submitted">Submitted</option>
+                <option value="confirmed">Confirmed</option>
+                <option value="partially_received">Partially received</option>
+                <option value="received">Received</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+            </div>
+          </div>
+          <div class="pp-actions-bar">
+            <p class="admin-result-count" id="poCount" role="status" aria-live="polite"></p>
+            <button type="button" class="admin-btn admin-btn--primary admin-btn--sm" id="poNew">New purchase order</button>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead><tr><th scope="col">PO number</th><th scope="col">Supplier</th><th scope="col">Status</th><th scope="col">Total</th><th scope="col">Expected</th><th scope="col">Created</th><th scope="col"><span class="admin-sr">Actions</span></th></tr></thead>
+              <tbody id="poRows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Suppliers -->
+        <section class="admin-panel" id="ppPanel-suppliers" role="tabpanel" aria-labelledby="ppTab-suppliers" hidden>
+          <div class="admin-toolbar admin-toolbar--two">
+            <div class="admin-field admin-toolbar__search">
+              <label class="admin-label" for="supSearch">Search</label>
+              <input class="admin-input" id="supSearch" type="search" placeholder="Name, contact, email or account" maxlength="100" autocomplete="off" />
+            </div>
+            <div class="admin-field">
+              <label class="admin-label" for="supActive">Show</label>
+              <select class="admin-input" id="supActive">
+                <option value="">All suppliers</option>
+                <option value="true">Active only</option>
+                <option value="false">Switched off</option>
+              </select>
+            </div>
+          </div>
+          <div class="pp-actions-bar">
+            <p class="admin-result-count" id="supCount" role="status" aria-live="polite"></p>
+            <button type="button" class="admin-btn admin-btn--primary admin-btn--sm" id="supNew">Add supplier</button>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead><tr><th scope="col">Supplier</th><th scope="col">Contact</th><th scope="col">Account ref.</th><th scope="col">Status</th><th scope="col"><span class="admin-sr">Actions</span></th></tr></thead>
+              <tbody id="supRows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Invoices -->
+        <section class="admin-panel" id="ppPanel-invoices" role="tabpanel" aria-labelledby="ppTab-invoices" hidden>
+          <div class="pp-actions-bar">
+            <p class="admin-result-count" id="invCount" role="status" aria-live="polite"></p>
+            <button type="button" class="admin-btn admin-btn--primary admin-btn--sm" id="invNew">Record invoice</button>
+          </div>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead><tr><th scope="col">Invoice no.</th><th scope="col">Supplier</th><th scope="col">Purchase order</th><th scope="col">Invoice date</th><th scope="col">Due</th><th scope="col">Amount</th></tr></thead>
+              <tbody id="invRows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Report -->
+        <section class="admin-panel" id="ppPanel-report" role="tabpanel" aria-labelledby="ppTab-report" hidden>
+          <form class="admin-toolbar admin-toolbar--two" id="repForm" novalidate>
+            <div class="admin-field">
+              <label class="admin-label" for="repFrom">From</label>
+              <input class="admin-input" id="repFrom" name="from" type="date" />
+            </div>
+            <div class="admin-field">
+              <label class="admin-label" for="repTo">To</label>
+              <input class="admin-input" id="repTo" name="to" type="date" />
+            </div>
+          </form>
+          <p class="admin-hint">Based on the date each purchase order was created. Cancelled orders are left out of the values. On-time is measured against the expected date.</p>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead><tr><th scope="col">Supplier</th><th scope="col">Orders</th><th scope="col">On time</th><th scope="col">Units ordered</th><th scope="col">Units received</th><th scope="col">Fill rate</th><th scope="col">Ordered</th><th scope="col">Received</th><th scope="col">Invoiced</th></tr></thead>
+              <tbody id="repRows"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Editor: order form, order detail, supplier form, invoice form -->
+        <section class="admin-panel admin-editor-panel" id="ppEditor" hidden></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Logged in, but not an admin. -->
+  <div class="admin-denied" id="adminDenied" hidden>
+    <div class="admin-login__card">
+      <img class="admin-login__logo" src="../images/img-2.png" alt="Rabbora Living" width="64" height="64" />
+      <h1 class="admin-login__heading">Access denied</h1>
+      <p class="admin-login__sub">This account does not have admin access.</p>
+      <div class="admin-actions admin-actions--center">
+        <a class="admin-btn admin-btn--primary" href="../index.html">Back to the shop</a>
+        <button type="button" class="admin-btn admin-btn--ghost" data-admin-logout>Log out</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Backend not reachable. -->
+  <div class="admin-denied" id="adminOffline" hidden>
+    <div class="admin-login__card">
+      <h1 class="admin-login__heading">Admin panel unavailable</h1>
+      <p class="admin-login__sub"></p>
+      <div class="admin-actions admin-actions--center">
+        <button type="button" class="admin-btn admin-btn--primary" onclick="window.location.reload()">Try again</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../api-config.js"></script>
+  <script src="js/admin-auth.js?v=admin-4"></script>
+  <script src="js/purchasing.js?v=1"></script>
+</body>
+</html>
