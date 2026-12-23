@@ -64,7 +64,7 @@
       id: "orders-status",
       category: "orders",
       question: "How can I check my order status?",
-      answer: "Your account area is the best place to check on an order. If you need an update sooner, our team can also look into it for you directly."
+      answer: "Yes. You can check your order progress at any time on our Track Your Order page, using the order number from your confirmation email and the email address you used to order. Signed-in customers can also view their orders and delivery tracking from their account area."
     },
     {
       id: "products-dimensions",
@@ -96,13 +96,61 @@
       id: "delivery-dispatch",
       category: "delivery",
       question: "How will I know when my order is dispatched?",
-      answer: "We'll share the delivery information we have available once your order has been dispatched."
+      answer: "Once your order has been dispatched, its details are recorded on our Track Your Order page. Enter your order number and email address there to see the latest information available. Dispatch details are not always shown straight away, so please check back if you don't see them yet."
     },
     {
       id: "delivery-track",
       category: "delivery",
-      question: "Can I track my delivery?",
-      answer: "We're continuing to build out order tracking. In the meantime, our team can give you an update on your delivery directly."
+      question: "Can I track my Rabbora Living order?",
+      answer: "Yes. Our online Order Tracking facility lets you check your order progress and view the delivery updates we have recorded. You can use the Track Your Order page at any time."
+    },
+    {
+      id: "delivery-how-track",
+      category: "delivery",
+      question: "How can I track my order?",
+      answer: "Visit our Track Your Order page and enter the order number from your confirmation email, along with the email address you used when you ordered. Your order progress and any recorded delivery updates will be shown there."
+    },
+    {
+      id: "delivery-track-info",
+      category: "delivery",
+      question: "What information do I need to track my order?",
+      answer: "You will need the order number from your confirmation email. It starts with RB and looks like RB261202-1001. You will also need the email address you used when placing the order, as both details are required to view your tracking information."
+    },
+    {
+      id: "delivery-track-when",
+      category: "delivery",
+      question: "When will my tracking information become available?",
+      answer: "Your order status is available as soon as your order is placed. Parcel, courier and tracking details are added once they have been recorded, which happens as your order progresses towards dispatch. A tracking number is not available for every order straight away, so some details may appear over time."
+    },
+    {
+      id: "delivery-courier",
+      category: "delivery",
+      question: "Where can I find my courier tracking details?",
+      answer: "Where a courier and tracking number have been recorded, they appear on the Track Your Order page with a link to the courier's own tracking website. Signed-in customers can also see them in their account area, under the relevant order."
+    },
+    {
+      id: "delivery-not-updated",
+      category: "delivery",
+      question: "What should I do if my tracking information has not updated?",
+      answer: "Updates are recorded by our team as your order progresses, so there can be gaps between them. Please check back later. If nothing has changed after a reasonable time, or you need an update sooner, please get in touch through our Contact Us page and we will be happy to help."
+    },
+    {
+      id: "delivery-after-dispatch",
+      category: "delivery",
+      question: "What happens after my order has been dispatched?",
+      answer: "Once your order has been dispatched, its progress is recorded on the Track Your Order page. You can follow it there as it moves through the stages, from dispatched and in transit to out for delivery and delivered. If you have any questions about your delivery, our team is happy to help."
+    },
+    {
+      id: "delivery-delivered",
+      category: "delivery",
+      question: "How can I find out whether my order has been delivered?",
+      answer: "Once delivery has been recorded, your order will show as Delivered on the Track Your Order page. If you are signed in, you will see the same information in your account area."
+    },
+    {
+      id: "delivery-contact",
+      category: "delivery",
+      question: "Who should I contact if I need help with my delivery?",
+      answer: "For help with your delivery, please contact our customer support team through the Contact Us page. Have your order number to hand so we can find your order quickly."
     },
     {
       id: "delivery-before",
@@ -196,7 +244,16 @@
     "returns-refunds": { text: "Returns &amp; Refunds page", href: "returns.html" },
     "account-create": { text: "Create Account page", href: "register.html" },
     "account-forgot": { text: "Forgot Password page", href: "forget-password.html" },
-    "care-contact": { text: "Contact Us page", href: "contact.html" }
+    "care-contact": { text: "Contact Us page", href: "contact.html" },
+    "orders-status": { text: "Track Your Order page", href: "track-order.html" },
+    "delivery-dispatch": { text: "Track Your Order page", href: "track-order.html" },
+    "delivery-track": { text: "Track Your Order page", href: "track-order.html" },
+    "delivery-how-track": { text: "Track Your Order page", href: "track-order.html" },
+    "delivery-courier": { text: "Track Your Order page", href: "track-order.html" },
+    "delivery-after-dispatch": { text: "Track Your Order page", href: "track-order.html" },
+    "delivery-delivered": { text: "Track Your Order page", href: "track-order.html" },
+    "delivery-not-updated": { text: "Contact Us page", href: "contact.html" },
+    "delivery-contact": { text: "Contact Us page", href: "contact.html" }
   };
 
   function resolvedAnswer(item) {

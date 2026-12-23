@@ -36,7 +36,7 @@
     {
       number: "03",
       title: "On Its Way",
-      body: "Once your order is dispatched, we'll share the delivery information we have available for it."
+      body: "Once your order is dispatched, you can follow its progress on our <a href=\"track-order.html\">Track Your Order</a> page."
     },
     {
       number: "04",
@@ -114,7 +114,7 @@
     },
     {
       question: "How will I know when my furniture is on its way?",
-      answer: "We'll share the delivery information we have available once your order has been dispatched."
+      answer: "Once your order has been dispatched, you can follow it on our <a href=\"track-order.html\">Track Your Order</a> page. Enter your order number and email address to see the latest information recorded for your order."
     },
     {
       question: "Do I need to be home for delivery?",
