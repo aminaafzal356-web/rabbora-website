@@ -46,7 +46,7 @@
 
     <!-- Announcement bar -->
     <div class="announcement-bar">
-      <p>Free Mainland UK delivery on all bed frames &mdash; 0% finance available at checkout</p>
+      <p>Free Mainland UK delivery on all bed frames</p>
     </div>
 
     <!-- Main header row -->
@@ -255,9 +255,9 @@
     </nav>
   </div>
 
-  
-  
-  
+
+
+
   <!-- Trust bar -->
   <div class="trust-bar">
     <div class="container">
@@ -290,13 +290,9 @@
         <li class="trust-bar__divider" aria-hidden="true"></li>
         <li class="trust-bar__item">
           <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10a6 6 0 0 1 10.2-4.2M16 10a6 6 0 0 1-10.2 4.2" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><path d="M14.6 3.4v3h-3M5.4 16.6v-3h3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <span>Easy Returns</span>
+          <span>Returns &amp; Refunds</span>
         </li>
-        <li class="trust-bar__divider" aria-hidden="true"></li>
-        <li class="trust-bar__item">
-          <svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="5" width="15" height="10.5" rx="1.4" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M2.5 8.3h15" stroke="currentColor" stroke-width="1.4"/></svg>
-          <span>0% Finance Available</span>
-        </li>
+
       </ul>
     </div>
   </div>
@@ -351,17 +347,18 @@
         <div class="delivery-section-head delivery-reveal">
           <p class="eyebrow delivery-section-head__eyebrow">Order Tracking</p>
           <h2 id="deliveryTrackHeading">Track Your Order</h2>
-          <p>Our online Order Tracking facility lets you check your order progress and view the delivery updates we have recorded, in one place.</p>
+          <p>You can track your order online at any time through the Rabbora Living website. Our Order Tracking facility shows the progress of your order and the delivery updates we have recorded for each parcel.</p>
+          <p>Each parcel moves through these stages: Order received, Confirmed, Processing, Packed, Dispatched, In transit, Out for delivery and Delivered. A delayed or unsuccessful delivery attempt is also shown when it has been recorded.</p>
         </div>
 
         <div class="delivery-support-grid">
           <div class="delivery-support-card delivery-reveal">
-            <h3 class="delivery-support-card__title">Find your order</h3>
-            <p class="delivery-support-card__body">Enter the order number from your confirmation email and the email address you used when you ordered.</p>
+            <h3 class="delivery-support-card__title">Track as a guest</h3>
+            <p class="delivery-support-card__body">On the <a href="track-order.html">Track Your Order</a> page, enter the order number from your confirmation email and the email address you used when you ordered.</p>
           </div>
           <div class="delivery-support-card delivery-reveal">
-            <h3 class="delivery-support-card__title">See your progress</h3>
-            <p class="delivery-support-card__body">View your order status and the stage each parcel has reached, from order received through to delivery.</p>
+            <h3 class="delivery-support-card__title">Track from your account</h3>
+            <p class="delivery-support-card__body">Signed in to your Rabbora Living account? Open your order history and select an order to see its delivery tracking.</p>
           </div>
           <div class="delivery-support-card delivery-reveal">
             <h3 class="delivery-support-card__title">Follow the history</h3>
@@ -369,12 +366,12 @@
           </div>
           <div class="delivery-support-card delivery-reveal">
             <h3 class="delivery-support-card__title">Courier details</h3>
-            <p class="delivery-support-card__body">Where a courier and tracking number have been recorded, they are shown with a link to the courier's own tracking website.</p>
+            <p class="delivery-support-card__body">Once a parcel has a courier and tracking number recorded, a "Track with the courier" link opens the courier's own tracking website.</p>
           </div>
         </div>
 
         <p class="delivery-section-head__eyebrow" style="margin-top:2rem">Good to know</p>
-        <p>Tracking details are added as your order moves through processing and dispatch, so some information may appear over time. Updates are recorded by our team and are not live courier feeds. If something has not updated, please check back later, or <a href="contact.html">contact our customer support team</a> and we will be happy to help.</p>
+        <p>Tracking updates depend on the courier information we receive, so they are not live GPS. If something has not updated, please <a href="contact.html">contact our customer support team</a>.</p>
 
         <div class="delivery-cta__ctas" style="margin-top:1.5rem">
           <a href="track-order.html" class="btn btn--primary">Track Your Order</a>
@@ -408,9 +405,19 @@
           <div class="delivery-areas-card__icon" aria-hidden="true">
             <svg width="26" height="26" viewBox="0 0 20 20"><path d="M10 18s6.5-6.2 6.5-10.8A6.5 6.5 0 0 0 3.5 7.2C3.5 11.8 10 18 10 18z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><circle cx="10" cy="7.2" r="2.2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
           </div>
-          <p>We&rsquo;re working on a full delivery coverage checker so you can confirm availability for your postcode before you order.</p>
-          <p>In the meantime, our team can confirm delivery to your area directly — just get in touch and we&rsquo;ll help.</p>
-          <a href="contact.html" class="btn btn--forest delivery-areas-card__cta">Ask About Your Area</a>
+          <p>Enter your postcode to check that it is in a valid UK format. This does not confirm delivery to your area. Our support team confirms delivery to each postcode, so please contact us before you order.</p>
+
+          <form class="delivery-postcode-check" id="deliveryPostcodeForm" novalidate>
+            <label class="delivery-postcode-check__label" for="deliveryPostcodeInput">Postcode</label>
+            <div class="delivery-postcode-check__row">
+              <input class="delivery-postcode-check__input" id="deliveryPostcodeInput" name="postcode" type="text" inputmode="text" autocomplete="postal-code" maxlength="10" placeholder="e.g. SW1A 1AA" aria-describedby="deliveryPostcodeHelp deliveryPostcodeResult" />
+              <button type="submit" class="btn btn--forest delivery-postcode-check__submit">Check Format</button>
+            </div>
+            <p class="delivery-postcode-check__help" id="deliveryPostcodeHelp">Enter a full UK postcode.</p>
+            <p class="delivery-postcode-check__result" id="deliveryPostcodeResult" role="status" aria-live="polite" hidden></p>
+          </form>
+
+          <a href="contact.html" class="btn btn--outline delivery-areas-card__cta">Contact Us About Your Area</a>
         </div>
       </div>
     </section>

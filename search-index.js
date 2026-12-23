@@ -907,12 +907,12 @@ var GLOBAL_SEARCH_INDEX = [
     "keywords": "ottoman bed storage slatted motspur ottoman bed"
   },
   {
-    "name": "Chelsea Storage Drawer Bed",
+    "name": "Rabbora Lyon Storage Bed",
     "category": "Storage Beds With Drawers",
     "url": "storage-drawers.html#/storage-drawer-1",
-    "image": "images/storage-drawers/img-1.png",
-    "price": 329,
-    "keywords": "storage drawer bed chelsea storage drawer bed"
+    "image": "drawar/1.jfif",
+    "price": 294,
+    "keywords": "storage drawer bed lyon rabbora lyon storage bed"
   },
   {
     "name": "Hampton Storage Drawer Bed",

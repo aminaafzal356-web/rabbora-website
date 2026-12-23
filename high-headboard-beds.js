@@ -212,7 +212,7 @@ var HH_BED_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "image": "high/1.jfif",
     "gallery": [
       "high/1.jfif",
@@ -266,7 +266,7 @@ var HH_BED_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "image": "high/5.jfif",
     "gallery": [
       "high/5.jfif",
@@ -321,7 +321,7 @@ var HH_BED_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "image": "high/9.jfif",
     "gallery": [
       "high/9.jfif",
@@ -375,7 +375,7 @@ var HH_BED_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "image": "high/13.jfif",
     "gallery": [
       "high/13.jfif",
@@ -429,7 +429,7 @@ var HH_BED_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "image": "high/17.jfif",
     "gallery": [
       "high/17.jfif",
@@ -482,7 +482,7 @@ var HH_BED_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "image": "high/20.jfif",
     "gallery": [
       "high/20.jfif",
@@ -535,7 +535,7 @@ var HH_BED_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "image": "high/24.jfif",
     "gallery": [
       "high/24.jfif",
@@ -589,7 +589,7 @@ var HH_BED_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "image": "high/28.jfif",
     "gallery": [
       "high/28.jfif",
@@ -642,7 +642,7 @@ var HH_BED_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "image": "high/32.jfif",
     "gallery": [
       "high/32.jfif",
@@ -695,7 +695,7 @@ var HH_BED_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "image": "high/35.jfif",
     "gallery": [
       "high/35.jfif",
@@ -748,7 +748,7 @@ var HH_BED_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "image": "high/40.png",
     "gallery": [
       "high/40.png",
@@ -801,7 +801,7 @@ var HH_BED_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "image": "high/41.jfif",
     "gallery": [
       "high/41.jfif",
@@ -854,7 +854,7 @@ var HH_BED_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "image": "high/44.jfif",
     "gallery": [
       "high/44.jfif",
@@ -907,7 +907,7 @@ var HH_BED_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "image": "high/49.png",
     "gallery": [
       "high/49.png",
@@ -1581,7 +1581,7 @@ var HH_BED_SIZE_LABELS = {
       descriptionEl.textContent = product.description;
       deliveryEl.textContent = product.delivery;
       warrantyEl.textContent = product.warranty;
-      returnsEl.textContent = product.returns;
+      (function (el, text) { var label = "Returns & Refunds page"; var at = text.indexOf(label); el.textContent = ""; if (at === -1) { el.textContent = text; return; } var a = document.createElement("a"); a.href = "returns.html"; a.textContent = label; el.append(text.slice(0, at), a, text.slice(at + label.length)); })(returnsEl, product.returns);
 
       featuresEl.innerHTML = "";
       product.features.forEach(function (feature) {

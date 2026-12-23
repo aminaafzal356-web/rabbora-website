@@ -6761,3 +6761,79 @@ body.sf-drawer-open {
     flex-direction: row;
   }
 }
+
+/* ---------- Postcode check (Coverage section) ---------- */
+.delivery-postcode-check {
+  margin: 1.5rem 0 1.25rem;
+  text-align: left;
+}
+
+.delivery-postcode-check__label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--color-ink);
+}
+
+.delivery-postcode-check__row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.delivery-postcode-check__input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0.75rem 1rem;
+  font: inherit;
+  color: var(--color-ink);
+  background-color: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.delivery-postcode-check__input:focus {
+  outline: 2px solid var(--color-brass);
+  outline-offset: 2px;
+}
+
+.delivery-postcode-check__input[aria-invalid="true"] {
+  border-color: var(--color-clay);
+}
+
+.delivery-postcode-check__submit {
+  width: 100%;
+}
+
+.delivery-postcode-check__help {
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
+.delivery-postcode-check__result {
+  margin: 1rem 0 0;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  background-color: var(--color-ivory-soft);
+  border: 1px solid var(--color-border);
+}
+
+.delivery-postcode-check__result[data-status="invalid"] {
+  border-color: var(--color-clay);
+}
+
+.delivery-postcode-check__result[hidden] {
+  display: none;
+}
+
+@media (min-width: 480px) {
+  .delivery-postcode-check__row {
+    flex-direction: row;
+  }
+
+  .delivery-postcode-check__submit {
+    width: auto;
+    flex-shrink: 0;
+  }
+}

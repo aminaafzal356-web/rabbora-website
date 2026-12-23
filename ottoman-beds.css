@@ -3291,6 +3291,13 @@ body.bb-modal-open {
 
 
 
+@media (max-width: 639px) {
+  .sf-toolbar-row__right {
+    flex-wrap: wrap;
+    row-gap: 0.75rem;
+  }
+}
+
 .sf-filters-btn {
   position: relative;
   display: inline-flex;

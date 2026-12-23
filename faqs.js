@@ -38,6 +38,8 @@
     { id: "returns", label: "Returns & Refunds" },
     { id: "payments", label: "Payments" },
     { id: "account", label: "Account" },
+    { id: "tracking", label: "Order Tracking" },
+    { id: "warranty", label: "Warranty" },
     { id: "care", label: "Care & Support" }
   ];
 
@@ -175,19 +177,19 @@
       id: "returns-refunds",
       category: "returns",
       question: "How are refunds handled?",
-      answer: "Refund details are covered on our Returns &amp; Refunds page. If you can't find what you need there, our team is happy to help directly."
+      answer: "For a change-of-mind return, we refund you within 14 days after we receive the goods back, or after you provide evidence that you have sent them back, whichever is earlier. For faulty goods, we refund you within 14 days of agreeing that you are entitled to a refund. Refunds are paid using the same method as your original payment, and card refund timing depends on your bank. Full details are on our Returns &amp; Refunds page."
     },
     {
       id: "returns-exchange",
       category: "returns",
       question: "Can I request an exchange?",
-      answer: "Exchanges may be possible depending on the item — please get in touch with our team and we'll talk through the options with you."
+      answer: "Our Returns &amp; Refunds page does not currently describe an exchange process. For questions about changing an item, please contact our team and we'll help you with the options available."
     },
     {
       id: "payments-methods",
       category: "payments",
       question: "Which payment methods are available?",
-      answer: "Accepted payment methods are shown at checkout. If you have a specific question about payment options, our team can confirm what's available."
+      answer: "Payment methods are shown at checkout, including Visa, Mastercard, Apple Pay and Google Pay. If you have a specific question about payment options, our team can confirm what's available."
     },
     {
       id: "payments-when",
@@ -231,6 +233,132 @@
       category: "care",
       question: "How can I contact Rabbora Living?",
       answer: "You can reach our team any time through the Contact Us page."
+    },
+    {
+      id: "orders-cancel",
+      category: "orders",
+      question: "How do I cancel an order?",
+      answer: "If you have changed your mind, you may be able to cancel within 14 days of receiving your goods. Made-to-order items are not automatically excluded, but items made to your specification or clearly personalised are. Our Returns &amp; Refunds page explains the position in full. To cancel, please contact our team using the details on our Contact Us page."
+    },
+    {
+      id: "orders-confirmation",
+      category: "orders",
+      question: "Will I receive an order confirmation?",
+      answer: "Yes. After you place an order, you will receive an order confirmation email. It includes your order number, which you can use to track your order."
+    },
+    {
+      id: "delivery-areas",
+      category: "delivery",
+      question: "Where do you deliver?",
+      answer: "We offer free UK delivery on bed frames. Delivery to your postcode is confirmed by our team, so please contact us to confirm delivery to your area before you order. You can find more on our Delivery Information page."
+    },
+    {
+      id: "delivery-home",
+      category: "delivery",
+      question: "Do I need to be home for delivery?",
+      answer: "In most cases, yes. Someone should be available to receive the delivery. We'll confirm what is needed for your specific order."
+    },
+    {
+      id: "delivery-rapid",
+      category: "delivery",
+      question: "What are Rapid Delivery beds?",
+      answer: "Rapid Delivery beds are handmade bed frames selected for faster dispatch on selected sizes and fabrics. You can see the Rapid Delivery collection on our Rapid Delivery Beds page."
+    },
+    {
+      id: "tracking-guest",
+      category: "tracking",
+      question: "Can I track my order without an account?",
+      answer: "Yes. Use the Track Your Order page with the order number from your confirmation email and the email address you used to order."
+    },
+    {
+      id: "tracking-account",
+      category: "tracking",
+      question: "Can I track an order from my account?",
+      answer: "Yes. If you are signed in, you can view your orders and the delivery tracking for each one from your account area."
+    },
+    {
+      id: "tracking-delay",
+      category: "tracking",
+      question: "Why might tracking updates take time?",
+      answer: "Tracking details are added as your order moves through processing and dispatch, and they depend on the courier information we receive. Updates are not live GPS, so some stages may take time to appear."
+    },
+    {
+      id: "products-ottoman",
+      category: "products",
+      question: "What is an ottoman storage bed?",
+      answer: "An ottoman bed has a slatted base with easy lift access to storage underneath. You can see the options on our Slatted Ottoman Storage page."
+    },
+    {
+      id: "products-solid-base",
+      category: "products",
+      question: "What is a solid base bed?",
+      answer: "Solid base ottomans have a reinforced solid base for maximum support. You can see the options on our Solid Ottoman Storage page."
+    },
+    {
+      id: "products-custom",
+      category: "products",
+      question: "Can I choose a custom fabric or size?",
+      answer: "Some products offer custom fabric, colour or size options. You can see which options are available on each product page. Whether a custom selection can be cancelled depends on our Returns &amp; Refunds page."
+    },
+    {
+      id: "products-assembly",
+      category: "products",
+      question: "Is assembly available?",
+      answer: "Where assembly is offered for a product, it appears as an option on that product's page, with its price."
+    },
+    {
+      id: "mattress-types",
+      category: "products",
+      question: "What types of mattress do you offer?",
+      answer: "We offer pocket spring, memory foam, hybrid and orthopaedic mattresses. Memory foam contours to the body and reduces motion transfer between sleeping partners. Pocket spring mattresses use individually wrapped coils for even support across the sleep surface. Each product page shows the details for that mattress."
+    },
+    {
+      id: "mattress-fit",
+      category: "products",
+      question: "Will a mattress fit my bed frame?",
+      answer: "Please check the mattress size against the dimensions of your bed frame on its product page before you order. If you are unsure, contact our team."
+    },
+    {
+      id: "payments-failed",
+      category: "payments",
+      question: "What happens if my payment does not go through?",
+      answer: "If a payment does not go through, you will see a message at checkout. You can try again, or contact our team for help."
+    },
+    {
+      id: "returns-change-of-mind",
+      category: "returns",
+      question: "Can I return an item because I have changed my mind?",
+      answer: "For online and other distance orders, you can cancel within 14 days of receiving your goods without giving a reason, unless an exception applies. Our Returns &amp; Refunds page explains how to return goods and how refunds are made."
+    },
+    {
+      id: "returns-bespoke",
+      category: "returns",
+      question: "Can I cancel a bespoke or personalised item?",
+      answer: "Items genuinely made to your specification or clearly personalised are excluded from the 14-day cancellation right. Made-to-order items are not automatically excluded, so please check our Returns &amp; Refunds page or contact us if you are unsure."
+    },
+    {
+      id: "returns-faulty",
+      category: "returns",
+      question: "What if my product is faulty?",
+      answer: "If a product is faulty, you have rights under the Consumer Rights Act 2015, including a right to reject within 30 days of delivery. Please contact our team with your order number and details of the fault."
+    },
+    {
+      id: "warranty-coverage",
+      category: "warranty",
+      question: "What does the warranty cover?",
+      answer: "Every bed frame and mattress we sell is backed by a 24-month warranty covering defects in materials and workmanship from the date of purchase. Bedding, electrical components and accessories are covered only where this is expressly stated on the product page. Our <a href=\"warranty.html\">warranty page</a> has the full details."
+    },
+    {
+      id: "warranty-report",
+      category: "warranty",
+      question: "How do I report a product fault?",
+      answer: "Please contact our team with your order number, a description of the fault and photographs where possible. Our team will confirm the next steps for your claim."
+    },
+    {
+      id: "warranty-claim",
+      category: "warranty",
+      question: "How do I make a warranty claim?",
+      answer: "Contact our team with your order number and details of the fault, and we will confirm how to proceed with your claim. You can find more information on our warranty page."
     }
   ];
 
@@ -253,7 +381,16 @@
     "delivery-after-dispatch": { text: "Track Your Order page", href: "track-order.html" },
     "delivery-delivered": { text: "Track Your Order page", href: "track-order.html" },
     "delivery-not-updated": { text: "Contact Us page", href: "contact.html" },
-    "delivery-contact": { text: "Contact Us page", href: "contact.html" }
+    "delivery-contact": { text: "Contact Us page", href: "contact.html" },
+    "orders-cancel": { text: "Returns &amp; Refunds page", href: "returns.html" },
+    "delivery-areas": { text: "Delivery Information page", href: "delivery.html" },
+    "delivery-rapid": { text: "Rapid Delivery Beds page", href: "rapid-delivery-beds.html" },
+    "tracking-guest": { text: "Track Your Order page", href: "track-order.html" },
+    "products-ottoman": { text: "Slatted Ottoman Storage page", href: "ottoman-beds.html" },
+    "products-solid-base": { text: "Solid Ottoman Storage page", href: "solid-base-ottomans.html" },
+    "products-custom": { text: "Returns &amp; Refunds page", href: "returns.html" },
+    "returns-change-of-mind": { text: "Returns &amp; Refunds page", href: "returns.html" },
+    "returns-bespoke": { text: "Returns &amp; Refunds page", href: "returns.html" }
   };
 
   function resolvedAnswer(item) {
@@ -271,6 +408,10 @@
     account: '<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="6.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M3.5 17c1.2-3.4 4-5 6.5-5s5.3 1.6 6.5 5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>',
     care: '<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17s-6.5-3.9-8.2-8.1C.6 6 2 3 5.1 3c1.9 0 3.4 1.1 4.9 3 1.5-1.9 3-3 4.9-3 3.1 0 4.5 3 3.3 5.9C16.5 13.1 10 17 10 17z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>'
   };
+
+  // New categories reuse the existing delivery and care icons.
+  ICONS.tracking = ICONS.delivery;
+  ICONS.warranty = ICONS.care;
 
   var state = {
     activeCategory: "all",

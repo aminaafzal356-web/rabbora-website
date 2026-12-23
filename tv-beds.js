@@ -229,7 +229,7 @@ var TV_BED_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "tv/img-1.jfif",
       "tv/img-22.png",
@@ -287,7 +287,7 @@ var TV_BED_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "tv/img-2.jfif"
     ]
@@ -343,7 +343,7 @@ var TV_BED_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "tv/img-3.jfif"
     ]
@@ -399,7 +399,7 @@ var TV_BED_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "tv/img-4.jfif"
     ]
@@ -455,7 +455,7 @@ var TV_BED_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": []
   },
   {
@@ -509,7 +509,7 @@ var TV_BED_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": []
   },
   {
@@ -563,7 +563,7 @@ var TV_BED_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": []
   },
   {
@@ -617,7 +617,7 @@ var TV_BED_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": []
   },
   {
@@ -671,7 +671,7 @@ var TV_BED_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": []
   },
   {
@@ -725,7 +725,7 @@ var TV_BED_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": []
   },
   {
@@ -779,7 +779,7 @@ var TV_BED_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": []
   },
   {
@@ -833,7 +833,7 @@ var TV_BED_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": []
   }
 ];
@@ -1457,7 +1457,7 @@ function tvSizePrice(product, size) {
       tvInfoEl.textContent = product.tvInfo;
       deliveryEl.textContent = product.delivery;
       warrantyEl.textContent = product.warranty;
-      returnsEl.textContent = product.returns;
+      (function (el, text) { var label = "Returns & Refunds page"; var at = text.indexOf(label); el.textContent = ""; if (at === -1) { el.textContent = text; return; } var a = document.createElement("a"); a.href = "returns.html"; a.textContent = label; el.append(text.slice(0, at), a, text.slice(at + label.length)); })(returnsEl, product.returns);
 
       featuresEl.innerHTML = "";
       product.features.forEach(function (feature) {

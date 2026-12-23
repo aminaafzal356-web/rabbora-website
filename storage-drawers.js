@@ -27,7 +27,7 @@
       "slug": "storage-drawer-1",
       "name": "Rabbora Lyon Storage Bed",
       "description": "A sophisticated and practical storage bed designed to bring elegant character to the bedroom while providing comfortable sleeping and convenient drawer storage.",
-      "image": "images/storage-drawers/img-1.png",
+      "image": "drawar/1.jfif",
       "images": [
         "drawar/1.jfif",
         "drawar/2.jfif",
@@ -982,7 +982,7 @@ SD_FABRIC_COLLECTIONS.forEach(function (collection) {
 
       if (deliveryEl) deliveryEl.textContent = product.delivery;
       if (warrantyEl) warrantyEl.textContent = product.warranty;
-      if (returnsEl) returnsEl.textContent = "30-day easy returns on unused, unassembled beds";
+      if (returnsEl) (function (el, text) { var label = "Returns & Refunds page"; var at = text.indexOf(label); el.textContent = ""; if (at === -1) { el.textContent = text; return; } var a = document.createElement("a"); a.href = "returns.html"; a.textContent = label; el.append(text.slice(0, at), a, text.slice(at + label.length)); })(returnsEl, "See our Returns & Refunds page for return rights and how to return an item.");
 
       sdState.imageIndex = 0;
       sdState.selectedSize = null;

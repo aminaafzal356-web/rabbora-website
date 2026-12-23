@@ -140,17 +140,54 @@
 
   /**
    * ===========================================================
-   * FUTURE BACKEND INTEGRATION POINTS
+   * POSTCODE CHECK
    * ===========================================================
-   * Neither of these currently has a real backend to call. Both
-   * are kept as clearly separated, easy-to-replace functions
-   * rather than being faked inline.
+   * This page has no verified delivery-coverage data, so the
+   * checker only validates the postcode format. It never confirms
+   * that a postcode is covered. A valid postcode is directed to the
+   * team, so no customer is told delivery is available when that
+   * has not been verified.
+   *
+   * The format pattern matches backend/utils/validate.js.
    */
+  var UK_POSTCODE_PATTERN = /^[A-Z]{1,2}[0-9][A-Z0-9]?\s?[0-9][A-Z]{2}$/i;
 
-  // Replace with a real postcode/coverage-check API once one
-  // exists, e.g. fetch("/api/delivery/coverage?postcode=" + postcode).
-  function checkDeliveryCoverage(postcode) {
-    return Promise.reject(new Error("Postcode delivery checking isn't connected yet — please contact us to confirm coverage for your area."));
+  function normalisePostcode(raw) {
+    return String(raw || "").trim().replace(/\s+/g, " ").toUpperCase();
+  }
+
+  function isValidUkPostcodeFormat(raw) {
+    return UK_POSTCODE_PATTERN.test(normalisePostcode(raw));
+  }
+
+  function postcodeCheckResult(raw) {
+    if (!isValidUkPostcodeFormat(raw)) {
+      return { status: "invalid", message: "Please enter a valid UK postcode, for example SW1A 1AA." };
+    }
+    return {
+      status: "contact",
+      message: "This checker cannot confirm delivery to your postcode. Please contact our support team to confirm delivery to your area before you order."
+    };
+  }
+
+  function initPostcodeCheck() {
+    var form = document.getElementById("deliveryPostcodeForm");
+    var input = document.getElementById("deliveryPostcodeInput");
+    var result = document.getElementById("deliveryPostcodeResult");
+    if (!form || !input || !result) return;
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      var outcome = postcodeCheckResult(input.value);
+      result.hidden = false;
+      result.setAttribute("data-status", outcome.status);
+      result.textContent = outcome.message;
+      if (outcome.status === "invalid") {
+        input.setAttribute("aria-invalid", "true");
+      } else {
+        input.removeAttribute("aria-invalid");
+      }
+    });
   }
 
   var ICONS = {
@@ -404,6 +441,7 @@
     renderSupport();
     renderFaq();
     initFaqAccordion();
+    initPostcodeCheck();
     initHeroParticles();
     initScrollReveal();
   }

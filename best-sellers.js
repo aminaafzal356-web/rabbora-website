@@ -1398,7 +1398,7 @@ BS_FABRIC_COLLECTIONS.forEach(function (collection) {
       descriptionEl.textContent = product.description;
       deliveryEl.textContent = "Free Mainland UK delivery. Delivery charges may vary for selected UK regions and remote postcodes.";
       warrantyEl.textContent = "24 month warranty";
-      returnsEl.textContent = "Easy returns";
+      (function (el, text) { var label = "Returns & Refunds page"; var at = text.indexOf(label); el.textContent = ""; if (at === -1) { el.textContent = text; return; } var a = document.createElement("a"); a.href = "returns.html"; a.textContent = label; el.append(text.slice(0, at), a, text.slice(at + label.length)); })(returnsEl, "See our Returns & Refunds page for return rights and how to return an item.");
 
       bsState.imageIndex = 0;
       var sizeInfo = bsSizeInfo(product);

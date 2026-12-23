@@ -2,8 +2,8 @@
  * Rabbora Living — trust strip marquee (trust-marquee.js)
  * ---------------------------------------------------------------
  * Makes the trust strip under the navigation ("Excellent customer
- * reviews", "Made in Britain", "24 Month Warranty", "Easy Returns",
- * "0% Finance Available") scroll continuously right-to-left on EVERY
+ * reviews", "Made in Britain", "24 Month Warranty", "Returns & Refunds",
+ * "Made in Britain") scroll continuously right-to-left on EVERY
  * page, exactly like the home page.
  *
  * Why a separate file: many pages don't load style.css or script.js

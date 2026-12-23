@@ -645,7 +645,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -740,7 +740,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -835,7 +835,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -930,7 +930,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -1026,7 +1026,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -1121,7 +1121,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -1216,7 +1216,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -1311,7 +1311,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -1405,7 +1405,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -1499,7 +1499,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -1594,7 +1594,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -1688,7 +1688,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -1781,7 +1781,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -1874,7 +1874,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -1967,7 +1967,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -2060,7 +2060,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -2153,7 +2153,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -2246,7 +2246,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -2339,7 +2339,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -2432,7 +2432,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -2525,7 +2525,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -2618,7 +2618,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -2707,7 +2707,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -2800,7 +2800,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -2893,7 +2893,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -2986,7 +2986,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -3079,7 +3079,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -3172,7 +3172,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -3265,7 +3265,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -3358,7 +3358,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -3447,7 +3447,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -3538,7 +3538,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -3635,7 +3635,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -3729,7 +3729,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -3822,7 +3822,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -3915,7 +3915,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -4008,7 +4008,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -4097,7 +4097,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -4190,7 +4190,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -4281,7 +4281,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -4374,7 +4374,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -4467,7 +4467,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -4560,7 +4560,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -4653,7 +4653,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -4746,7 +4746,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -4837,7 +4837,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -4930,7 +4930,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -5023,7 +5023,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -5116,7 +5116,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -5209,7 +5209,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -5298,7 +5298,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -5389,7 +5389,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -5478,7 +5478,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -5567,7 +5567,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -5658,7 +5658,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -5747,7 +5747,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -5836,7 +5836,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -5925,7 +5925,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -6014,7 +6014,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -6107,7 +6107,7 @@
     ],
     "warranty": "24 month warranty",
     "delivery": "Handmade to order, with fast delivery options available on selected sizes and fabrics.",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "ottomanUpgradePrice": 0,
     "detailingButtonsPrice": 15,
     "images": [
@@ -7490,7 +7490,7 @@ OTTOMAN_FABRIC_COLLECTIONS.forEach(function (collection) {
       descriptionEl.textContent = product.description;
       deliveryEl.textContent = product.delivery;
       warrantyEl.textContent = product.warranty;
-      returnsEl.textContent = product.returns;
+      (function (el, text) { var label = "Returns & Refunds page"; var at = text.indexOf(label); el.textContent = ""; if (at === -1) { el.textContent = text; return; } var a = document.createElement("a"); a.href = "returns.html"; a.textContent = label; el.append(text.slice(0, at), a, text.slice(at + label.length)); })(returnsEl, product.returns);
 
       featuresEl.innerHTML = "";
       product.features.forEach(function (feature) {

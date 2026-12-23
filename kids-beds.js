@@ -232,7 +232,7 @@ var KIDS_BED_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds."
+    "returns": "See our Returns & Refunds page for return rights and how to return an item."
   },
   {
     "id": 2,
@@ -273,7 +273,7 @@ var KIDS_BED_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds."
+    "returns": "See our Returns & Refunds page for return rights and how to return an item."
   },
   {
     "id": 3,
@@ -314,7 +314,7 @@ var KIDS_BED_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds."
+    "returns": "See our Returns & Refunds page for return rights and how to return an item."
   },
   {
     "id": 4,
@@ -355,7 +355,7 @@ var KIDS_BED_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds."
+    "returns": "See our Returns & Refunds page for return rights and how to return an item."
   },
   {
     "id": 5,
@@ -396,7 +396,7 @@ var KIDS_BED_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds."
+    "returns": "See our Returns & Refunds page for return rights and how to return an item."
   }
 ];
 
@@ -1023,7 +1023,7 @@ function kbSizePrice(product, size) {
       descriptionEl.textContent = product.description;
       deliveryEl.textContent = product.delivery;
       warrantyEl.textContent = product.warranty;
-      returnsEl.textContent = product.returns;
+      (function (el, text) { var label = "Returns & Refunds page"; var at = text.indexOf(label); el.textContent = ""; if (at === -1) { el.textContent = text; return; } var a = document.createElement("a"); a.href = "returns.html"; a.textContent = label; el.append(text.slice(0, at), a, text.slice(at + label.length)); })(returnsEl, product.returns);
 
       featuresEl.innerHTML = "";
       product.features.forEach(function (feature) {

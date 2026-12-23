@@ -205,7 +205,7 @@ var SOLID_OTTOMAN_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "solid/1.jfif",
       "solid/2.jfif",
@@ -238,7 +238,7 @@ var SOLID_OTTOMAN_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "solid/4.jfif",
       "solid/5.jfif",
@@ -271,7 +271,7 @@ var SOLID_OTTOMAN_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "solid/7.jfif",
       "solid/8.jfif",
@@ -304,7 +304,7 @@ var SOLID_OTTOMAN_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "solid/10.jfif",
       "solid/11.jfif",
@@ -337,7 +337,7 @@ var SOLID_OTTOMAN_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "solid/13.jfif",
       "solid/14.jfif",
@@ -370,7 +370,7 @@ var SOLID_OTTOMAN_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "solid/16.jfif",
       "solid/17.jfif",
@@ -403,7 +403,7 @@ var SOLID_OTTOMAN_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "solid/19.jfif",
       "solid/20.jfif",
@@ -436,7 +436,7 @@ var SOLID_OTTOMAN_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "solid/22.jfif",
       "solid/23.jfif",
@@ -469,7 +469,7 @@ var SOLID_OTTOMAN_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "solid/25.jfif",
       "solid/26.jfif",
@@ -502,7 +502,7 @@ var SOLID_OTTOMAN_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "solid/28.jfif",
       "solid/29.jfif",
@@ -535,7 +535,7 @@ var SOLID_OTTOMAN_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "solid/31.jfif",
       "solid/32.jfif",
@@ -568,7 +568,7 @@ var SOLID_OTTOMAN_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "solid/34.jfif",
       "solid/35.jfif",
@@ -601,7 +601,7 @@ var SOLID_OTTOMAN_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "solid/37.jfif",
       "solid/38.jfif",
@@ -634,7 +634,7 @@ var SOLID_OTTOMAN_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "solid/40.jfif",
       "solid/41.jfif",
@@ -667,7 +667,7 @@ var SOLID_OTTOMAN_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "solid/43.jfif",
       "solid/44.jfif",
@@ -700,7 +700,7 @@ var SOLID_OTTOMAN_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "solid/46.jfif",
       "solid/47.jfif",
@@ -733,7 +733,7 @@ var SOLID_OTTOMAN_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "solid/49.jfif",
       "solid/50.jfif",
@@ -766,7 +766,7 @@ var SOLID_OTTOMAN_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "solid/52.jfif",
       "solid/53.jfif",
@@ -799,7 +799,7 @@ var SOLID_OTTOMAN_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "solid/55.jfif",
       "solid/56.jfif",
@@ -832,7 +832,7 @@ var SOLID_OTTOMAN_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "solid/58.jfif",
       "solid/59.jfif",
@@ -865,7 +865,7 @@ var SOLID_OTTOMAN_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "solid/61.jfif",
       "solid/62.jfif",
@@ -898,7 +898,7 @@ var SOLID_OTTOMAN_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "solid/64.jfif",
       "solid/65.jfif",
@@ -931,7 +931,7 @@ var SOLID_OTTOMAN_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "solid/67.jfif",
       "solid/68.jfif",
@@ -964,7 +964,7 @@ var SOLID_OTTOMAN_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "solid/70.jfif",
       "solid/71.jfif",
@@ -997,7 +997,7 @@ var SOLID_OTTOMAN_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "solid/73.jfif",
       "solid/74.jfif",
@@ -1030,7 +1030,7 @@ var SOLID_OTTOMAN_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "solid/76.jfif",
       "solid/77.jfif",
@@ -1063,7 +1063,7 @@ var SOLID_OTTOMAN_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "solid/79.jfif",
       "solid/80.jfif",
@@ -1096,7 +1096,7 @@ var SOLID_OTTOMAN_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "solid/82.jfif",
       "solid/83.jfif",
@@ -1129,7 +1129,7 @@ var SOLID_OTTOMAN_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "solid/85.jfif",
       "solid/86.jfif",
@@ -1162,7 +1162,7 @@ var SOLID_OTTOMAN_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "solid/88.jfif",
       "solid/89.jfif",
@@ -1195,7 +1195,7 @@ var SOLID_OTTOMAN_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "solid/91.jfif",
       "solid/92.jfif",
@@ -1228,7 +1228,7 @@ var SOLID_OTTOMAN_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "solid/94.jfif",
       "solid/95.jfif",
@@ -1261,7 +1261,7 @@ var SOLID_OTTOMAN_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "solid/97.jfif",
       "solid/98.jfif",
@@ -1294,7 +1294,7 @@ var SOLID_OTTOMAN_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "solid/100.jfif",
       "solid/101.jfif",
@@ -1327,7 +1327,7 @@ var SOLID_OTTOMAN_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "solid/103.jfif",
       "solid/104.jfif",
@@ -1360,7 +1360,7 @@ var SOLID_OTTOMAN_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "solid/106.jfif",
       "solid/107.jfif",
@@ -1393,7 +1393,7 @@ var SOLID_OTTOMAN_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "solid/109.jfif",
       "solid/110.jfif",
@@ -1426,7 +1426,7 @@ var SOLID_OTTOMAN_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "solid/112.jfif",
       "solid/113.jfif",
@@ -1459,7 +1459,7 @@ var SOLID_OTTOMAN_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
        "solid/115.jfif",
       "solid/116.jfif",
@@ -1492,7 +1492,7 @@ var SOLID_OTTOMAN_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
        "solid/118.jfif",
       "solid/119.jfif",
@@ -1525,7 +1525,7 @@ var SOLID_OTTOMAN_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [ 
        "solid/121.jfif",
       "solid/122.jfif",
@@ -1558,7 +1558,7 @@ var SOLID_OTTOMAN_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
        "solid/124.jfif",
       "solid/125.jfif",
@@ -1591,7 +1591,7 @@ var SOLID_OTTOMAN_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [ 
        "solid/127.jfif",
       "solid/128.jfif",
@@ -1624,7 +1624,7 @@ var SOLID_OTTOMAN_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
        "solid/130.jfif",
       "solid/131.jfif",
@@ -1657,7 +1657,7 @@ var SOLID_OTTOMAN_PRODUCTS =
     },
     "delivery": "Handmade to order, with standard UK delivery included.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
        "solid/133.jfif",
       "solid/134.jfif",
@@ -2634,7 +2634,7 @@ var SOLID_OTTOMAN_PRODUCTS =
       descriptionEl.textContent = product.description;
       deliveryEl.textContent = product.delivery;
       warrantyEl.textContent = product.warranty;
-      returnsEl.textContent = product.returns;
+      (function (el, text) { var label = "Returns & Refunds page"; var at = text.indexOf(label); el.textContent = ""; if (at === -1) { el.textContent = text; return; } var a = document.createElement("a"); a.href = "returns.html"; a.textContent = label; el.append(text.slice(0, at), a, text.slice(at + label.length)); })(returnsEl, product.returns);
 
       featuresEl.innerHTML = "";
       product.features.forEach(function (feature) {

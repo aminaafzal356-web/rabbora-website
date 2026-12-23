@@ -79,7 +79,7 @@ var RAPID_DELIVERY_PRODUCTS =
     },
     "delivery": "Rapid Delivery on selected sizes and fabrics \u2014 see delivery process below.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "slatted/img-12.jfif",
       "slatted/img-15.jfif",
@@ -145,7 +145,7 @@ var RAPID_DELIVERY_PRODUCTS =
     },
     "delivery": "Rapid Delivery on selected sizes and fabrics \u2014 see delivery process below.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "slatted/40.png",
       "slatted/41.png",
@@ -208,7 +208,7 @@ var RAPID_DELIVERY_PRODUCTS =
     },
     "delivery": "Rapid Delivery on selected sizes and fabrics \u2014 see delivery process below.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "high/13.jfif",
       "high/14.jfif",
@@ -273,7 +273,7 @@ var RAPID_DELIVERY_PRODUCTS =
     },
     "delivery": "Rapid Delivery on selected sizes and fabrics \u2014 see delivery process below.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "slatted/img-17.jfif",
       "slatted/img-19.jfif",
@@ -338,7 +338,7 @@ var RAPID_DELIVERY_PRODUCTS =
     },
     "delivery": "Rapid Delivery on selected sizes and fabrics \u2014 see delivery process below.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "slatted/84.png",
       "slatted/85.jfif",
@@ -402,7 +402,7 @@ var RAPID_DELIVERY_PRODUCTS =
     },
     "delivery": "Rapid Delivery on selected sizes and fabrics \u2014 see delivery process below.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "slatted/img-35.png",
       "slatted/img-34.png",
@@ -468,7 +468,7 @@ var RAPID_DELIVERY_PRODUCTS =
     },
     "delivery": "Rapid Delivery on selected sizes and fabrics \u2014 see delivery process below.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "slatted/99.jfif",
       "slatted/101.png",
@@ -532,7 +532,7 @@ var RAPID_DELIVERY_PRODUCTS =
     },
     "delivery": "Rapid Delivery on selected sizes and fabrics \u2014 see delivery process below.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "slatted/93.png",
       "slatted/95.jfif",
@@ -596,7 +596,7 @@ var RAPID_DELIVERY_PRODUCTS =
     },
     "delivery": "Rapid Delivery on selected sizes and fabrics \u2014 see delivery process below.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "slatted/img-1.jfif",
       "slatted/img-6.jfif",
@@ -662,7 +662,7 @@ var RAPID_DELIVERY_PRODUCTS =
     },
     "delivery": "Rapid Delivery on selected sizes and fabrics \u2014 see delivery process below.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "slatted/img-7.jfif",
       "slatted/img-8.jfif",
@@ -728,7 +728,7 @@ var RAPID_DELIVERY_PRODUCTS =
     },
     "delivery": "Rapid Delivery on selected sizes and fabrics \u2014 see delivery process below.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "slatted/105.jfif",
       "slatted/106.jfif",
@@ -792,7 +792,7 @@ var RAPID_DELIVERY_PRODUCTS =
     },
     "delivery": "Rapid Delivery on selected sizes and fabrics \u2014 see delivery process below.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "slatted/48.png",
       "slatted/50.png",
@@ -856,7 +856,7 @@ var RAPID_DELIVERY_PRODUCTS =
     },
     "delivery": "Rapid Delivery on selected sizes and fabrics \u2014 see delivery process below.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "slatted/img-30.png",
       "slatted/img-28.png",
@@ -922,7 +922,7 @@ var RAPID_DELIVERY_PRODUCTS =
     },
     "delivery": "Rapid Delivery on selected sizes and fabrics \u2014 see delivery process below.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "solid/40.jfif",
       "solid/41.jfif",
@@ -986,7 +986,7 @@ var RAPID_DELIVERY_PRODUCTS =
     },
     "delivery": "Rapid Delivery on selected sizes and fabrics \u2014 see delivery process below.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "slatted/168.jfif",
       "slatted/169.png",
@@ -1050,7 +1050,7 @@ var RAPID_DELIVERY_PRODUCTS =
     },
     "delivery": "Rapid Delivery on selected sizes and fabrics \u2014 see delivery process below.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "slatted/34.png",
       "slatted/35.png",
@@ -1115,7 +1115,7 @@ var RAPID_DELIVERY_PRODUCTS =
     },
     "delivery": "Rapid Delivery on selected sizes and fabrics \u2014 see delivery process below.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "slatted/90.png",
       "slatted/91.jfif",
@@ -1179,7 +1179,7 @@ var RAPID_DELIVERY_PRODUCTS =
     },
     "delivery": "Rapid Delivery on selected sizes and fabrics \u2014 see delivery process below.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "slatted/80.png",
       "slatted/122.png",
@@ -1243,7 +1243,7 @@ var RAPID_DELIVERY_PRODUCTS =
     },
     "delivery": "Rapid Delivery on selected sizes and fabrics \u2014 see delivery process below.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "slatted/45.png",
       "slatted/47.png",
@@ -1308,7 +1308,7 @@ var RAPID_DELIVERY_PRODUCTS =
     },
     "delivery": "Rapid Delivery on selected sizes and fabrics \u2014 see delivery process below.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "slatted/54.png",
       "slatted/56.png",
@@ -1372,7 +1372,7 @@ var RAPID_DELIVERY_PRODUCTS =
     },
     "delivery": "Rapid Delivery on selected sizes and fabrics \u2014 see delivery process below.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "slatted/img-22.jfif",
       "slatted/img-24.jfif",
@@ -1438,7 +1438,7 @@ var RAPID_DELIVERY_PRODUCTS =
     },
     "delivery": "Rapid Delivery on selected sizes and fabrics \u2014 see delivery process below.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "drawar/7.jfif",
       "drawar/8.jfif",
@@ -1502,7 +1502,7 @@ var RAPID_DELIVERY_PRODUCTS =
     },
     "delivery": "Rapid Delivery on selected sizes and fabrics \u2014 see delivery process below.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "drawar/16.jfif",
       "drawar/17.jfif",
@@ -1566,7 +1566,7 @@ var RAPID_DELIVERY_PRODUCTS =
     },
     "delivery": "Rapid Delivery on selected sizes and fabrics \u2014 see delivery process below.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "solid/70.jfif",
       "solid/71.jfif",
@@ -1630,7 +1630,7 @@ var RAPID_DELIVERY_PRODUCTS =
     },
     "delivery": "Rapid Delivery on selected sizes and fabrics \u2014 see delivery process below.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "drawar/13.jfif",
       "drawar/14.jfif",
@@ -1694,7 +1694,7 @@ var RAPID_DELIVERY_PRODUCTS =
     },
     "delivery": "Rapid Delivery on selected sizes and fabrics \u2014 see delivery process below.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "drawar/10.jfif",
       "drawar/11.jfif",
@@ -1758,7 +1758,7 @@ var RAPID_DELIVERY_PRODUCTS =
     },
     "delivery": "Rapid Delivery on selected sizes and fabrics \u2014 see delivery process below.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "drawar/1.jfif",
       "drawar/2.jfif",
@@ -1822,7 +1822,7 @@ var RAPID_DELIVERY_PRODUCTS =
     },
     "delivery": "Rapid Delivery on selected sizes and fabrics \u2014 see delivery process below.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "drawar/19.jfif",
       "drawar/20.jfif",
@@ -1886,7 +1886,7 @@ var RAPID_DELIVERY_PRODUCTS =
     },
     "delivery": "Rapid Delivery on selected sizes and fabrics \u2014 see delivery process below.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "drawar/4.jfif",
       "drawar/5.jfif",
@@ -1950,7 +1950,7 @@ var RAPID_DELIVERY_PRODUCTS =
     },
     "delivery": "Rapid Delivery on selected sizes and fabrics \u2014 see delivery process below.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "drawar/22.jfif",
       "drawar/23.jfif",
@@ -2014,7 +2014,7 @@ var RAPID_DELIVERY_PRODUCTS =
     },
     "delivery": "Rapid Delivery on selected sizes and fabrics \u2014 see delivery process below.",
     "warranty": "24 month warranty",
-    "returns": "30-day easy returns on unused, unassembled beds.",
+    "returns": "See our Returns & Refunds page for return rights and how to return an item.",
     "images": [
       "drawar/25.jfif",
       "drawar/26.jfif",
@@ -2333,7 +2333,11 @@ var RAPID_DELIVERY_SIZE_DELTAS = {
     var sortSelect = document.getElementById("rd2SortSelect");
     var typeSelect = document.getElementById("rd2TypeSelect");
     var countEl = document.getElementById("rd2ProductCount");
+    var heroCountEl = document.getElementById("rd2HeroCount");
     var cards = qsa(".rd2-product-card", grid);
+
+    // The hero copy shows the size of the whole collection, taken from the rendered cards.
+    if (heroCountEl) heroCountEl.textContent = String(cards.length);
 
     function apply() {
       var type = typeSelect ? typeSelect.value : "all";
@@ -2830,7 +2834,18 @@ var RAPID_DELIVERY_SIZE_DELTAS = {
       descriptionEl.textContent = product.description;
       deliveryEl.textContent = product.delivery;
       warrantyEl.textContent = product.warranty;
-      returnsEl.textContent = product.returns;
+      var RETURNS_LINK_TEXT = "Returns & Refunds page";
+      var returnsText = product.returns;
+      var returnsAt = returnsText.indexOf(RETURNS_LINK_TEXT);
+      returnsEl.textContent = "";
+      if (returnsAt === -1) {
+        returnsEl.textContent = returnsText;
+      } else {
+        var returnsLink = document.createElement("a");
+        returnsLink.href = "returns.html";
+        returnsLink.textContent = RETURNS_LINK_TEXT;
+        returnsEl.append(returnsText.slice(0, returnsAt), returnsLink, returnsText.slice(returnsAt + RETURNS_LINK_TEXT.length));
+      }
       rapidBannerEl.hidden = product.badge !== "Rapid Delivery";
 
       featuresEl.innerHTML = "";
