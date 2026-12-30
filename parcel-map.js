@@ -40,6 +40,36 @@
 
   var pending = null;
 
+  // Marker colours for each theme, chosen in JavaScript (Leaflet options do not read CSS variables).
+  // Emerald keeps its original values; the other themes use their own palette.
+  var MARKER_PALETTES = {
+    "emerald-gold": { stroke: "#1f3d2e", fill: "#b08a5a" },
+    "ivory-champagne": { stroke: "#2b2620", fill: "#8f6f3c" },
+    "silver-platinum": { stroke: "#1d2430", fill: "#66717f" }
+  };
+  var DEFAULT_MARKER_PALETTE = MARKER_PALETTES["emerald-gold"];
+  var liveMarker = null;
+
+  function markerStyle() {
+    var theme = "";
+    try {
+      theme = document.documentElement.getAttribute("data-theme") || "";
+    } catch (e) {
+      theme = "";
+    }
+    var palette = MARKER_PALETTES[theme] || DEFAULT_MARKER_PALETTE;
+    return { color: palette.stroke, fillColor: palette.fill };
+  }
+
+  // Re-style the marker on screen when the theme changes.
+  try {
+    new MutationObserver(function () {
+      if (liveMarker) liveMarker.setStyle(markerStyle());
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  } catch (e) {
+    // Without MutationObserver the marker keeps the colours it was drawn with.
+  }
+
   // Loads the Leaflet stylesheet and script once. Resolves with window.L.
   function load() {
     if (global.L) return Promise.resolve(global.L);
@@ -107,13 +137,11 @@
         attribution: TILE_ATTRIBUTION
       }).addTo(map);
       map.setView(center, 15);
-      L.circleMarker(center, {
-        radius: 9,
-        color: "#1f3d2e",
-        weight: 3,
-        fillColor: "#b08a5a",
-        fillOpacity: 0.9
-      }).addTo(map);
+      var markerOptions = markerStyle();
+      markerOptions.radius = 9;
+      markerOptions.weight = 3;
+      markerOptions.fillOpacity = 0.9;
+      liveMarker = L.circleMarker(center, markerOptions).addTo(map);
 
       var note = document.createElement("p");
       note.className = "track-map__note";

@@ -32,6 +32,8 @@
     document.documentElement.classList.add("lg-anim");
     setTimeout(function () { if (!window.__lgReady) document.documentElement.classList.remove("lg-anim"); }, 2500);
   </script>
+<script>(function(){var d=document.documentElement,v="emerald-gold";try{var t=window.localStorage.getItem("rabbora-theme");if(t==="ivory-champagne"||t==="silver-platinum")v=t;}catch(e){}d.setAttribute("data-theme",v);})();</script>
+  <link rel="stylesheet" href="theme.css?v=theme-1" />
 </head>
 <body>
 
@@ -601,7 +603,7 @@
       <div class="container">
         <div class="lg-contact" data-anim="scale-in">
           <div>
-            <h2 id="contactTitle"><span class="lg-num" style="background-color: rgba(241,235,222,0.14);">09</span>Contact</h2>
+            <h2 id="contactTitle"><span class="lg-num" style="background-color: rgb(var(--ivory-rgb) / 0.14);">09</span>Contact</h2>
             <p>Questions about your warranty or an existing claim? Our team is here to help.</p>
           </div>
           <div class="lg-contact__links">
@@ -631,5 +633,6 @@
   <script src="cart-data.js?v=cart-sync-1"></script>
   <script src="script.js?v=hero-original-1"></script>
   <script src="legal.js?v=legal-1"></script>
+<script src="theme.js?v=theme-1" defer></script>
 </body>
 </html>

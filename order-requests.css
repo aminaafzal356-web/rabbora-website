@@ -91,7 +91,7 @@
 }
 
 .req-muted {
-  color: #5d5d57;
+  color: var(--h-5d5d57);
   font-size: 0.95rem;
   margin: 0 0 0.9rem;
 }
@@ -106,7 +106,7 @@
 }
 
 .req-flash.is-error {
-  background: #f6e3dc;
+  background: var(--h-f6e3dc);
   color: #7a2e1a;
 }
 
@@ -142,7 +142,7 @@
 .req-item__meta {
   margin: 0.3rem 0 0;
   font-size: 0.9rem;
-  color: #5d5d57;
+  color: var(--h-5d5d57);
   overflow-wrap: anywhere;
 }
 
@@ -167,8 +167,8 @@
 }
 
 .req-badge--warn {
-  background: #f3e6c9;
-  color: #6b4a12;
+  background: var(--h-f3e6c9);
+  color: var(--h-6b4a12);
 }
 
 .req-badge--done {
@@ -177,12 +177,12 @@
 }
 
 .req-badge--closed {
-  background: #e7e6e2;
-  color: #55534d;
+  background: var(--h-e7e6e2);
+  color: var(--h-55534d);
 }
 
 .req-badge--alert {
-  background: #f6e3dc;
+  background: var(--h-f6e3dc);
   color: #7a2e1a;
 }
 
@@ -215,7 +215,7 @@
 .req-proof figcaption {
   margin-top: 0.4rem;
   font-size: 0.88rem;
-  color: #5d5d57;
+  color: var(--h-5d5d57);
 }
 
 /* ---- forms ---- */
@@ -247,7 +247,7 @@
   font-size: 1rem;
   color: var(--color-ink);
   background: var(--color-white);
-  border: 1px solid #b9b6aa;
+  border: 1px solid var(--h-b9b6aa);
   border-radius: var(--radius-sm);
 }
 

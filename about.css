@@ -85,7 +85,7 @@
 .about-hero__overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(18, 40, 31, 0.35) 0%, rgba(18, 40, 31, 0.55) 55%, rgba(18, 40, 31, 0.82) 100%);
+  background: linear-gradient(180deg, rgb(var(--forest-dark-rgb) / 0.35) 0%, rgb(var(--forest-dark-rgb) / 0.55) 55%, rgb(var(--forest-dark-rgb) / 0.82) 100%);
 }
 /* ---- Premium champagne-dust particle layer ----
    Sits between the dark overlay and the hero content: visually part
@@ -112,7 +112,7 @@
   width: var(--size, 3px);
   height: var(--size, 3px);
   border-radius: 999px;
-  background: radial-gradient(circle, rgba(247, 217, 163, 0.95) 0%, rgba(199, 160, 107, 0.5) 55%, rgba(199, 160, 107, 0) 100%);
+  background: radial-gradient(circle, rgb(var(--r-247-217-163-rgb) / 0.95) 0%, rgb(var(--brass-light-rgb) / 0.5) 55%, rgb(var(--brass-light-rgb) / 0) 100%);
   opacity: 0;
   animation-name: about-particle-drift, about-particle-fade;
   animation-timing-function: linear, ease-in-out;
@@ -123,7 +123,7 @@
 }
 
 .about-hero__particle--glow {
-  box-shadow: 0 0 6px 1px rgba(199, 160, 107, 0.35);
+  box-shadow: 0 0 6px 1px rgb(var(--brass-light-rgb) / 0.35);
 }
 
 @keyframes about-particle-drift {
@@ -191,7 +191,7 @@
   margin-top: 1rem;
   font-size: 1rem;
   line-height: 1.6;
-  color: rgba(248, 244, 235, 0.85);
+  color: rgb(var(--ivory-soft-rgb) / 0.85);
   max-width: 30rem;
 }
 
@@ -249,7 +249,7 @@
 .about-story__text p {
   font-size: 0.9375rem;
   line-height: 1.7;
-  color: rgba(35, 35, 32, 0.75);
+  color: rgb(var(--ink-rgb) / 0.75);
   margin-bottom: 1rem;
 }
 
@@ -339,7 +339,7 @@
   top: 0.4rem;
   bottom: 0.4rem;
   width: 2px;
-  background-color: rgba(27, 58, 47, 0.14);
+  background-color: rgb(var(--forest-rgb) / 0.14);
 }
 
 .about-timeline__list::after {
@@ -385,7 +385,7 @@
 .about-timeline__body p {
   font-size: 0.875rem;
   line-height: 1.65;
-  color: rgba(35, 35, 32, 0.72);
+  color: rgb(var(--ink-rgb) / 0.72);
   max-width: 34rem;
 }
 
@@ -464,7 +464,7 @@
 .about-why__card p {
   font-size: 0.85rem;
   line-height: 1.6;
-  color: rgba(35, 35, 32, 0.72);
+  color: rgb(var(--ink-rgb) / 0.72);
   margin: 0;
 }
 
@@ -535,18 +535,18 @@
 .about-craft__text p {
   font-size: 0.9375rem;
   line-height: 1.7;
-  color: rgba(248, 244, 235, 0.82);
+  color: rgb(var(--ivory-soft-rgb) / 0.82);
   margin-bottom: 1.75rem;
 }
 
 .about-craft__text .btn--outline-forest {
-  border-color: rgba(248, 244, 235, 0.4);
+  border-color: rgb(var(--ivory-soft-rgb) / 0.4);
   color: var(--color-ivory-soft);
 }
 
 .about-craft__text .btn--outline-forest:hover {
   border-color: var(--color-ivory-soft);
-  background-color: rgba(248, 244, 235, 0.08);
+  background-color: rgb(var(--ivory-soft-rgb) / 0.08);
 }
 
 @media (min-width: 768px) {
@@ -591,7 +591,7 @@
 .about-cta__overlay {
   position: absolute;
   inset: 0;
-  background-color: rgba(18, 40, 31, 0.6);
+  background-color: rgb(var(--forest-dark-rgb) / 0.6);
 }
 
 .about-cta__content {
@@ -613,7 +613,7 @@
 .about-cta__content p {
   margin-top: 0.85rem;
   font-size: 1rem;
-  color: rgba(248, 244, 235, 0.85);
+  color: rgb(var(--ivory-soft-rgb) / 0.85);
 }
 
 .about-cta__content .btn {

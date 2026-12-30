@@ -34,7 +34,7 @@
   margin: 0;
   font-size: 1rem;
   line-height: 1.65;
-  color: rgba(35, 35, 32, 0.72);
+  color: rgb(var(--ink-rgb) / 0.72);
 }
 
 .track-breadcrumb {
@@ -43,7 +43,7 @@
   gap: 0.4rem;
   padding-top: 1rem;
   font-size: 0.8rem;
-  color: rgba(35, 35, 32, 0.6);
+  color: rgb(var(--ink-rgb) / 0.6);
 }
 
 .track-breadcrumb a {
@@ -98,7 +98,7 @@
   font-size: 0.7rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: rgba(35, 35, 32, 0.6);
+  color: rgb(var(--ink-rgb) / 0.6);
 }
 
 .track-field__input {
@@ -121,7 +121,7 @@
 .track-field__input:focus-visible {
   outline: none;
   border-color: var(--color-brass);
-  box-shadow: 0 0 0 3px rgba(164, 123, 76, 0.18);
+  box-shadow: 0 0 0 3px rgb(var(--brass-rgb) / 0.18);
 }
 
 .track-field__input[aria-invalid="true"] {
@@ -166,7 +166,7 @@
   border-top: 1px solid var(--color-border);
   font-size: 0.85rem;
   line-height: 1.6;
-  color: rgba(35, 35, 32, 0.65);
+  color: rgb(var(--ink-rgb) / 0.65);
 }
 
 @media (min-width: 640px) {
@@ -196,7 +196,7 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   font-size: 0.95rem;
-  color: rgba(35, 35, 32, 0.7);
+  color: rgb(var(--ink-rgb) / 0.7);
 }
 
 .track-spinner {
@@ -223,8 +223,8 @@
 
 .track-error {
   padding: 1.1rem 1.25rem;
-  background: #f7ebe6;
-  border: 1px solid rgba(200, 148, 130, 0.5);
+  background: var(--h-f7ebe6);
+  border: 1px solid rgb(var(--clay-rgb) / 0.5);
   border-radius: var(--radius-md);
   color: #7a3f2c;
   font-size: 0.95rem;
@@ -241,7 +241,7 @@
   border: 1px dashed var(--color-brass-light);
   border-radius: var(--radius-md);
   text-align: center;
-  color: rgba(35, 35, 32, 0.7);
+  color: rgb(var(--ink-rgb) / 0.7);
 }
 
 .track-empty p {
@@ -312,7 +312,7 @@
 .track-summary__progress {
   margin: 1.1rem 0 0;
   padding-top: 1rem;
-  border-top: 1px solid rgba(241, 235, 222, 0.2);
+  border-top: 1px solid rgb(var(--ivory-rgb) / 0.2);
   font-size: 0.95rem;
   line-height: 1.5;
 }
@@ -373,7 +373,7 @@
 }
 
 .track-badge--closed {
-  background: #f3e3dc;
+  background: var(--h-f3e3dc);
   color: #7a3f2c;
 }
 
@@ -392,7 +392,7 @@
   align-items: center;
   gap: 0.7rem;
   font-size: 0.9rem;
-  color: rgba(35, 35, 32, 0.5);
+  color: rgb(var(--ink-rgb) / 0.5);
 }
 
 .track-stage__dot {
@@ -491,13 +491,13 @@
   font-weight: 500;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: rgba(35, 35, 32, 0.6);
+  color: rgb(var(--ink-rgb) / 0.6);
 }
 
 .track-muted {
   margin: 0;
   font-size: 0.9rem;
-  color: rgba(35, 35, 32, 0.6);
+  color: rgb(var(--ink-rgb) / 0.6);
 }
 
 /* Tracking history: newest first, with a simple vertical line */
@@ -559,7 +559,7 @@
 
 .track-timeline__time {
   font-size: 0.8rem;
-  color: rgba(35, 35, 32, 0.6);
+  color: rgb(var(--ink-rgb) / 0.6);
 }
 
 .track-timeline__place,
@@ -572,13 +572,13 @@
 
 .track-timeline__place {
   font-weight: 600;
-  color: rgba(35, 35, 32, 0.75);
+  color: rgb(var(--ink-rgb) / 0.75);
 }
 
 .track-help {
   margin: 0.5rem 0 0;
   font-size: 0.9rem;
-  color: rgba(35, 35, 32, 0.7);
+  color: rgb(var(--ink-rgb) / 0.7);
 }
 
 /* Manual tracking note (customer tracking page and My Account) */
@@ -625,14 +625,14 @@
   height: 260px;
   border-radius: 6px;
   overflow: hidden;
-  border: 1px solid rgba(35, 35, 32, 0.12);
+  border: 1px solid rgb(var(--ink-rgb) / 0.12);
   background: var(--color-ivory-soft);
 }
 
 .track-map__note {
   margin: 0.5rem 0 0;
   font-size: 0.85rem;
-  color: rgba(35, 35, 32, 0.7);
+  color: rgb(var(--ink-rgb) / 0.7);
 }
 
 @media (max-width: 600px) {

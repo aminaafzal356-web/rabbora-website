@@ -40,7 +40,7 @@
 .so-hero__overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(18, 40, 31, 0.52) 0%, rgba(18, 40, 31, 0.4) 45%, rgba(18, 40, 31, 0.6) 100%);
+  background: linear-gradient(180deg, rgb(var(--forest-dark-rgb) / 0.52) 0%, rgb(var(--forest-dark-rgb) / 0.4) 45%, rgb(var(--forest-dark-rgb) / 0.6) 100%);
   z-index: 1;
 }
 
@@ -81,7 +81,7 @@
   max-width: 30rem;
   font-size: 0.95rem;
   line-height: 1.6;
-  color: rgba(248, 244, 235, 0.9);
+  color: rgb(var(--ivory-soft-rgb) / 0.9);
 }
 
 .so-hero__content .btn {
@@ -95,7 +95,7 @@
   gap: 0.5rem;
   padding-block: 1.1rem;
   font-size: 0.8rem;
-  color: rgba(35, 35, 32, 0.55);
+  color: rgb(var(--ink-rgb) / 0.55);
 }
 
 .so-breadcrumb a {
@@ -130,7 +130,7 @@
   margin-top: 1rem;
   font-size: 1rem;
   line-height: 1.7;
-  color: rgba(35, 35, 32, 0.72);
+  color: rgb(var(--ink-rgb) / 0.72);
 }
 
 /* ---- Product grid: default 3/row desktop, switchable to 2 or 4 ---- */
@@ -214,7 +214,7 @@
   font-size: 0.72rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: rgba(35, 35, 32, 0.4);
+  color: rgb(var(--ink-rgb) / 0.4);
 }
 
 .so-image-placeholder--large {
@@ -426,7 +426,7 @@
 
 .ob-toggle__label em {
   font-style: normal;
-  color: rgba(35, 35, 32, 0.55);
+  color: rgb(var(--ink-rgb) / 0.55);
 }
 
 .ob-addon__image {
@@ -480,7 +480,7 @@
   font-size: 0.68rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: rgba(35, 35, 32, 0.6);
+  color: rgb(var(--ink-rgb) / 0.6);
 }
 
 .so-delay-date-wrap input[type="date"] {
@@ -514,7 +514,7 @@
 
 .bb-modal__fabric-grid .fabric-swatch[aria-pressed="true"] .fabric-swatch__ring {
   border-color: var(--color-brass);
-  box-shadow: 0 0 0 2px rgba(164, 123, 76, 0.2);
+  box-shadow: 0 0 0 2px rgb(var(--brass-rgb) / 0.2);
 }
 
 .bb-modal__fabric-grid .fabric-swatch__check {
@@ -524,7 +524,7 @@
   width: 22px;
   height: 22px;
   border-radius: 999px;
-  background-color: rgba(18, 40, 31, 0.72);
+  background-color: rgb(var(--forest-dark-rgb) / 0.72);
   color: #ffffff;
   display: flex;
   align-items: center;
@@ -571,7 +571,7 @@
   font-size: 0.68rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: rgba(35, 35, 32, 0.55);
+  color: rgb(var(--ink-rgb) / 0.55);
   background-color: var(--color-ivory-soft);
 }
 
@@ -674,7 +674,7 @@
   padding-left: 1.15rem;
   font-size: 0.85rem;
   line-height: 1.5;
-  color: rgba(35, 35, 32, 0.75);
+  color: rgb(var(--ink-rgb) / 0.75);
 }
 
 .bb-modal__features li::before {
@@ -700,7 +700,7 @@
 .sf-toolbar-row__count {
   font-family: var(--font-mono);
   font-size: 0.8rem;
-  color: rgba(35, 35, 32, 0.6);
+  color: rgb(var(--ink-rgb) / 0.6);
 }
 
 
@@ -762,7 +762,7 @@
   border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
   font-size: 0.85rem;
-  color: rgba(35, 35, 32, 0.68);
+  color: rgb(var(--ink-rgb) / 0.68);
 }
 
 
@@ -771,7 +771,7 @@
 .sf-filter-overlay {
   position: fixed;
   inset: 0;
-  background-color: rgba(18, 40, 31, 0.5);
+  background-color: rgb(var(--forest-dark-rgb) / 0.5);
   z-index: 750;
   opacity: 0;
   visibility: hidden;
@@ -837,7 +837,7 @@
   font-size: 0.65rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: rgba(35, 35, 32, 0.55);
+  color: rgb(var(--ink-rgb) / 0.55);
 }
 
 
@@ -972,24 +972,24 @@ body.sf-drawer-open {
   min-width: 40px !important;
   height: 40px !important;
   padding-inline: 0.75rem !important;
-  border: 1px solid #d8d2c4 !important;
+  border: 1px solid var(--h-d8d2c4) !important;
   border-radius: 8px !important;
   font-size: 0.82rem !important;
   font-weight: 600 !important;
-  color: #23231f !important;
+  color: var(--h-23231f) !important;
   background-color: #ffffff !important;
   cursor: pointer;
 }
 
 .mt-pagination__page:hover,
 .mt-pagination__btn:hover:not(:disabled) {
-  border-color: #a47b4c !important;
+  border-color: var(--color-brass) !important;
 }
 
 .mt-pagination__page.is-active {
-  background-color: #12281f !important;
-  border-color: #12281f !important;
-  color: #f7f3ea !important;
+  background-color: var(--color-forest-dark) !important;
+  border-color: var(--color-forest-dark) !important;
+  color: var(--h-f7f3ea) !important;
 }
 
 .mt-pagination__btn:disabled {
@@ -1002,8 +1002,8 @@ body.sf-drawer-open {
    this does not affect Mattresses or any other page using
    .mt-pagination. ---- */
 .so-toolbar-pagination .mt-pagination__page.is-active {
-  background-color: #a47b4c !important;
-  border-color: #a47b4c !important;
+  background-color: var(--color-brass) !important;
+  border-color: var(--color-brass) !important;
   color: #ffffff !important;
 }
 
@@ -1034,7 +1034,7 @@ body.sf-drawer-open {
   margin-top: 1.1rem;
   font-size: 0.9375rem;
   line-height: 1.75;
-  color: rgba(35, 35, 32, 0.72);
+  color: rgb(var(--ink-rgb) / 0.72);
 }
 
 
@@ -1047,7 +1047,7 @@ body.sf-drawer-open {
   margin-top: 1rem;
   font-size: 0.9rem;
   line-height: 1.65;
-  color: rgba(35, 35, 32, 0.72);
+  color: rgb(var(--ink-rgb) / 0.72);
 }
 
 
@@ -1131,7 +1131,7 @@ body.sf-drawer-open {
   font-size: 0.68rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: rgba(35, 35, 32, 0.55);
+  color: rgb(var(--ink-rgb) / 0.55);
   margin-bottom: 0.6rem;
 }
 
@@ -1146,7 +1146,7 @@ body.sf-drawer-open {
   margin-top: 0.35rem;
   font-size: 0.8125rem;
   line-height: 1.5;
-  color: rgba(35, 35, 32, 0.6);
+  color: rgb(var(--ink-rgb) / 0.6);
 }
 
 
@@ -1156,7 +1156,7 @@ body.sf-drawer-open {
   gap: 0.5rem;
   padding-block: 1.25rem;
   font-size: 0.8rem;
-  color: rgba(35, 35, 32, 0.55);
+  color: rgb(var(--ink-rgb) / 0.55);
 }
 
 
@@ -1187,7 +1187,7 @@ body.sf-drawer-open {
 
 .mt-not-found p {
   margin-top: 0.75rem;
-  color: rgba(35, 35, 32, 0.65);
+  color: rgb(var(--ink-rgb) / 0.65);
 }
 
 
@@ -1309,7 +1309,7 @@ body.sf-drawer-open {
   position: fixed;
   inset: 0;
   z-index: 900;
-  background-color: rgba(18, 40, 31, 0.92);
+  background-color: rgb(var(--forest-dark-rgb) / 0.92);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1362,23 +1362,23 @@ body.sf-drawer-open {
   min-width: 36px;
   height: 36px;
   padding-inline: 0.6rem;
-  border: 1px solid #d8d2c4;
+  border: 1px solid var(--h-d8d2c4);
   border-radius: 8px;
   font-size: 0.82rem;
   font-weight: 600;
-  color: #23231f;
+  color: var(--h-23231f);
   background-color: #ffffff;
   cursor: pointer;
   transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
 
 .so-view-toggle .bb-toolbar__view-btn:hover {
-  border-color: #a47b4c;
+  border-color: var(--color-brass);
 }
 
 .so-view-toggle .bb-toolbar__view-btn.is-active {
-  background-color: #a47b4c;
-  border-color: #a47b4c;
+  background-color: var(--color-brass);
+  border-color: var(--color-brass);
   color: #ffffff;
 }
 /* =====================================================================
@@ -1410,6 +1410,6 @@ body.sf-drawer-open {
   }
 
   .so-hero__overlay {
-    background: linear-gradient(180deg, rgba(18, 40, 31, 0.32) 0%, rgba(18, 40, 31, 0.2) 45%, rgba(18, 40, 31, 0.4) 100%);
+    background: linear-gradient(180deg, rgb(var(--forest-dark-rgb) / 0.32) 0%, rgb(var(--forest-dark-rgb) / 0.2) 45%, rgb(var(--forest-dark-rgb) / 0.4) 100%);
   }
 }

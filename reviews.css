@@ -83,7 +83,7 @@
 .reviews-hero__overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(18, 40, 31, 0.4) 0%, rgba(18, 40, 31, 0.6) 55%, rgba(18, 40, 31, 0.85) 100%);
+  background: linear-gradient(180deg, rgb(var(--forest-dark-rgb) / 0.4) 0%, rgb(var(--forest-dark-rgb) / 0.6) 55%, rgb(var(--forest-dark-rgb) / 0.85) 100%);
 }
 
 .reviews-hero__content {
@@ -109,7 +109,7 @@
 .reviews-hero__subtitle {
   margin-top: 0.85rem;
   font-size: 1rem;
-  color: rgba(248, 244, 235, 0.85);
+  color: rgb(var(--ivory-soft-rgb) / 0.85);
 }
 
 @media (min-width: 768px) {
@@ -136,7 +136,7 @@
   width: var(--size, 3px);
   height: var(--size, 3px);
   border-radius: 999px;
-  background: radial-gradient(circle, rgba(247, 217, 163, 0.95) 0%, rgba(199, 160, 107, 0.5) 55%, rgba(199, 160, 107, 0) 100%);
+  background: radial-gradient(circle, rgb(var(--r-247-217-163-rgb) / 0.95) 0%, rgb(var(--brass-light-rgb) / 0.5) 55%, rgb(var(--brass-light-rgb) / 0) 100%);
   opacity: 0;
   animation-name: reviews-particle-drift, reviews-particle-fade;
   animation-timing-function: linear, ease-in-out;
@@ -147,7 +147,7 @@
 }
 
 .reviews-hero__particle--glow {
-  box-shadow: 0 0 6px 1px rgba(199, 160, 107, 0.35);
+  box-shadow: 0 0 6px 1px rgb(var(--brass-light-rgb) / 0.35);
 }
 
 @keyframes reviews-particle-drift {
@@ -185,13 +185,13 @@
 .reviews-breadcrumb {
   padding-block: 1rem 0.5rem;
   font-size: 0.8125rem;
-  color: rgba(35, 35, 32, 0.55);
+  color: rgb(var(--ink-rgb) / 0.55);
   display: flex;
   gap: 0.4rem;
 }
 
 .reviews-breadcrumb a {
-  color: rgba(35, 35, 32, 0.55);
+  color: rgb(var(--ink-rgb) / 0.55);
 }
 
 .reviews-breadcrumb a:hover {
@@ -237,7 +237,7 @@
 .reviews-summary__count {
   margin-top: 0.5rem;
   font-size: 0.85rem;
-  color: rgba(35, 35, 32, 0.6);
+  color: rgb(var(--ink-rgb) / 0.6);
 }
 
 .reviews-summary__breakdown {
@@ -256,7 +256,7 @@
   align-items: center;
   gap: 0.75rem;
   font-size: 0.8rem;
-  color: rgba(35, 35, 32, 0.7);
+  color: rgb(var(--ink-rgb) / 0.7);
 }
 
 .reviews-summary__bar-track {
@@ -410,7 +410,7 @@
   margin-top: 0.5rem;
   font-size: 0.875rem;
   line-height: 1.6;
-  color: rgba(35, 35, 32, 0.75);
+  color: rgb(var(--ink-rgb) / 0.75);
 }
 
 .review-summary-card__meta {
@@ -440,13 +440,13 @@
   align-items: center;
   justify-content: space-between;
   font-size: 0.72rem;
-  color: rgba(35, 35, 32, 0.5);
+  color: rgb(var(--ink-rgb) / 0.5);
 }
 
 .reviews-empty {
   text-align: center;
   padding: 3rem 1.5rem;
-  color: rgba(35, 35, 32, 0.55);
+  color: rgb(var(--ink-rgb) / 0.55);
 }
 
 @media (min-width: 640px) {
@@ -542,7 +542,7 @@
 
 .reviews-cta p {
   margin-top: 0.75rem;
-  color: rgba(248, 244, 235, 0.82);
+  color: rgb(var(--ivory-soft-rgb) / 0.82);
 }
 
 .reviews-cta .btn {

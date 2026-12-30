@@ -4,13 +4,13 @@
    colour tokens from account.css (ivory, white, forest green, brass, ink). */
 
 .ads {
-  --ads-line: rgba(35, 35, 32, 0.12);
-  --ads-line-strong: rgba(35, 35, 32, 0.22);
-  --ads-muted: rgba(35, 35, 32, 0.66);
+  --ads-line: rgb(var(--ink-rgb) / 0.12);
+  --ads-line-strong: rgb(var(--ink-rgb) / 0.22);
+  --ads-muted: rgb(var(--ink-rgb) / 0.66);
   --ads-ok: #1f5a32;
-  --ads-ok-bg: #eef4ec;
+  --ads-ok-bg: var(--h-eef4ec);
   --ads-error: #a1260d;
-  --ads-error-bg: #fbeee9;
+  --ads-error-bg: var(--h-fbeee9);
 }
 
 /* ---------- Panel heading ---------- */
@@ -27,7 +27,7 @@
   font-weight: 400;
   font-size: 2rem;
   line-height: 1.15;
-  color: var(--color-ink, #232320);
+  color: var(--color-ink, var(--color-ink));
 }
 
 .ads-head__intro {
@@ -61,7 +61,7 @@
   border: 1px solid var(--ads-line);
   border-radius: var(--radius-lg, 20px);
   background-color: var(--color-white, #fff);
-  box-shadow: var(--shadow-sm, 0 2px 10px rgba(27, 58, 47, 0.08));
+  box-shadow: var(--shadow-sm, 0 2px 10px rgb(var(--forest-rgb) / 0.08));
 }
 
 /* A thin brass rule along the top edge gives each card the same quiet accent. */
@@ -73,7 +73,7 @@
   width: 3rem;
   height: 3px;
   border-radius: 0 0 3px 3px;
-  background: var(--color-brass, #a47b4c);
+  background: var(--color-brass, var(--color-brass));
 }
 
 .ads-card__head {
@@ -87,7 +87,7 @@
   font-weight: 400;
   font-size: 1.5rem;
   line-height: 1.2;
-  color: var(--color-ink, #232320);
+  color: var(--color-ink, var(--color-ink));
   overflow-wrap: anywhere;
 }
 
@@ -122,7 +122,7 @@
   font-size: 0.82rem;
   font-weight: 600;
   letter-spacing: 0.02em;
-  color: var(--color-ink, #232320);
+  color: var(--color-ink, var(--color-ink));
 }
 
 .ads-field input[type="text"],
@@ -135,7 +135,7 @@
   border: 1px solid var(--ads-line-strong);
   border-radius: 10px;
   background: #fff;
-  color: var(--color-ink, #232320);
+  color: var(--color-ink, var(--color-ink));
   font: inherit;
   font-size: 0.95rem;
   line-height: 1.5;
@@ -149,14 +149,14 @@
 
 .ads-field input::placeholder,
 .ads-field textarea::placeholder {
-  color: rgba(35, 35, 32, 0.45);
+  color: rgb(var(--ink-rgb) / 0.45);
 }
 
 .ads-field input:focus,
 .ads-field textarea:focus {
   outline: none;
-  border-color: var(--color-forest, #1b3a2f);
-  box-shadow: 0 0 0 3px rgba(164, 123, 76, 0.25);
+  border-color: var(--color-forest, var(--color-forest));
+  box-shadow: 0 0 0 3px rgb(var(--brass-rgb) / 0.25);
 }
 
 .ads-field__hint {
@@ -172,7 +172,7 @@
   gap: 0.7rem;
   font-size: 0.92rem;
   line-height: 1.6;
-  color: var(--color-ink, #232320);
+  color: var(--color-ink, var(--color-ink));
 }
 
 .ads-check input {
@@ -180,7 +180,7 @@
   width: 1.15rem;
   height: 1.15rem;
   margin: 0.2rem 0 0;
-  accent-color: var(--color-forest, #1b3a2f);
+  accent-color: var(--color-forest, var(--color-forest));
 }
 
 /* ---------- Buttons ---------- */
@@ -206,12 +206,12 @@
 .ads-status {
   margin-top: 1.25rem;
   padding: 1rem 1.1rem;
-  border-left: 3px solid var(--color-forest, #1b3a2f);
+  border-left: 3px solid var(--color-forest, var(--color-forest));
   border-radius: 12px;
-  background: var(--color-ivory-soft, #f8f4eb);
+  background: var(--color-ivory-soft, var(--color-ivory-soft));
   font-size: 0.92rem;
   line-height: 1.6;
-  color: var(--color-ink, #232320);
+  color: var(--color-ink, var(--color-ink));
 }
 
 .ads-status:empty {
@@ -229,7 +229,7 @@
 
 .ads-status p:first-child {
   font-weight: 600;
-  color: var(--color-forest-dark, #12281f);
+  color: var(--color-forest-dark, var(--color-forest-dark));
 }
 
 /* ---------- Messages ---------- */

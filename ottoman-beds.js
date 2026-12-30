@@ -7155,7 +7155,7 @@ OTTOMAN_FABRIC_COLLECTIONS.forEach(function (collection) {
       var style = document.createElement("style");
       style.id = "obSalePriceStyles";
       style.textContent =
-        ".ob-sale__original{margin:0 0 .3rem;font-family:var(--font-body,sans-serif);font-size:.9rem;color:rgba(35,35,32,.62);letter-spacing:.01em;}" +
+        ".ob-sale__original{margin:0 0 .3rem;font-family:var(--font-body,sans-serif);font-size:.9rem;color:rgb(var(--ink-rgb) / .62);letter-spacing:.01em;}" +
         ".ob-sale__original s{color:inherit;text-decoration-thickness:1px;}" +
         ".ob-sale__label{align-self:center;margin-right:.55rem;font-family:var(--font-body,sans-serif);font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--color-brass,#a47b4c);}" +
         ".ob-sale__save{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin:.4rem 0 .3rem;font-family:var(--font-body,sans-serif);font-size:.9rem;font-weight:600;color:var(--color-forest,#1b3a2f);}" +
@@ -7215,13 +7215,13 @@ OTTOMAN_FABRIC_COLLECTIONS.forEach(function (collection) {
       var style = document.createElement("style");
       style.id = "obTotalPriceStyles";
       style.textContent =
-        ".ob-total{margin:1.25rem 0 1rem;padding:1rem 1.15rem;border:1px solid rgba(164,123,76,.35);border-radius:4px;background:rgba(241,235,222,.55);}" +
+        ".ob-total{margin:1.25rem 0 1rem;padding:1rem 1.15rem;border:1px solid rgb(var(--brass-rgb) / .35);border-radius:4px;background:rgb(var(--ivory-rgb) / .55);}" +
         ".ob-total__row{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.35rem .75rem;}" +
         ".ob-total__label{font-family:var(--font-body,sans-serif);font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--color-forest,#1b3a2f);}" +
         ".ob-total__amounts{display:flex;flex-wrap:wrap;align-items:baseline;gap:.6rem;}" +
-        ".ob-total__was{font-family:var(--font-body,sans-serif);font-size:.95rem;color:rgba(35,35,32,.55);text-decoration:line-through;text-decoration-thickness:1px;}" +
+        ".ob-total__was{font-family:var(--font-body,sans-serif);font-size:.95rem;color:rgb(var(--ink-rgb) / .55);text-decoration:line-through;text-decoration-thickness:1px;}" +
         ".ob-total__amount{font-family:var(--font-display,Georgia,serif);font-size:1.75rem;line-height:1.1;font-weight:600;color:var(--color-forest,#1b3a2f);}" +
-        ".ob-total__meta{margin:.45rem 0 0;font-family:var(--font-body,sans-serif);font-size:.85rem;color:rgba(35,35,32,.7);}" +
+        ".ob-total__meta{margin:.45rem 0 0;font-family:var(--font-body,sans-serif);font-size:.85rem;color:rgb(var(--ink-rgb) / .7);}" +
         ".ob-total__save{margin:.3rem 0 0;font-family:var(--font-body,sans-serif);font-size:.88rem;font-weight:600;color:var(--color-brass,#a47b4c);}" +
         ".ob-total__was[hidden],.ob-total__meta[hidden],.ob-total__save[hidden]{display:none!important;}" +
         "@media (max-width:600px){.ob-total{padding:.85rem .9rem;}.ob-total__amount{font-size:1.5rem;}.ob-total__label{font-size:.72rem;}}";

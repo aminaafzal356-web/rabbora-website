@@ -44,25 +44,25 @@
 .rb-field__label {
   font-size: 0.82rem;
   font-weight: 600;
-  color: var(--color-forest-dark, #12281f);
+  color: var(--color-forest-dark, var(--color-forest-dark));
 }
 
 .rb-input {
   height: 48px;
   width: 100%;
   padding-inline: 1rem;
-  border: 1px solid var(--color-border, rgba(35, 35, 32, 0.1));
+  border: 1px solid var(--color-border, rgb(var(--ink-rgb) / 0.1));
   border-radius: var(--radius-sm, 4px);
   background-color: var(--color-white, #fff);
   font: inherit;
   font-size: 0.9rem;
-  color: var(--color-ink, #232320);
+  color: var(--color-ink, var(--color-ink));
   transition: border-color 0.2s var(--ease, ease), box-shadow 0.2s var(--ease, ease);
 }
 
 .rb-input[readonly] {
-  background-color: var(--color-ivory-soft, #f8f4eb);
-  color: rgba(35, 35, 32, 0.7);
+  background-color: var(--color-ivory-soft, var(--color-ivory-soft));
+  color: rgb(var(--ink-rgb) / 0.7);
 }
 
 .rb-textarea {
@@ -76,12 +76,12 @@
 .rb-input:focus,
 .rb-input:focus-visible {
   outline: none;
-  border-color: var(--color-brass, #a47b4c);
-  box-shadow: 0 0 0 3px rgba(164, 123, 76, 0.16);
+  border-color: var(--color-brass, var(--color-brass));
+  box-shadow: 0 0 0 3px rgb(var(--brass-rgb) / 0.16);
 }
 
 .rb-input[aria-invalid="true"] {
-  border-color: var(--color-clay, #c89482);
+  border-color: var(--color-clay, var(--color-clay));
 }
 
 .rb-field__error {
@@ -94,7 +94,7 @@
 .rb-field__hint {
   font-size: 0.76rem;
   line-height: 1.4;
-  color: rgba(35, 35, 32, 0.55);
+  color: rgb(var(--ink-rgb) / 0.55);
   margin: 0;
 }
 
@@ -103,14 +103,14 @@
   align-items: center;
   gap: 0.6rem;
   font-size: 0.86rem;
-  color: var(--color-ink, #232320);
+  color: var(--color-ink, var(--color-ink));
   cursor: pointer;
 }
 
 .rb-check input {
   width: 18px;
   height: 18px;
-  accent-color: var(--color-forest, #1b3a2f);
+  accent-color: var(--color-forest, var(--color-forest));
 }
 
 .rb-link-btn {
@@ -120,14 +120,14 @@
   font: inherit;
   font-size: 0.82rem;
   font-weight: 600;
-  color: var(--color-forest, #1b3a2f);
+  color: var(--color-forest, var(--color-forest));
   text-decoration: underline;
   text-underline-offset: 3px;
   cursor: pointer;
 }
 
 .rb-link-btn:hover {
-  color: var(--color-brass, #a47b4c);
+  color: var(--color-brass, var(--color-brass));
 }
 
 .rb-link-btn--danger {
@@ -151,30 +151,30 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   white-space: nowrap;
-  background-color: var(--color-ivory, #f1ebde);
-  color: var(--color-forest-dark, #12281f);
+  background-color: var(--color-ivory, var(--color-ivory));
+  color: var(--color-forest-dark, var(--color-forest-dark));
 }
 
 .rb-badge--default,
 .rb-badge--confirmed,
 .rb-badge--processing {
-  background-color: var(--color-sage, #dce3d4);
+  background-color: var(--color-sage, var(--color-sage));
 }
 
 .rb-badge--pending {
-  background-color: #f3e6cf;
+  background-color: var(--h-f3e6cf);
   color: #7a5a2e;
 }
 
 .rb-badge--shipped,
 .rb-badge--delivered {
-  background-color: var(--color-forest, #1b3a2f);
+  background-color: var(--color-forest, var(--color-forest));
   color: var(--color-white, #fff);
 }
 
 .rb-badge--cancelled,
 .rb-badge--refunded {
-  background-color: #f1dcd5;
+  background-color: var(--h-f1dcd5);
   color: #8a4434;
 }
 
@@ -184,7 +184,7 @@
   font-style: normal;
   font-size: 0.88rem;
   line-height: 1.6;
-  color: var(--color-ink, #232320);
+  color: var(--color-ink, var(--color-ink));
 }
 
 .rb-address-grid {
@@ -202,13 +202,13 @@
 .rb-address-card {
   position: relative;
   padding: 1.1rem 1.25rem;
-  border: 1px solid var(--color-border, rgba(35, 35, 32, 0.1));
+  border: 1px solid var(--color-border, rgb(var(--ink-rgb) / 0.1));
   border-radius: var(--radius-md, 10px);
   background-color: var(--color-white, #fff);
 }
 
 .rb-address-card.is-default {
-  border-color: var(--color-brass-light, #c7a06b);
+  border-color: var(--color-brass-light, var(--color-brass-light));
 }
 
 .rb-address-card .rb-badge {
@@ -226,7 +226,7 @@
   margin-top: 1.25rem;
   padding: 1.25rem;
   border-radius: var(--radius-md, 10px);
-  background-color: var(--color-ivory-soft, #f8f4eb);
+  background-color: var(--color-ivory-soft, var(--color-ivory-soft));
 }
 
 .rb-address-form__heading {
@@ -234,7 +234,7 @@
   font-family: var(--font-display, "Instrument Serif", Georgia, serif);
   font-size: 1.35rem;
   font-weight: 400;
-  color: var(--color-ink, #232320);
+  color: var(--color-ink, var(--color-ink));
 }
 
 /* ---------- Product lines and totals (checkout + orders) ---------- */
@@ -245,7 +245,7 @@
   gap: 0.9rem;
   align-items: start;
   padding-block: 1rem;
-  border-bottom: 1px solid var(--color-border, rgba(35, 35, 32, 0.1));
+  border-bottom: 1px solid var(--color-border, rgb(var(--ink-rgb) / 0.1));
 }
 
 @media (min-width: 640px) {
@@ -264,7 +264,7 @@
   height: auto;
   object-fit: cover;
   border-radius: var(--radius-sm, 4px);
-  background-color: var(--color-ivory, #f1ebde);
+  background-color: var(--color-ivory, var(--color-ivory));
 }
 
 .rb-line__name {
@@ -272,7 +272,7 @@
   font-weight: 600;
   font-size: 0.92rem;
   line-height: 1.35;
-  color: var(--color-ink, #232320);
+  color: var(--color-ink, var(--color-ink));
 }
 
 .rb-line__options {
@@ -281,18 +281,18 @@
   gap: 0.15rem 0.9rem;
   font-size: 0.78rem;
   line-height: 1.5;
-  color: rgba(35, 35, 32, 0.65);
+  color: rgb(var(--ink-rgb) / 0.65);
 }
 
 .rb-line__options strong {
   font-weight: 600;
-  color: var(--color-ink, #232320);
+  color: var(--color-ink, var(--color-ink));
 }
 
 .rb-line__meta {
   margin: 0.4rem 0 0;
   font-size: 0.8rem;
-  color: rgba(35, 35, 32, 0.65);
+  color: rgb(var(--ink-rgb) / 0.65);
 }
 
 .rb-line__total {
@@ -300,13 +300,13 @@
   font-weight: 600;
   font-size: 0.92rem;
   white-space: nowrap;
-  color: var(--color-forest-dark, #12281f);
+  color: var(--color-forest-dark, var(--color-forest-dark));
 }
 
 .rb-totals {
   margin-top: 1rem;
   padding-top: 0.75rem;
-  border-top: 1px solid var(--color-border, rgba(35, 35, 32, 0.1));
+  border-top: 1px solid var(--color-border, rgb(var(--ink-rgb) / 0.1));
 }
 
 .rb-totals__row {
@@ -320,10 +320,10 @@
 .rb-totals__row--total {
   margin-top: 0.35rem;
   padding-top: 0.6rem;
-  border-top: 1px solid var(--color-border, rgba(35, 35, 32, 0.1));
+  border-top: 1px solid var(--color-border, rgb(var(--ink-rgb) / 0.1));
   font-weight: 700;
   font-size: 1rem;
-  color: var(--color-forest-dark, #12281f);
+  color: var(--color-forest-dark, var(--color-forest-dark));
 }
 
 /* ---------- One order (confirmation + My orders) ---------- */
@@ -335,7 +335,7 @@
   margin: 0 0 1.5rem;
   padding: 1rem 1.25rem;
   border-radius: var(--radius-md, 10px);
-  background-color: var(--color-ivory-soft, #f8f4eb);
+  background-color: var(--color-ivory-soft, var(--color-ivory-soft));
 }
 
 @media (min-width: 768px) {
@@ -350,14 +350,14 @@
   font-size: 0.66rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--color-brass, #a47b4c);
+  color: var(--color-brass, var(--color-brass));
 }
 
 .rb-order__facts dd {
   margin: 0;
   font-size: 0.9rem;
   font-weight: 600;
-  color: var(--color-ink, #232320);
+  color: var(--color-ink, var(--color-ink));
   overflow-wrap: anywhere;
 }
 
@@ -379,7 +379,7 @@
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--color-forest-dark, #12281f);
+  color: var(--color-forest-dark, var(--color-forest-dark));
 }
 
 .rb-order__side .rb-order__subheading:not(:first-child) {
@@ -412,7 +412,7 @@
   gap: 0.6rem 1rem;
   align-items: center;
   padding: 1rem 1.25rem;
-  border: 1px solid var(--color-border, rgba(35, 35, 32, 0.1));
+  border: 1px solid var(--color-border, rgb(var(--ink-rgb) / 0.1));
   border-radius: var(--radius-md, 10px);
   background-color: var(--color-white, #fff);
 }
@@ -426,13 +426,13 @@
 .rb-order-row__number {
   margin: 0;
   font-weight: 700;
-  color: var(--color-ink, #232320);
+  color: var(--color-ink, var(--color-ink));
 }
 
 .rb-order-row__date {
   margin: 0.15rem 0 0;
   font-size: 0.8rem;
-  color: rgba(35, 35, 32, 0.6);
+  color: rgb(var(--ink-rgb) / 0.6);
 }
 
 .rb-order-row__total {
@@ -450,7 +450,7 @@
    ========================================================= */
 
 .account-dash {
-  background-color: var(--color-ivory-soft, #f8f4eb);
+  background-color: var(--color-ivory-soft, var(--color-ivory-soft));
   padding-block: 3rem 4rem;
 }
 
@@ -470,7 +470,7 @@
   font-weight: 400;
   font-size: clamp(1.8rem, 4vw, 2.4rem);
   line-height: 1.15;
-  color: var(--color-ink, #232320);
+  color: var(--color-ink, var(--color-ink));
 }
 
 .account-dash__tabs {
@@ -486,29 +486,29 @@
   flex: 0 0 auto;
   height: 42px;
   padding-inline: 1.1rem;
-  border: 1px solid var(--color-border, rgba(35, 35, 32, 0.1));
+  border: 1px solid var(--color-border, rgb(var(--ink-rgb) / 0.1));
   border-radius: 999px;
   background-color: var(--color-white, #fff);
   font: inherit;
   font-size: 0.85rem;
   font-weight: 600;
-  color: var(--color-forest-dark, #12281f);
+  color: var(--color-forest-dark, var(--color-forest-dark));
   cursor: pointer;
   transition: background-color 0.2s var(--ease, ease), color 0.2s var(--ease, ease), border-color 0.2s var(--ease, ease);
 }
 
 .account-dash__tab:hover {
-  border-color: var(--color-forest, #1b3a2f);
+  border-color: var(--color-forest, var(--color-forest));
 }
 
 .account-dash__tab.is-active {
-  background-color: var(--color-forest, #1b3a2f);
-  border-color: var(--color-forest, #1b3a2f);
+  background-color: var(--color-forest, var(--color-forest));
+  border-color: var(--color-forest, var(--color-forest));
   color: var(--color-white, #fff);
 }
 
 .account-dash__tab:focus-visible {
-  outline: 2px solid var(--color-brass, #a47b4c);
+  outline: 2px solid var(--color-brass, var(--color-brass));
   outline-offset: 2px;
 }
 
@@ -526,7 +526,7 @@
   padding: 1.5rem 1.25rem;
   border-radius: var(--radius-lg, 20px);
   background-color: var(--color-white, #fff);
-  box-shadow: var(--shadow-sm, 0 2px 10px rgba(27, 58, 47, 0.08));
+  box-shadow: var(--shadow-sm, 0 2px 10px rgb(var(--forest-rgb) / 0.08));
 }
 
 @media (min-width: 640px) {
@@ -540,7 +540,7 @@
   font-family: var(--font-display, "Instrument Serif", Georgia, serif);
   font-weight: 400;
   font-size: 1.5rem;
-  color: var(--color-ink, #232320);
+  color: var(--color-ink, var(--color-ink));
 }
 
 .account-dash__subheading:focus {
@@ -562,7 +562,7 @@
   margin: 0.9rem 0 0;
   font-size: 0.86rem;
   line-height: 1.5;
-  color: var(--color-forest, #1b3a2f);
+  color: var(--color-forest, var(--color-forest));
 }
 
 .account-dash__message.is-error,
@@ -575,7 +575,7 @@
 .account-dash__empty {
   margin: 0 0 1rem;
   font-size: 0.9rem;
-  color: rgba(35, 35, 32, 0.65);
+  color: rgb(var(--ink-rgb) / 0.65);
 }
 
 /* =========================================================
@@ -586,20 +586,20 @@
   margin: 0 0 1.25rem;
   padding: 0.9rem 1.1rem;
   border-radius: var(--radius-md, 10px);
-  background-color: var(--color-ivory, #f1ebde);
+  background-color: var(--color-ivory, var(--color-ivory));
   font-size: 0.88rem;
   line-height: 1.55;
-  color: var(--color-ink, #232320);
+  color: var(--color-ink, var(--color-ink));
 }
 
 .ck-notice--error {
-  background-color: #f6e3dc;
+  background-color: var(--h-f6e3dc);
   color: #7f3b2c;
 }
 
 .ck-notice--info {
-  background-color: var(--color-sage, #dce3d4);
-  color: var(--color-forest-dark, #12281f);
+  background-color: var(--color-sage, var(--color-sage));
+  color: var(--color-forest-dark, var(--color-forest-dark));
 }
 
 .ck-panel {
@@ -607,7 +607,7 @@
   padding: 2rem 1.5rem;
   border-radius: var(--radius-lg, 20px);
   background-color: var(--color-white, #fff);
-  box-shadow: var(--shadow-sm, 0 2px 10px rgba(27, 58, 47, 0.08));
+  box-shadow: var(--shadow-sm, 0 2px 10px rgb(var(--forest-rgb) / 0.08));
 }
 
 .ck-panel__heading {
@@ -615,13 +615,13 @@
   font-family: var(--font-display, "Instrument Serif", Georgia, serif);
   font-weight: 400;
   font-size: 1.7rem;
-  color: var(--color-ink, #232320);
+  color: var(--color-ink, var(--color-ink));
 }
 
 .ck-panel p {
   font-size: 0.92rem;
   line-height: 1.6;
-  color: rgba(35, 35, 32, 0.75);
+  color: rgb(var(--ink-rgb) / 0.75);
 }
 
 .ck-panel__actions,
@@ -660,7 +660,7 @@
   padding: 1.5rem 1.25rem;
   border-radius: var(--radius-lg, 20px);
   background-color: var(--color-white, #fff);
-  box-shadow: var(--shadow-sm, 0 2px 10px rgba(27, 58, 47, 0.08));
+  box-shadow: var(--shadow-sm, 0 2px 10px rgb(var(--forest-rgb) / 0.08));
 }
 
 @media (min-width: 640px) {
@@ -677,7 +677,7 @@
   font-family: var(--font-display, "Instrument Serif", Georgia, serif);
   font-weight: 400;
   font-size: 1.5rem;
-  color: var(--color-ink, #232320);
+  color: var(--color-ink, var(--color-ink));
 }
 
 .ck-step__num {
@@ -687,7 +687,7 @@
   width: 30px;
   height: 30px;
   border-radius: 999px;
-  background-color: var(--color-forest, #1b3a2f);
+  background-color: var(--color-forest, var(--color-forest));
   color: var(--color-white, #fff);
   font-family: var(--font-mono, "IBM Plex Mono", monospace);
   font-size: 0.8rem;
@@ -710,19 +710,19 @@
   gap: 0.75rem;
   align-items: flex-start;
   padding: 1rem 1.1rem;
-  border: 1px solid var(--color-border, rgba(35, 35, 32, 0.1));
+  border: 1px solid var(--color-border, rgb(var(--ink-rgb) / 0.1));
   border-radius: var(--radius-md, 10px);
   cursor: pointer;
   transition: border-color 0.2s var(--ease, ease), box-shadow 0.2s var(--ease, ease);
 }
 
 .ck-address:hover {
-  border-color: var(--color-brass-light, #c7a06b);
+  border-color: var(--color-brass-light, var(--color-brass-light));
 }
 
 .ck-address.is-selected {
-  border-color: var(--color-forest, #1b3a2f);
-  box-shadow: 0 0 0 1px var(--color-forest, #1b3a2f);
+  border-color: var(--color-forest, var(--color-forest));
+  box-shadow: 0 0 0 1px var(--color-forest, var(--color-forest));
 }
 
 .ck-address input {
@@ -730,7 +730,7 @@
   width: 18px;
   height: 18px;
   margin-top: 0.15rem;
-  accent-color: var(--color-forest, #1b3a2f);
+  accent-color: var(--color-forest, var(--color-forest));
 }
 
 .ck-address__body .rb-badge {
@@ -740,23 +740,23 @@
 .ck-muted {
   margin: 0;
   font-size: 0.88rem;
-  color: rgba(35, 35, 32, 0.65);
+  color: rgb(var(--ink-rgb) / 0.65);
 }
 
 .ck-shipping {
   margin: 0;
   font-size: 0.92rem;
-  color: var(--color-ink, #232320);
+  color: var(--color-ink, var(--color-ink));
 }
 
 .ck-local-only {
   margin-top: 1rem;
   padding: 0.9rem 1.1rem;
   border-radius: var(--radius-md, 10px);
-  background-color: #f3e6cf;
+  background-color: var(--h-f3e6cf);
   font-size: 0.85rem;
   line-height: 1.55;
-  color: #6a4c24;
+  color: var(--h-6a4c24);
 }
 
 .ck-local-only p {
@@ -770,7 +770,7 @@
 .ck-summary__address {
   margin-top: 1rem;
   padding-top: 1rem;
-  border-top: 1px solid var(--color-border, rgba(35, 35, 32, 0.1));
+  border-top: 1px solid var(--color-border, rgb(var(--ink-rgb) / 0.1));
 }
 
 .ck-summary__label {
@@ -779,7 +779,7 @@
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--color-forest-dark, #12281f);
+  color: var(--color-forest-dark, var(--color-forest-dark));
 }
 
 .ck-summary__none {
@@ -811,7 +811,7 @@
   font-weight: 400;
   font-size: clamp(1.7rem, 4vw, 2.3rem);
   line-height: 1.15;
-  color: var(--color-ink, #232320);
+  color: var(--color-ink, var(--color-ink));
 }
 
 .ck-confirmation__heading:focus {
@@ -825,7 +825,7 @@
 .rb-reviews {
   margin-top: 3rem;
   padding-top: 2.5rem;
-  border-top: 1px solid var(--color-border, rgba(35, 35, 32, 0.1));
+  border-top: 1px solid var(--color-border, rgb(var(--ink-rgb) / 0.1));
 }
 
 .rb-reviews__head {
@@ -843,18 +843,18 @@
   font-weight: 400;
   font-size: clamp(1.7rem, 4vw, 2.2rem);
   line-height: 1.15;
-  color: var(--color-ink, #232320);
+  color: var(--color-ink, var(--color-ink));
 }
 
 .rb-reviews__summary {
   margin: 0;
   font-size: 0.92rem;
-  color: var(--color-ink, #232320);
+  color: var(--color-ink, var(--color-ink));
 }
 
 .rb-reviews__summary-stars,
 .rb-review__stars {
-  color: var(--color-brass, #a47b4c);
+  color: var(--color-brass, var(--color-brass));
   letter-spacing: 0.08em;
 }
 
@@ -872,18 +872,18 @@
 .rb-reviews__empty {
   margin: 0;
   font-size: 0.92rem;
-  color: rgba(35, 35, 32, 0.65);
+  color: rgb(var(--ink-rgb) / 0.65);
 }
 
 .rb-review {
   padding: 1.25rem;
-  border: 1px solid var(--color-border, rgba(35, 35, 32, 0.1));
+  border: 1px solid var(--color-border, rgb(var(--ink-rgb) / 0.1));
   border-radius: var(--radius-md, 10px);
   background-color: var(--color-white, #fff);
 }
 
 .rb-review.is-mine {
-  border-color: var(--color-brass-light, #c7a06b);
+  border-color: var(--color-brass-light, var(--color-brass-light));
 }
 
 .rb-review__top {
@@ -897,25 +897,25 @@
 
 .rb-review__author {
   font-weight: 600;
-  color: var(--color-ink, #232320);
+  color: var(--color-ink, var(--color-ink));
 }
 
 .rb-review__date {
-  color: rgba(35, 35, 32, 0.55);
+  color: rgb(var(--ink-rgb) / 0.55);
 }
 
 .rb-review__title {
   margin: 0 0 0.35rem;
   font-size: 0.98rem;
   font-weight: 700;
-  color: var(--color-ink, #232320);
+  color: var(--color-ink, var(--color-ink));
 }
 
 .rb-review__body {
   margin: 0;
   font-size: 0.9rem;
   line-height: 1.65;
-  color: rgba(35, 35, 32, 0.8);
+  color: rgb(var(--ink-rgb) / 0.8);
   white-space: pre-line;
   overflow-wrap: anywhere;
 }
@@ -928,7 +928,7 @@
   margin-top: 1.5rem;
   padding: 1.25rem;
   border-radius: var(--radius-md, 10px);
-  background-color: var(--color-ivory-soft, #f8f4eb);
+  background-color: var(--color-ivory-soft, var(--color-ivory-soft));
 }
 
 .rb-reviews__mine-head {
@@ -943,13 +943,13 @@
   margin: 0;
   font-size: 1rem;
   font-weight: 700;
-  color: var(--color-ink, #232320);
+  color: var(--color-ink, var(--color-ink));
 }
 
 .rb-reviews__mine-note {
   margin: 0 0 0.75rem;
   font-size: 0.82rem;
-  color: rgba(35, 35, 32, 0.65);
+  color: rgb(var(--ink-rgb) / 0.65);
 }
 
 .rb-reviews__mine-actions {
@@ -966,11 +966,11 @@
 .rb-reviews__login {
   margin: 0;
   font-size: 0.9rem;
-  color: rgba(35, 35, 32, 0.75);
+  color: rgb(var(--ink-rgb) / 0.75);
 }
 
 .rb-reviews__login a {
-  color: var(--color-forest, #1b3a2f);
+  color: var(--color-forest, var(--color-forest));
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -982,7 +982,7 @@
   max-width: 40rem;
   padding: 1.25rem;
   border-radius: var(--radius-md, 10px);
-  background-color: var(--color-ivory-soft, #f8f4eb);
+  background-color: var(--color-ivory-soft, var(--color-ivory-soft));
 }
 
 .rb-review-form__heading {
@@ -990,7 +990,7 @@
   font-family: var(--font-display, "Instrument Serif", Georgia, serif);
   font-weight: 400;
   font-size: 1.4rem;
-  color: var(--color-ink, #232320);
+  color: var(--color-ink, var(--color-ink));
 }
 
 .rb-review-form__actions {
@@ -1016,7 +1016,7 @@
 .rb-stars-input label {
   font-size: 1.7rem;
   line-height: 1;
-  color: rgba(35, 35, 32, 0.2);
+  color: rgb(var(--ink-rgb) / 0.2);
   cursor: pointer;
   transition: color 0.15s ease;
 }
@@ -1024,11 +1024,11 @@
 .rb-stars-input input:checked ~ label,
 .rb-stars-input label:hover,
 .rb-stars-input label:hover ~ label {
-  color: var(--color-brass, #a47b4c);
+  color: var(--color-brass, var(--color-brass));
 }
 
 .rb-stars-input input:focus-visible + label {
-  outline: 2px solid var(--color-brass, #a47b4c);
+  outline: 2px solid var(--color-brass, var(--color-brass));
   outline-offset: 2px;
   border-radius: 2px;
 }
@@ -1037,7 +1037,7 @@
    these keep the checkout complete on its own (same tokens). */
 .ck-section {
   padding-block: 2rem 4rem;
-  background-color: var(--color-ivory-soft, #f8f4eb);
+  background-color: var(--color-ivory-soft, var(--color-ivory-soft));
 }
 
 .ck-section .cart-breadcrumb {
@@ -1046,7 +1046,7 @@
   gap: 0.4rem;
   margin-bottom: 0.75rem;
   font-size: 0.8rem;
-  color: rgba(35, 35, 32, 0.6);
+  color: rgb(var(--ink-rgb) / 0.6);
 }
 
 .ck-section .cart-heading {
@@ -1055,7 +1055,7 @@
   font-weight: 400;
   font-size: clamp(2rem, 5vw, 2.8rem);
   line-height: 1.1;
-  color: var(--color-ink, #232320);
+  color: var(--color-ink, var(--color-ink));
 }
 
 .ck-section .cart-status:empty {
@@ -1066,7 +1066,7 @@
   padding: 1.5rem 1.25rem;
   border-radius: var(--radius-lg, 20px);
   background-color: var(--color-white, #fff);
-  box-shadow: var(--shadow-sm, 0 2px 10px rgba(27, 58, 47, 0.08));
+  box-shadow: var(--shadow-sm, 0 2px 10px rgb(var(--forest-rgb) / 0.08));
 }
 
 .ck-summary .cart-summary__heading {
@@ -1074,7 +1074,7 @@
   font-family: var(--font-display, "Instrument Serif", Georgia, serif);
   font-weight: 400;
   font-size: 1.5rem;
-  color: var(--color-ink, #232320);
+  color: var(--color-ink, var(--color-ink));
 }
 
 .ck-summary .cart-summary__row {
@@ -1088,17 +1088,17 @@
 .ck-summary .cart-summary__row--total {
   margin-top: 0.4rem;
   padding-top: 0.75rem;
-  border-top: 1px solid var(--color-border, rgba(35, 35, 32, 0.1));
+  border-top: 1px solid var(--color-border, rgb(var(--ink-rgb) / 0.1));
   font-weight: 700;
   font-size: 1.05rem;
-  color: var(--color-forest-dark, #12281f);
+  color: var(--color-forest-dark, var(--color-forest-dark));
 }
 
 .ck-summary .cart-summary__note {
   margin: 1rem 0;
   font-size: 0.8rem;
   line-height: 1.55;
-  color: rgba(35, 35, 32, 0.65);
+  color: rgb(var(--ink-rgb) / 0.65);
 }
 
 .ck-summary .cart-continue-link {
@@ -1106,7 +1106,7 @@
   margin-top: 0.9rem;
   text-align: center;
   font-size: 0.85rem;
-  color: var(--color-forest, #1b3a2f);
+  color: var(--color-forest, var(--color-forest));
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -1115,9 +1115,9 @@
 .ck-next-steps {
   margin: 1.5rem 0 0;
   padding: 1.1rem 1.25rem;
-  border: 1px solid rgba(35, 35, 32, 0.1);
+  border: 1px solid rgb(var(--ink-rgb) / 0.1);
   border-radius: 12px;
-  background: #faf7f0;
+  background: var(--h-faf7f0);
 }
 
 .ck-next-steps h3 {
@@ -1149,10 +1149,10 @@
 }
 
 .rb-badge--pay-paid {
-  background-color: var(--color-sage, #dce3d4);
+  background-color: var(--color-sage, var(--color-sage));
 }
 
 .rb-badge--pay-refunded {
-  background-color: #f1dcd5;
+  background-color: var(--h-f1dcd5);
   color: #8a4434;
 }

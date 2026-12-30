@@ -40,7 +40,7 @@
 .rd2-hero__overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(18, 40, 31, 0.52) 0%, rgba(18, 40, 31, 0.4) 45%, rgba(18, 40, 31, 0.6) 100%);
+  background: linear-gradient(180deg, rgb(var(--forest-dark-rgb) / 0.52) 0%, rgb(var(--forest-dark-rgb) / 0.4) 45%, rgb(var(--forest-dark-rgb) / 0.6) 100%);
   z-index: 1;
 }
 
@@ -61,6 +61,23 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  position: relative;
+  isolation: isolate;
+}
+
+/* Soft scrim behind the text block only, so the image stays visible at the edges */
+.rd2-hero__content::before {
+  content: "";
+  position: absolute;
+  inset: -3rem -5rem;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(closest-side, rgb(var(--forest-dark-rgb) / 0.97), rgb(var(--forest-dark-rgb) / 0));
+}
+
+/* Hero outline button gets a soft dark fill so its label stays readable */
+.rd2-hero .btn--outline {
+  background-color: rgb(var(--forest-dark-rgb) / 0.45);
 }
 
 .rd2-hero__heading {
@@ -81,7 +98,7 @@
   max-width: 32rem;
   font-size: 0.95rem;
   line-height: 1.6;
-  color: rgba(248, 244, 235, 0.9);
+  color: rgb(var(--ivory-soft-rgb) / 0.9);
 }
 
 .rd2-hero__ctas {
@@ -118,7 +135,7 @@
   margin-top: 1rem;
   font-size: 1rem;
   line-height: 1.7;
-  color: rgba(35, 35, 32, 0.72);
+  color: rgb(var(--ink-rgb) / 0.72);
 }
 
 /* ---- Toolbar row ---- */
@@ -136,7 +153,7 @@
 .rd2-toolbar-row__count {
   font-family: var(--font-mono);
   font-size: 0.8rem;
-  color: rgba(35, 35, 32, 0.6);
+  color: rgb(var(--ink-rgb) / 0.6);
 }
 
 .rd2-toolbar-row__right {
@@ -202,7 +219,7 @@
 .rd2-process__intro {
   margin-top: 0.6rem;
   font-size: 0.9375rem;
-  color: rgba(35, 35, 32, 0.65);
+  color: rgb(var(--ink-rgb) / 0.65);
   max-width: 40rem;
 }
 
@@ -237,7 +254,7 @@
 .rd2-process__number {
   font-family: var(--font-mono);
   font-size: 0.75rem;
-  color: rgba(164, 123, 76, 0.6);
+  color: rgb(var(--brass-rgb) / 0.6);
 }
 
 .rd2-process__step h3 {
@@ -251,7 +268,7 @@
   margin-top: 0.5rem;
   font-size: 0.85rem;
   line-height: 1.55;
-  color: rgba(35, 35, 32, 0.65);
+  color: rgb(var(--ink-rgb) / 0.65);
 }
 
 .rd2-process__prepare {
@@ -282,7 +299,7 @@
   padding-left: 1.25rem;
   font-size: 0.875rem;
   line-height: 1.5;
-  color: rgba(35, 35, 32, 0.7);
+  color: rgb(var(--ink-rgb) / 0.7);
 }
 
 .rd2-process__prepare li::before {
@@ -327,7 +344,7 @@
   font-size: 0.68rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: rgba(35, 35, 32, 0.55);
+  color: rgb(var(--ink-rgb) / 0.55);
   background-color: var(--color-ivory-soft);
 }
 
@@ -343,7 +360,7 @@
 .rd2-dimensions__note {
   margin-top: 1rem;
   font-size: 0.8rem;
-  color: rgba(35, 35, 32, 0.55);
+  color: rgb(var(--ink-rgb) / 0.55);
 }
 
 /* ---- SEO content ---- */
@@ -365,7 +382,7 @@
   margin-top: 1.1rem;
   font-size: 0.9375rem;
   line-height: 1.75;
-  color: rgba(35, 35, 32, 0.72);
+  color: rgb(var(--ink-rgb) / 0.72);
 }
 
 /* ---- FAQ ---- */
@@ -423,7 +440,7 @@
   padding-bottom: 1.1rem;
   font-size: 0.875rem;
   line-height: 1.6;
-  color: rgba(35, 35, 32, 0.68);
+  color: rgb(var(--ink-rgb) / 0.68);
 }
 
 /* ---- Detail view ---- */
@@ -433,7 +450,7 @@
   gap: 0.5rem;
   padding-block: 1.25rem;
   font-size: 0.8rem;
-  color: rgba(35, 35, 32, 0.55);
+  color: rgb(var(--ink-rgb) / 0.55);
 }
 
 .rd2-detail__breadcrumb a {
@@ -553,7 +570,7 @@
   margin-top: 0.85rem;
   padding: 0.5rem 0.9rem;
   border-radius: 999px;
-  background-color: rgba(164, 123, 76, 0.14);
+  background-color: rgb(var(--brass-rgb) / 0.14);
   color: var(--color-brass);
   font-size: 0.78rem;
   font-weight: 700;
@@ -563,7 +580,7 @@
   margin-top: 1rem;
   font-size: 0.9rem;
   line-height: 1.65;
-  color: rgba(35, 35, 32, 0.72);
+  color: rgb(var(--ink-rgb) / 0.72);
 }
 
 .rd2-detail__section-label {
@@ -571,7 +588,7 @@
   font-size: 0.68rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: rgba(35, 35, 32, 0.55);
+  color: rgb(var(--ink-rgb) / 0.55);
   margin-bottom: 0.6rem;
 }
 
@@ -651,7 +668,7 @@
 .rd2-option-sub {
   font-weight: 400;
   font-size: 0.78rem;
-  color: rgba(35, 35, 32, 0.55);
+  color: rgb(var(--ink-rgb) / 0.55);
 }
 
 .rd2-option-message {
@@ -694,7 +711,7 @@
   font-size: 0.68rem;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: rgba(35, 35, 32, 0.6);
+  color: rgb(var(--ink-rgb) / 0.6);
 }
 
 .rd2-delay-date-wrap input[type="date"] {
@@ -731,7 +748,7 @@
 
 .rd2-fabric-swatch[aria-pressed="true"] .rd2-fabric-swatch__ring {
   border-color: var(--color-brass);
-  box-shadow: 0 0 0 2px rgba(164, 123, 76, 0.2);
+  box-shadow: 0 0 0 2px rgb(var(--brass-rgb) / 0.2);
 }
 
 .rd2-fabric-swatch__check {
@@ -741,7 +758,7 @@
   width: 22px;
   height: 22px;
   border-radius: 999px;
-  background-color: rgba(18, 40, 31, 0.72);
+  background-color: rgb(var(--forest-dark-rgb) / 0.72);
   color: #ffffff;
   display: flex;
   align-items: center;
@@ -782,7 +799,7 @@
   padding-left: 1.15rem;
   font-size: 0.85rem;
   line-height: 1.5;
-  color: rgba(35, 35, 32, 0.75);
+  color: rgb(var(--ink-rgb) / 0.75);
 }
 
 .rd2-list li::before {
@@ -869,7 +886,7 @@
 
 .rd2-detail__delivery-info li {
   font-size: 0.8125rem;
-  color: rgba(35, 35, 32, 0.7);
+  color: rgb(var(--ink-rgb) / 0.7);
 }
 
 .rd2-detail__related {
@@ -900,7 +917,7 @@
   margin-top: 1rem;
   font-size: 0.9375rem;
   line-height: 1.65;
-  color: rgba(35, 35, 32, 0.68);
+  color: rgb(var(--ink-rgb) / 0.68);
 }
 
 .rd2-not-found__inner .btn {
@@ -951,7 +968,7 @@
   position: fixed;
   inset: 0;
   z-index: 900;
-  background-color: rgba(18, 40, 31, 0.92);
+  background-color: rgb(var(--forest-dark-rgb) / 0.92);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1003,7 +1020,7 @@
   font-size: 0.72rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: rgba(35, 35, 32, 0.4);
+  color: rgb(var(--ink-rgb) / 0.4);
 }
 
 .so-image-placeholder--large {
@@ -1015,7 +1032,7 @@
 .product-card__no-reviews {
   font-size: 0.75rem;
   font-style: italic;
-  color: rgba(35, 35, 32, 0.4);
+  color: rgb(var(--ink-rgb) / 0.4);
 }
 /* =====================================================================
    PASTE THIS AT THE VERY END OF rapid-delivery-beds.css
@@ -1046,6 +1063,7 @@
   }
 
   .rd2-hero__overlay {
-    background: linear-gradient(180deg, rgba(18, 40, 31, 0.32) 0%, rgba(18, 40, 31, 0.2) 45%, rgba(18, 40, 31, 0.4) 100%);
+    background: linear-gradient(rgb(var(--forest-dark-rgb) / 0.4), rgb(var(--forest-dark-rgb) / 0.4)),
+      linear-gradient(180deg, rgb(var(--forest-dark-rgb) / 0.32) 0%, rgb(var(--forest-dark-rgb) / 0.2) 45%, rgb(var(--forest-dark-rgb) / 0.4) 100%);
   }
 }

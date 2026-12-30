@@ -35,7 +35,7 @@
     // the strip always wins; it only fills in on pages whose CSS has no
     // strip styles (e.g. cart, checkout, delivery, FAQs).
     var base =
-      ":where(.trust-bar){background-color:var(--color-ivory,#f1ebde);border-bottom:1px solid var(--color-border,rgba(35,35,32,.1))}" +
+      ":where(.trust-bar){background-color:var(--color-ivory,#f1ebde);border-bottom:1px solid var(--color-border,rgb(var(--ink-rgb) / .1))}" +
       ":where(.trust-bar__list){display:flex;align-items:center;justify-content:flex-start;gap:1.5rem;" +
         "padding-block:.9rem;margin:0;list-style:none;overflow-x:auto;scrollbar-width:none}" +
       ":where(.trust-bar__item){display:flex;align-items:center;gap:.55rem;font-size:.8rem;" +
@@ -44,7 +44,7 @@
       ":where(.trust-bar__item--rating){gap:.6rem}" +
       ":where(.trust-bar__stars){display:inline-flex;align-items:center;gap:1px;color:var(--color-brass,#a47b4c);flex-shrink:0}" +
       ":where(.trust-bar__label){display:inline-flex;align-items:baseline;gap:.35rem;font-weight:600}" +
-      ":where(.trust-bar__divider){width:1px;height:16px;background-color:var(--color-border,rgba(35,35,32,.1));flex-shrink:0}" +
+      ":where(.trust-bar__divider){width:1px;height:16px;background-color:var(--color-border,rgb(var(--ink-rgb) / .1));flex-shrink:0}" +
       "@media (max-width:1023px){:where(.trust-bar__divider){display:none}}";
     var css = base +
       ".trust-bar.is-marquee{overflow:hidden}" +
@@ -58,7 +58,7 @@
       "@media (min-width:1024px){" +
         ".trust-bar.is-marquee .trust-bar__list{gap:2.5rem;padding-right:2.5rem}" +
         ".trust-bar.is-marquee .trust-bar__list::after{content:\"\";width:1px;height:16px;" +
-          "background-color:var(--color-border,rgba(35,35,32,.14));flex-shrink:0}" +
+          "background-color:var(--color-border,rgb(var(--ink-rgb) / .14));flex-shrink:0}" +
       "}" +
       "@media (hover:hover){.trust-bar.is-marquee:hover .trust-bar__track{animation-play-state:paused}}" +
       "@keyframes rbTrustMarquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}" +

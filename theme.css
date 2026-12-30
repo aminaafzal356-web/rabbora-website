@@ -1,0 +1,555 @@
+/* ==========================================================================
+   Rabbora Living – global theme system
+   Themes are applied with html[data-theme="…"] on the <html> element.
+   Emerald Gold is the default. Its values are identical to the original
+   literal colours, so the default look does not change.
+   Load this file LAST in <head> on every public page so it can override the
+   tokens defined in style.css and page stylesheets.
+
+   Colour tokens in this file:
+   - --color-*   brand tokens (already used across the site)
+   - --c-*       extra neutral/tint tokens
+   - --h-*       one-off hex literals from the original CSS (value per theme)
+   - --r-*-rgb   one-off rgba() triplets (value per theme)
+   - --*-rgb     RGB triplets for brand colours (rgba values follow the theme)
+   Semantic colours (error, success, warning, WhatsApp, pure white/black)
+   are intentionally NOT themed.
+   ========================================================================== */
+
+:root {
+  --color-forest: #1b3a2f;
+  --color-forest-dark: #12281f;
+  --color-ivory: #f1ebde;
+  --color-ivory-soft: #f8f4eb;
+  --color-brass: #a47b4c;
+  --color-brass-light: #c7a06b;
+  --color-brass-text: #7f5d33;
+  --color-ink: #232320;
+  --color-clay: #c89482;
+  --color-sage: #dce3d4;
+  --color-white: #ffffff;
+  --color-border: rgba(35, 35, 32, 0.1);
+  --shadow-sm: 0 2px 10px rgba(27, 58, 47, 0.08);
+  --shadow-md: 0 10px 30px rgba(27, 58, 47, 0.12);
+  --shadow-lg: 0 20px 60px rgba(27, 58, 47, 0.18);
+
+  --forest-rgb: 27 58 47;
+  --forest-dark-rgb: 18 40 31;
+  --ivory-rgb: 241 235 222;
+  --ivory-soft-rgb: 248 244 235;
+  --brass-rgb: 164 123 76;
+  --brass-light-rgb: 199 160 107;
+  --ink-rgb: 35 35 32;
+  --clay-rgb: 200 148 130;
+  --sage-rgb: 220 227 212;
+
+  --c-forest-2: #1c3d33;
+  --c-forest-3: #14312b;
+  --c-forest-4: #0c211f;
+  --c-line: #d8d2c4;
+  --c-highlight: #f3ddb0;
+  --c-muted: #6a6657;
+  --c-muted-2: #5d5d57;
+  --c-ink-2: #23231f;
+  --c-cream: #f3e6cf;
+  --c-cream-soft: #fbf7ee;
+  --c-gold: #c9a86c;
+  --c-gold-2: #c4a25e;
+  --c-clay-1: #f6e3dc;
+  --c-clay-2: #f7ebe6;
+  --c-clay-3: #f1dcd5;
+  --c-clay-4: #fdf1ef;
+
+  --h-1c3d33: #1c3d33;
+  --h-14312b: #14312b;
+  --h-0c211f: #0c211f;
+  --h-d8d2c4: #d8d2c4;
+  --h-f3ddb0: #f3ddb0;
+  --h-6a6657: #6a6657;
+  --h-5d5d57: #5d5d57;
+  --h-23231f: #23231f;
+  --h-f3e6cf: #f3e6cf;
+  --h-fbf7ee: #fbf7ee;
+  --h-c9a86c: #c9a86c;
+  --h-c4a25e: #c4a25e;
+  --h-f6e3dc: #f6e3dc;
+  --h-f7ebe6: #f7ebe6;
+  --h-f1dcd5: #f1dcd5;
+  --h-fdf1ef: #fdf1ef;
+  --h-fbeee9: #fbeee9;
+  --h-fbe3d6: #fbe3d6;
+  --h-faf7f0: #faf7f0;
+  --h-f7f3ec: #f7f3ec;
+  --h-f7f3ea: #f7f3ea;
+  --h-f5f2ea: #f5f2ea;
+  --h-f3e6c9: #f3e6c9;
+  --h-f3e3dc: #f3e3dc;
+  --h-f3e0d9: #f3e0d9;
+  --h-eef4ec: #eef4ec;
+  --h-eee9dc: #eee9dc;
+  --h-e7e6e2: #e7e6e2;
+  --h-e6e6e6: #e6e6e6;
+  --h-e4efe7: #e4efe7;
+  --h-dcefe1: #dcefe1;
+  --h-d9d3c7: #d9d3c7;
+  --h-c9c2b2: #c9c2b2;
+  --h-b9b6aa: #b9b6aa;
+  --h-b08d57: #b08d57;
+  --h-6b4a12: #6b4a12;
+  --h-6a4c24: #6a4c24;
+  --h-5b655e: #5b655e;
+  --h-55534d: #55534d;
+  --h-4a4636: #4a4636;
+  --h-444444: #444444;
+  --h-2e4a3b: #2e4a3b;
+  --h-213528: #213528;
+  --h-1f2a24: #1f2a24;
+  --h-163126: #163126;
+  --r-230-190-130-rgb: 230 190 130;
+  --r-146-175-190-rgb: 146 175 190;
+  --r-255-250-235-rgb: 255 250 235;
+  --r-255-235-200-rgb: 255 235 200;
+  --r-255-245-220-rgb: 255 245 220;
+  --r-243-221-176-rgb: 243 221 176;
+  --r-220-235-240-rgb: 220 235 240;
+  --r-90-70-48-rgb: 90 70 48;
+  --r-58-68-82-rgb: 58 68 82;
+  --r-20-30-24-rgb: 20 30 24;
+  --r-31-61-48-rgb: 31 61 48;
+  --r-247-217-163-rgb: 247 217 163;
+  --r-43-38-32-rgb: 43 38 32;
+  --r-29-36-48-rgb: 29 36 48;
+}
+html[data-theme="ivory-champagne"] {
+  --color-forest: #5a4630;
+  --color-forest-dark: #3f3121;
+  --color-ivory: #f5eedf;
+  --color-ivory-soft: #fbf7ee;
+  --color-brass: #8f6f3c;
+  --color-brass-light: #c9a86c;
+  --color-brass-text: #7a5c2d;
+  --color-ink: #2b2620;
+  --color-clay: #b99a78;
+  --color-sage: #ebe2cf;
+  --color-white: #ffffff;
+  --color-border: rgba(43, 38, 32, 0.12);
+  --shadow-sm: 0 2px 10px rgba(90, 70, 48, 0.08);
+  --shadow-md: 0 10px 30px rgba(90, 70, 48, 0.12);
+  --shadow-lg: 0 20px 60px rgba(90, 70, 48, 0.18);
+
+  --forest-rgb: 90 70 48;
+  --forest-dark-rgb: 63 49 33;
+  --ivory-rgb: 245 238 223;
+  --ivory-soft-rgb: 251 247 238;
+  --brass-rgb: 143 111 60;
+  --brass-light-rgb: 201 168 108;
+  --ink-rgb: 43 38 32;
+  --clay-rgb: 185 154 120;
+  --sage-rgb: 235 226 207;
+
+  --c-forest-2: #66523a;
+  --c-forest-3: #4d3c2b;
+  --c-forest-4: #33281c;
+  --c-line: #dccfb6;
+  --c-highlight: #f4e3bf;
+  --c-muted: #6b6250;
+  --c-muted-2: #5d5847;
+  --c-ink-2: #2e2a23;
+  --c-cream: #f5ead3;
+  --c-cream-soft: #fdf9f1;
+  --c-gold: #c9a86c;
+  --c-gold-2: #b8924e;
+  --c-clay-1: #f3e4d6;
+  --c-clay-2: #f7ece0;
+  --c-clay-3: #f0dfcb;
+  --c-clay-4: #fbf3ea;
+
+  --h-1c3d33: #362f23;
+  --h-14312b: #2a251b;
+  --h-0c211f: #1c1811;
+  --h-d8d2c4: #d4cfc9;
+  --h-f3ddb0: #e4d6bf;
+  --h-6a6657: #6a6357;
+  --h-5d5d57: #635c51;
+  --h-23231f: #24221e;
+  --h-f3e6cf: #ebe4d7;
+  --h-fbf7ee: #f8f5f1;
+  --h-c9a86c: #b4a181;
+  --h-c4a25e: #ad9875;
+  --h-f6e3dc: #f0ebe2;
+  --h-f7ebe6: #f3f0ea;
+  --h-f1dcd5: #ebe5db;
+  --h-fdf1ef: #faf7f2;
+  --h-fbeee9: #f7f3ed;
+  --h-fbe3d6: #f3ebde;
+  --h-faf7f0: #f8f6f2;
+  --h-f7f3ec: #f5f2ee;
+  --h-f7f3ea: #f4f1ed;
+  --h-f5f2ea: #f3f0ec;
+  --h-f3e6c9: #eae1d2;
+  --h-f3e3dc: #eee9e1;
+  --h-f3e0d9: #ede8df;
+  --h-eef4ec: #f2f1ee;
+  --h-eee9dc: #eae6e0;
+  --h-e7e6e2: #e7e5e2;
+  --h-e6e6e6: #e9e7e4;
+  --h-e4efe7: #edeae6;
+  --h-dcefe1: #ebe7e0;
+  --h-d9d3c7: #d5d1cb;
+  --h-c9c2b2: #c4bfb7;
+  --h-b9b6aa: #b9b4aa;
+  --h-b08d57: #9c8a6b;
+  --h-6b4a12: #574526;
+  --h-6a4c24: #5a4c34;
+  --h-5b655e: #6a6356;
+  --h-55534d: #595349;
+  --h-4a4636: #46423a;
+  --h-444444: #4b463d;
+  --h-2e4a3b: #443e34;
+  --h-213528: #312c26;
+  --h-1f2a24: #282521;
+  --h-163126: #2b251c;
+  --r-230-190-130-rgb: 208 187 152;
+  --r-146-175-190-rgb: 180 171 156;
+  --r-255-250-235-rgb: 251 246 239;
+  --r-255-235-200-rgb: 243 232 212;
+  --r-255-245-220-rgb: 247 240 228;
+  --r-243-221-176-rgb: 228 214 191;
+  --r-220-235-240-rgb: 235 231 225;
+  --r-90-70-48-rgb: 81 72 57;
+  --r-58-68-82-rgb: 77 72 63;
+  --r-20-30-24-rgb: 28 26 22;
+  --r-31-61-48-rgb: 54 48 38;
+  --r-247-217-163-rgb: 228 211 182;
+  --r-43-38-32-rgb: 41 39 34;
+  --r-29-36-48-rgb: 44 40 33;
+}
+html[data-theme="silver-platinum"] {
+  --color-forest: #3a4452;
+  --color-forest-dark: #222a35;
+  --color-ivory: #eef1f5;
+  --color-ivory-soft: #f8fafc;
+  --color-brass: #66717f;
+  --color-brass-light: #c4a25e;
+  --color-brass-text: #56606e;
+  --color-ink: #1d2430;
+  --color-clay: #a9b4c2;
+  --color-sage: #e2e7ee;
+  --color-white: #ffffff;
+  --color-border: rgba(29, 36, 48, 0.12);
+  --shadow-sm: 0 2px 10px rgba(58, 68, 82, 0.08);
+  --shadow-md: 0 10px 30px rgba(58, 68, 82, 0.12);
+  --shadow-lg: 0 20px 60px rgba(58, 68, 82, 0.18);
+
+  --forest-rgb: 58 68 82;
+  --forest-dark-rgb: 34 42 53;
+  --ivory-rgb: 238 241 245;
+  --ivory-soft-rgb: 248 250 252;
+  --brass-rgb: 102 113 127;
+  --brass-light-rgb: 196 162 94;
+  --ink-rgb: 29 36 48;
+  --clay-rgb: 169 180 194;
+  --sage-rgb: 226 231 238;
+
+  --c-forest-2: #4a5566;
+  --c-forest-3: #323b49;
+  --c-forest-4: #1c2330;
+  --c-line: #d3d9e2;
+  --c-highlight: #e6ebf2;
+  --c-muted: #5f6876;
+  --c-muted-2: #5a6170;
+  --c-ink-2: #1e2531;
+  --c-cream: #e9edf3;
+  --c-cream-soft: #f5f7fa;
+  --c-gold: #b6bfcc;
+  --c-gold-2: #aab4c3;
+  --c-clay-1: #e4e9f0;
+  --c-clay-2: #ebeff5;
+  --c-clay-3: #dde3eb;
+  --c-clay-4: #f3f5f8;
+
+  --h-1c3d33: #282c31;
+  --h-14312b: #1e2227;
+  --h-0c211f: #13161a;
+  --h-d8d2c4: #cbced1;
+  --h-f3ddb0: #c7d0dc;
+  --h-6a6657: #5b6066;
+  --h-5d5d57: #55595f;
+  --h-23231f: #1f2123;
+  --h-f3e6cf: #dce0e6;
+  --h-fbf7ee: #f3f4f6;
+  --h-c9a86c: #8d98a8;
+  --h-c4a25e: #828ea0;
+  --h-f6e3dc: #e5e8ed;
+  --h-f7ebe6: #eceef1;
+  --h-f1dcd5: #dfe2e7;
+  --h-fdf1ef: #f4f6f8;
+  --h-fbeee9: #eff2f5;
+  --h-fbe3d6: #e3e8ee;
+  --h-faf7f0: #f3f5f6;
+  --h-f7f3ec: #f0f1f3;
+  --h-f7f3ea: #eff0f2;
+  --h-f5f2ea: #eeeff1;
+  --h-f3e6c9: #d8dde4;
+  --h-f3e3dc: #e4e7eb;
+  --h-f3e0d9: #e2e5ea;
+  --h-eef4ec: #eff0f1;
+  --h-eee9dc: #e2e5e8;
+  --h-e7e6e2: #e3e4e6;
+  --h-e6e6e6: #e5e6e8;
+  --h-e4efe7: #e8e9eb;
+  --h-dcefe1: #e3e5e8;
+  --h-d9d3c7: #cdd0d3;
+  --h-c9c2b2: #babdc1;
+  --h-b9b6aa: #adb1b6;
+  --h-b08d57: #768191;
+  --h-6b4a12: #313c4c;
+  --h-6a4c24: #3d4552;
+  --h-5b655e: #5a5f66;
+  --h-55534d: #4c5056;
+  --h-4a4636: #3c3f44;
+  --h-444444: #404348;
+  --h-2e4a3b: #383b40;
+  --h-213528: #282b2e;
+  --h-1f2a24: #222427;
+  --h-163126: #1f2328;
+  --r-230-190-130-rgb: 165 178 195;
+  --r-146-175-190-rgb: 161 167 175;
+  --r-255-250-235-rgb: 242 244 248;
+  --r-255-235-200-rgb: 219 226 236;
+  --r-255-245-220-rgb: 232 237 243;
+  --r-243-221-176-rgb: 199 208 220;
+  --r-220-235-240-rgb: 227 230 233;
+  --r-90-70-48-rgb: 63 68 75;
+  --r-58-68-82-rgb: 66 69 74;
+  --r-20-30-24-rgb: 23 25 27;
+  --r-31-61-48-rgb: 42 45 51;
+  --r-247-217-163-rgb: 192 203 218;
+  --r-43-38-32-rgb: 35 37 40;
+  --r-29-36-48-rgb: 36 38 41;
+}
+/* Keep native form controls and scrollbars in light mode for every theme */
+:root {
+  color-scheme: light;
+}
+
+/* ---------- Contrast adjustments for the new themes ----------
+   The Emerald primary button (brass background, dark text) is roughly 4:1.
+   In Champagne and Silver the brass is darker, so the same pairing falls to
+   about 2.7:1. These two themes use the forest tone with white text instead. */
+html[data-theme="ivory-champagne"] .btn--primary,
+html[data-theme="silver-platinum"] .btn--primary {
+  background-color: var(--color-forest);
+  color: var(--color-white);
+}
+
+html[data-theme="ivory-champagne"] .btn--primary:hover,
+html[data-theme="silver-platinum"] .btn--primary:hover {
+  background-color: var(--color-forest-dark);
+}
+
+
+/* Text on light surfaces: accent labels, breadcrumbs and muted captions.
+   Each rule was confirmed failing WCAG AA by measured rendering before the change. */
+.eyebrow,
+.req-eyebrow,
+.newsletter-page__eyebrow {
+  color: var(--color-brass-text);
+}
+
+.login-divider span,
+.reviews-summary__count,
+.track-field__label,
+.reviews-breadcrumb,
+.reviews-breadcrumb a,
+.reviews-breadcrumb span,
+.contact-breadcrumb a,
+.contact-breadcrumb span,
+.track-breadcrumb a,
+.track-breadcrumb span,
+.ck-section .cart-breadcrumb a,
+.ck-section .cart-breadcrumb span {
+  color: var(--c-muted);
+}
+
+/* Accent labels on dark surfaces keep the light brass tone */
+.about-hero .about-hero__eyebrow,
+.eyebrow.eyebrow--light {
+  color: var(--color-brass-light);
+}
+
+/* Breadcrumb trail text (current crumb and separators) */
+[class*="breadcrumb"] span {
+  color: var(--c-muted);
+}
+
+/* Breadcrumb links keep the brand link colour */
+.bf-breadcrumb a {
+  color: var(--color-forest);
+}
+
+/* Cart hero breadcrumb sits on the dark forest band, so its trail text stays light */
+.cart-section .cart-breadcrumb span {
+  color: rgb(var(--ivory-rgb) / 0.8);
+}
+
+.contact-hero__cta {
+  color: #08140f;
+}
+
+html[data-theme="ivory-champagne"] .contact-hero__cta,
+html[data-theme="silver-platinum"] .contact-hero__cta {
+  color: var(--color-white);
+}
+
+/* Hover and focus lighten the CTA background, so its text goes dark */
+.contact-hero__cta:hover,
+.contact-hero__cta:focus-visible {
+  color: var(--color-ink);
+}
+
+/* Emerald primary button: darker text so brass buttons reach 4.5:1 */
+.btn--primary {
+  color: #08140f;
+}
+
+/* ==========================================================================
+   Theme switcher
+   ========================================================================== */
+
+/* Desktop instance: right edge of the announcement bar (≥1024px) */
+.theme-switcher-item--desktop {
+  display: none;
+}
+
+/* Mobile/tablet instance: last item of the mobile menu drawer (<1024px) */
+.theme-switcher-item--drawer {
+  display: block;
+  padding: 16px 0 4px;
+}
+
+@media (min-width: 1024px) {
+  .announcement-bar {
+    position: relative;
+  }
+
+  .theme-switcher-item--desktop {
+    display: flex;
+    align-items: center;
+    position: absolute;
+    top: 50%;
+    right: 24px;
+    transform: translateY(-50%);
+  }
+
+  .announcement-bar .theme-switcher__btn {
+    min-height: 28px;
+    padding: 3px 10px 3px 4px;
+    font-size: 12px;
+  }
+
+  .announcement-bar .theme-switcher__label {
+    color: #ffffff;
+    opacity: 0.85;
+  }
+
+  .announcement-bar .theme-switcher__swatch {
+    width: 16px;
+    height: 16px;
+    flex-basis: 16px;
+  }
+
+  .theme-switcher-item--drawer {
+    display: none;
+  }
+}
+
+.theme-switcher {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.theme-switcher__label {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+  opacity: 0.7;
+  margin-right: 4px;
+}
+
+.theme-switcher__btn {
+  -webkit-appearance: none;
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  padding: 6px 12px 6px 6px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-white);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease);
+}
+
+.theme-switcher__btn:hover {
+  border-color: var(--color-brass);
+}
+
+.theme-switcher__btn[aria-checked="true"] {
+  border-color: var(--color-brass);
+  background: var(--color-ivory-soft);
+  box-shadow: 0 0 0 2px var(--color-brass-light);
+  font-weight: 600;
+}
+
+.theme-switcher__btn:focus-visible {
+  outline: 2px solid var(--color-brass);
+  outline-offset: 2px;
+}
+
+.theme-switcher__swatch {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+
+/* Swatches show each theme's primary colour (left) and accent (right) */
+.theme-switcher__swatch--emerald-gold {
+  background: linear-gradient(135deg, #1b3a2f 50%, #a47b4c 50%);
+}
+
+.theme-switcher__swatch--ivory-champagne {
+  background: linear-gradient(135deg, #5a4630 50%, #c9a86c 50%);
+}
+
+.theme-switcher__swatch--silver-platinum {
+  background: linear-gradient(135deg, #3a4452 50%, #c4a25e 50%);
+}
+
+.theme-switcher__status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-switcher__btn {
+    transition: none;
+  }
+}

@@ -7,15 +7,15 @@
    ===================================================================== */
 
 .lg-page {
-  --lg-forest: var(--color-forest, #1b3a2f);
-  --lg-forest-dark: var(--color-forest-dark, #12281f);
-  --lg-ivory: var(--color-ivory, #f1ebde);
-  --lg-ivory-soft: var(--color-ivory-soft, #f8f4eb);
-  --lg-brass: var(--color-brass, #a47b4c);
-  --lg-brass-light: var(--color-brass-light, #c7a06b);
-  --lg-ink: var(--color-ink, #232320);
-  --lg-muted: rgba(35, 35, 32, 0.68);
-  --lg-line: rgba(35, 35, 32, 0.1);
+  --lg-forest: var(--color-forest, var(--color-forest));
+  --lg-forest-dark: var(--color-forest-dark, var(--color-forest-dark));
+  --lg-ivory: var(--color-ivory, var(--color-ivory));
+  --lg-ivory-soft: var(--color-ivory-soft, var(--color-ivory-soft));
+  --lg-brass: var(--color-brass, var(--color-brass));
+  --lg-brass-light: var(--color-brass-light, var(--color-brass-light));
+  --lg-ink: var(--color-ink, var(--color-ink));
+  --lg-muted: rgb(var(--ink-rgb) / 0.68);
+  --lg-line: rgb(var(--ink-rgb) / 0.1);
   --lg-ease: var(--ease, cubic-bezier(0.22, 1, 0.36, 1));
   --lg-anchor-offset: 132px;
   background-color: var(--lg-ivory-soft);
@@ -62,8 +62,8 @@
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(180deg, rgba(18, 40, 31, 0.35) 0%, rgba(18, 40, 31, 0.62) 45%, rgba(18, 40, 31, 0.9) 100%),
-    linear-gradient(90deg, rgba(18, 40, 31, 0.55) 0%, rgba(18, 40, 31, 0) 70%);
+    linear-gradient(180deg, rgb(var(--forest-dark-rgb) / 0.35) 0%, rgb(var(--forest-dark-rgb) / 0.62) 45%, rgb(var(--forest-dark-rgb) / 0.9) 100%),
+    linear-gradient(90deg, rgb(var(--forest-dark-rgb) / 0.92) 0%, rgb(var(--forest-dark-rgb) / 0.75) 45%, rgb(var(--forest-dark-rgb) / 0) 75%);
 }
 
 .lg-hero__inner {
@@ -100,7 +100,7 @@
   max-width: 52ch;
   font-size: clamp(1rem, 1.6vw, 1.15rem);
   line-height: 1.6;
-  color: rgba(241, 235, 222, 0.86);
+  color: rgb(var(--ivory-rgb) / 0.86);
 }
 
 .lg-hero__actions {
@@ -147,13 +147,13 @@
 }
 
 .lg-btn--ghost {
-  border-color: rgba(241, 235, 222, 0.45);
+  border-color: rgb(var(--ivory-rgb) / 0.45);
   color: var(--lg-ivory);
 }
 
 .lg-btn--ghost:hover {
   border-color: var(--lg-ivory);
-  background-color: rgba(241, 235, 222, 0.08);
+  background-color: rgb(var(--ivory-rgb) / 0.08);
 }
 
 .lg-btn--forest {
@@ -192,8 +192,8 @@
   width: 156px;
   height: 156px;
   border-radius: 50%;
-  border: 1px solid rgba(199, 160, 107, 0.7);
-  background: radial-gradient(circle at 30% 30%, rgba(241, 235, 222, 0.14), rgba(18, 40, 31, 0.55));
+  border: 1px solid rgb(var(--brass-light-rgb) / 0.7);
+  background: radial-gradient(circle at 30% 30%, rgb(var(--ivory-rgb) / 0.06), rgb(var(--forest-dark-rgb) / 0.96));
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
   text-align: center;
@@ -205,7 +205,7 @@
   position: absolute;
   inset: 8px;
   border-radius: 50%;
-  border: 1px dashed rgba(199, 160, 107, 0.45);
+  border: 1px dashed rgb(var(--brass-light-rgb) / 0.45);
 }
 
 .lg-seal__inner {
@@ -229,7 +229,7 @@
   font-size: 0.62rem;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--lg-brass-light);
+  color: rgb(var(--ivory-rgb) / 0.9);
 }
 
 @media (min-width: 900px) {
@@ -249,11 +249,11 @@
 
 .lg-hero__chips li {
   padding: 6px 12px;
-  border: 1px solid rgba(241, 235, 222, 0.28);
+  border: 1px solid rgb(var(--ivory-rgb) / 0.28);
   border-radius: 999px;
   font-size: 0.78rem;
-  color: rgba(241, 235, 222, 0.9);
-  background: rgba(18, 40, 31, 0.25);
+  color: rgb(var(--ivory-rgb) / 0.9);
+  background: rgb(var(--forest-dark-rgb) / 0.25);
 }
 
 /* ---------- sections + cards ---------- */
@@ -320,7 +320,7 @@
   border-left: 3px solid var(--lg-brass);
   border-radius: 0 var(--radius-md, 10px) var(--radius-md, 10px) 0;
   background-color: #fff;
-  box-shadow: var(--shadow-sm, 0 2px 10px rgba(27, 58, 47, 0.08));
+  box-shadow: var(--shadow-sm, 0 2px 10px rgb(var(--forest-rgb) / 0.08));
 }
 
 .lg-quote p {
@@ -377,8 +377,8 @@
 @media (hover: hover) {
   .lg-card:hover {
     transform: translateY(-3px);
-    border-color: rgba(164, 123, 76, 0.35);
-    box-shadow: var(--shadow-md, 0 10px 30px rgba(27, 58, 47, 0.12));
+    border-color: rgb(var(--brass-rgb) / 0.35);
+    box-shadow: var(--shadow-md, 0 10px 30px rgb(var(--forest-rgb) / 0.12));
   }
 }
 
@@ -431,11 +431,11 @@
 }
 
 .lg-card--highlight p {
-  color: rgba(241, 235, 222, 0.8);
+  color: rgb(var(--ivory-rgb) / 0.8);
 }
 
 .lg-card--highlight .lg-card__icon {
-  background-color: rgba(241, 235, 222, 0.12);
+  background-color: rgb(var(--ivory-rgb) / 0.12);
   color: var(--lg-brass-light);
 }
 
@@ -476,13 +476,13 @@
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background-color: var(--lg-sage, #dce3d4);
+  background-color: var(--lg-sage, var(--color-sage));
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.4l3 3 6-6.4' fill='none' stroke='%231b3a2f' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   background-size: 20px 20px;
 }
 
 .lg-list--x li::before {
-  background-color: #f3e0d9;
+  background-color: var(--h-f3e0d9);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M7 7l6 6M13 7l-6 6' fill='none' stroke='%238a4434' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
 }
 
@@ -601,7 +601,7 @@
   top: 8px;
   bottom: 8px;
   width: 1px;
-  background: linear-gradient(180deg, var(--lg-brass) 0%, rgba(164, 123, 76, 0.15) 100%);
+  background: linear-gradient(180deg, var(--lg-brass) 0%, rgb(var(--brass-rgb) / 0.15) 100%);
 }
 
 .lg-timeline > li {
@@ -710,7 +710,7 @@
 
 .lg-contact p {
   margin: 8px 0 0;
-  color: rgba(241, 235, 222, 0.8);
+  color: rgb(var(--ivory-rgb) / 0.8);
 }
 
 .lg-contact__links {
@@ -752,7 +752,7 @@
   scrollbar-width: none;
   border-radius: 999px;
   background-color: #fff;
-  box-shadow: var(--shadow-md, 0 10px 30px rgba(27, 58, 47, 0.12));
+  box-shadow: var(--shadow-md, 0 10px 30px rgb(var(--forest-rgb) / 0.12));
 }
 
 .lg-quicknav ul::-webkit-scrollbar {
@@ -983,9 +983,9 @@
 .lg-placeholder {
   margin: 12px 0 0;
   padding: 12px 14px;
-  border: 1px dashed rgba(164, 123, 76, 0.7);
+  border: 1px dashed rgb(var(--brass-rgb) / 0.7);
   border-radius: 8px;
-  background-color: rgba(199, 160, 107, 0.09);
+  background-color: rgb(var(--brass-light-rgb) / 0.09);
   color: #7a5a2e !important;
   font-size: 0.92rem !important;
   line-height: 1.6 !important;
